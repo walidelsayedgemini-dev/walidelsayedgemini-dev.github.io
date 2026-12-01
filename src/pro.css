@@ -19,8 +19,11 @@
 .cosmos.on { opacity: 1; }
 .cosmos canvas { width: 100%; height: 100%; display: block; }
 html.cosmos-on body::before { display: none; }
-body { background: #05070b; }
-html[data-theme="light"] body { background: var(--bg); }
+/* Keep the base colour on the root canvas so negative-z fixed sky layers paint above it. */
+html { background: #05070b; }
+html[data-theme="light"] { background: var(--bg); }
+body { background: transparent; }
+html[data-theme="light"] body { background: transparent; }
 html[data-theme="light"].cosmos-on .hero { background: transparent; }
 
 /* hero legibility without hiding the sky */

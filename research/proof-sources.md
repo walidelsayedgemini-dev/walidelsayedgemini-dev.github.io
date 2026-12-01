@@ -1,0 +1,9 @@
+# Public proof-source check — 2026-12-01
+
+- GitHub profile: https://github.com/walidelsayedgemini-dev — identifies the public account and its pinned repositories. The profile gives identity/location/role details and repo links; it does not publish customer testimonials or product reviews.
+- GitHub public repositories endpoint: https://api.github.com/users/walidelsayedgemini-dev/repos?per_page=100&sort=updated — current API listing identifies the public projects and GitHub repository metadata. GitHub stars/watchers are repository engagement counters, not customer ratings or product impact; do not reframe them as outcomes.
+- Project repository metadata: https://api.github.com/repos/walidelsayedgemini-dev/islamic_prayer_app and https://api.github.com/repos/walidelsayedgemini-dev/the-last-thread — repository metadata corroborates project source, descriptions, visibility and (for Last Thread) its public demo URL; neither endpoint contains endorsements or impact measurements.
+- Targeted web queries for the account, the three featured projects, and Google Play reviews returned no relevant review/endorsement result. This is not proof that no feedback exists in any private channel. Therefore do not add testimonial copy or claim exhaustive absence; request an authentic quote, named attribution, publication permission and source from Walid.
+- Link Me is not present in the returned public-repository listing, so keep its live demo and local/repository-derived case evidence distinct from claims that its code is public. No app-store downloads or ratings were located for the featured apps in this check.
+
+Implementation rule: stick to source-backed features, available live demo URLs and direct repository links. Never label internal product features (e.g. a pronunciation score) as measured user/business results.

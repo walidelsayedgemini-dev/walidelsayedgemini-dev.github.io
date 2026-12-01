@@ -1,39 +1,28 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Copy, Mail, Check, Download } from "lucide-react";
 import { useI18n } from "../i18n";
 import { gh, EMAIL, FACEBOOK } from "../data/github";
 import { extra } from "../data/extra";
 import { Mark } from "./Mark";
-import { asset, GithubIcon, FacebookIcon, scrollToId } from "../lib/util";
-
-const rise = (d = 0) => ({
-  initial: { opacity: 0, y: 36 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-8%" },
-  transition: { duration: 0.8, delay: d, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
-});
+import { MotionControls } from "./MotionControls";
+import { ProjectBrief } from "./ProjectBrief";
+import { CvDownloads } from "./CvDownloads";
+import { asset, GithubIcon, FacebookIcon, scrollToId, useReveal, useSoftTilt } from "../lib/util";
 
 export function About() {
   const { t } = useI18n();
-  const pic = useRef<HTMLDivElement>(null);
-  const tilt = (e: React.PointerEvent) => {
-    if (e.pointerType === "touch" || !pic.current) return;
-    const r = pic.current.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    pic.current.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
-  };
-  const reset = () => pic.current && (pic.current.style.transform = "");
+  const rise = useReveal(36, 0.8);
+  const tilt = useSoftTilt<HTMLDivElement>(5);
   const p = gh.profile;
   return (
     <section className="about" id="about">
       <div className="wrap about-grid">
-        <motion.div className="about-photo" {...rise()} onPointerMove={tilt} onPointerLeave={reset}>
-          <div className="pic" ref={pic}>
+        <motion.div className="about-photo" ref={tilt.ref} {...rise()} onPointerMove={tilt.move} onPointerLeave={tilt.reset}>
+          <motion.div className="pic" style={tilt.style}>
             <img src={asset("img/walid.webp")} alt={p.name} loading="lazy" width={460} height={460} />
             <div className="coords ltr">WALID SAYED · ALEXANDRIA, EGYPT</div>
-          </div>
+          </motion.div>
           <div className="facts">
             <div className="fact">
               <span>{t("about.role")}</span>
@@ -80,6 +69,7 @@ export function About() {
 
 export function Contact({ onCopied }: { onCopied: () => void }) {
   const { t, lang } = useI18n();
+  const rise = useReveal(36, 0.8);
   const [done, setDone] = useState(false);
   const copy = async () => {
     try {
@@ -99,61 +89,73 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
   return (
     <section className="contact" id="contact">
       <div className="wrap">
-        <motion.div className="kicker" {...rise()}>
-          {t("contact.kicker")}
-        </motion.div>
-        <motion.h2 className="big" {...rise(0.05)}>
-          {lang === "en" ? (
-            <>
-              Have a role in mind? <span className="serif">Let's talk.</span>
-            </>
-          ) : (
-            <>
-              عندك فرصة مناسبة؟ <span className="serif">لنتحدث.</span>
-            </>
-          )}
-        </motion.h2>
-        <motion.p className="lead" {...rise(0.1)}>
-          {t("contact.sub")}
-        </motion.p>
-        <motion.div className="mail-row" {...rise(0.15)}>
-          <a className="mail-big" href={`mailto:${EMAIL}`} data-hot>
-            {EMAIL}
-          </a>
-          <button className="btn ghost" onClick={copy}>
-            {done ? <Check /> : <Copy />} {done ? t("contact.copied") : t("contact.copy")}
-          </button>
-          <a className="btn primary" href={`mailto:${EMAIL}`}>
-            <Mail /> {t("contact.mail")} <ArrowUpRight className="arr" />
-          </a>
-        </motion.div>
-        <motion.div className="socials" {...rise(0.2)}>
-          <a className="social" href={gh.profile.html_url} target="_blank" rel="noreferrer">
-            <GithubIcon />
-            <span>
-              <small>GitHub</small>
-              <span className="ltr">@{gh.profile.login}</span>
-            </span>
-          </a>
-          {extra.cvUrl[lang] && (
-            <a className="social" href={asset(extra.cvUrl[lang])} target="_blank" rel="noreferrer" download>
-              <Download />
-              <span>
-                <small>CV</small>
-                {t("contact.cv")}
-              </span>
-            </a>
-          )}
-          {FACEBOOK && (
-            <a className="social" href={FACEBOOK} target="_blank" rel="noreferrer">
-              <FacebookIcon />
-              <span>
-                <small>Facebook</small>
-                {lang === "ar" ? "الصفحة الشخصية" : "Profile"}
-              </span>
-            </a>
-          )}
-        </motion.div>
+        <div className="contact-grid">
+          <div className="contact-direct">
+            <motion.div className="kicker" {...rise()}>
+              {t("contact.kicker")}
+            </motion.div>
+            <motion.h2 className="big" {...rise(0.05)}>
+              {lang === "en" ? (
+                <>
+                  Have a role in mind? <span className="serif">Let's talk.</span>
+                </>
+              ) : (
+                <>
+                  عندك فرصة مناسبة؟ <span className="serif">لنتحدث.</span>
+                </>
+              )}
+            </motion.h2>
+            <motion.p className="lead" {...rise(0.1)}>
+              {t("contact.sub")}
+            </motion.p>
+            <motion.div className="mail-row" {...rise(0.15)}>
+              <a className="mail-big ltr" dir="ltr" href={`mailto:${EMAIL}`} data-hot>
+                {EMAIL}
+              </a>
+              <button className="btn ghost" onClick={copy}>
+                {done ? <Check /> : <Copy />} {done ? t("contact.copied") : t("contact.copy")}
+              </button>
+              <a className="btn primary" href={`mailto:${EMAIL}`}>
+                <Mail /> {t("contact.mail")} <ArrowUpRight className="arr" />
+              </a>
+            </motion.div>
+            <motion.div className="socials" {...rise(0.2)}>
+              <a className="social" href={gh.profile.html_url} target="_blank" rel="noreferrer">
+                <GithubIcon />
+                <span>
+                  <small>GitHub</small>
+                  <span className="ltr">@{gh.profile.login}</span>
+                </span>
+              </a>
+              {extra.cvUrl[lang] && (
+                <a className="social" href={asset(extra.cvUrl[lang])} target="_blank" rel="noreferrer" download>
+                  <Download />
+                  <span>
+                    <small>CV</small>
+                    {t("contact.cv")}
+                  </span>
+                </a>
+              )}
+              {FACEBOOK && (
+                <a className="social" href={FACEBOOK} target="_blank" rel="noreferrer">
+                  <FacebookIcon />
+                  <span>
+                    <small>Facebook</small>
+                    {lang === "ar" ? "الصفحة الشخصية" : "Profile"}
+                  </span>
+                </a>
+              )}
+            </motion.div>
+          </div>
+          <div className="contact-resources">
+            <CvDownloads />
+            <ProjectBrief />
+          </div>
+        </div>
+        <div className="footer-preferences">
+          <p>{lang === "ar" ? "نفس التفاصيل. الحركة على راحتك." : "All the detail. Motion at your pace."}</p>
+          <MotionControls />
+        </div>
         <footer className="footer">
           <span className="foot-id">
             <Mark size={24} id="foot" />

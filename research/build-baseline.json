@@ -1,0 +1,149 @@
+{
+  "fonts": {
+    "bytes": 528836,
+    "files": [
+      {
+        "file": "bricolage-grotesque-latin-ext-wght-normal-CcLUaPy7.woff2",
+        "bytes": 18668
+      },
+      {
+        "file": "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+        "bytes": 41344
+      },
+      {
+        "file": "bricolage-grotesque-vietnamese-wght-normal-BUzh504Q.woff2",
+        "bytes": 8608
+      },
+      {
+        "file": "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+        "bytes": 22128
+      },
+      {
+        "file": "instrument-serif-latin-400-italic-u__WvvIK.woff",
+        "bytes": 19264
+      },
+      {
+        "file": "instrument-serif-latin-ext-400-italic-C9HzH3YL.woff2",
+        "bytes": 12384
+      },
+      {
+        "file": "instrument-serif-latin-ext-400-italic-D7-lnxEk.woff",
+        "bytes": 10508
+      },
+      {
+        "file": "inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2",
+        "bytes": 25960
+      },
+      {
+        "file": "inter-cyrillic-wght-normal-DqGufNeO.woff2",
+        "bytes": 18748
+      },
+      {
+        "file": "inter-greek-ext-wght-normal-DlzME5K_.woff2",
+        "bytes": 11232
+      },
+      {
+        "file": "inter-greek-wght-normal-CkhJZR-_.woff2",
+        "bytes": 18996
+      },
+      {
+        "file": "inter-latin-ext-wght-normal-DO1Apj_S.woff2",
+        "bytes": 85068
+      },
+      {
+        "file": "inter-latin-wght-normal-Dx4kXJAl.woff2",
+        "bytes": 48256
+      },
+      {
+        "file": "inter-vietnamese-wght-normal-CBcvBZtf.woff2",
+        "bytes": 10252
+      },
+      {
+        "file": "jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2",
+        "bytes": 12108
+      },
+      {
+        "file": "jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2",
+        "bytes": 9004
+      },
+      {
+        "file": "jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+        "bytes": 15196
+      },
+      {
+        "file": "jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+        "bytes": 40404
+      },
+      {
+        "file": "jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2",
+        "bytes": 7504
+      },
+      {
+        "file": "readex-pro-arabic-wght-normal-DiwT_uOQ.woff2",
+        "bytes": 22864
+      },
+      {
+        "file": "readex-pro-latin-ext-wght-normal-CsYMu49W.woff2",
+        "bytes": 27684
+      },
+      {
+        "file": "readex-pro-latin-wght-normal--ekFhJJC.woff2",
+        "bytes": 31428
+      },
+      {
+        "file": "readex-pro-vietnamese-wght-normal-Do5Nl5oc.woff2",
+        "bytes": 11228
+      }
+    ]
+  },
+  "js": {
+    "bytes": 1112597,
+    "files": [
+      {
+        "file": "index-LnR40GOa.js",
+        "bytes": 371803
+      },
+      {
+        "file": "Cosmos-0POXLdjl.js",
+        "bytes": 19760
+      },
+      {
+        "file": "Palette-BMMQhSnh.js",
+        "bytes": 4224
+      },
+      {
+        "file": "ProjectModal-BLoK5Oc3.js",
+        "bytes": 6295
+      },
+      {
+        "file": "dialog-C4Y8DS1E.js",
+        "bytes": 1617
+      },
+      {
+        "file": "motion-DWQowmUK.js",
+        "bytes": 181244
+      },
+      {
+        "file": "rolldown-runtime-WkwZ5CU-.js",
+        "bytes": 599
+      },
+      {
+        "file": "three-B8Z-5DhD.js",
+        "bytes": 527055
+      }
+    ]
+  },
+  "css": {
+    "bytes": 101013,
+    "files": [
+      {
+        "file": "ProjectModal-D3aZj1WY.css",
+        "bytes": 1894
+      },
+      {
+        "file": "index-Bmp0aRaX.css",
+        "bytes": 99119
+      }
+    ]
+  }
+}

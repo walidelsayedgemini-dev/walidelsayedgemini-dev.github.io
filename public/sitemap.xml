@@ -2,11 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://walidelsayedgemini-dev.github.io/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://walidelsayedgemini-dev.github.io/?lang=en" />
-    <xhtml:link rel="alternate" hreflang="ar" href="https://walidelsayedgemini-dev.github.io/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://walidelsayedgemini-dev.github.io/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://walidelsayedgemini-dev.github.io/ar/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://walidelsayedgemini-dev.github.io/" />
-    <lastmod>2026-11-25</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://walidelsayedgemini-dev.github.io/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walidelsayedgemini-dev.github.io/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://walidelsayedgemini-dev.github.io/ar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walidelsayedgemini-dev.github.io/" />
+  </url>
+  <url>
+    <loc>https://walidelsayedgemini-dev.github.io/projects/linkme/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walidelsayedgemini-dev.github.io/projects/linkme/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://walidelsayedgemini-dev.github.io/ar/projects/linkme/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walidelsayedgemini-dev.github.io/projects/linkme/" />
+  </url>
+  <url>
+    <loc>https://walidelsayedgemini-dev.github.io/ar/projects/linkme/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walidelsayedgemini-dev.github.io/projects/linkme/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://walidelsayedgemini-dev.github.io/ar/projects/linkme/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walidelsayedgemini-dev.github.io/projects/linkme/" />
+  </url>
+  <url>
+    <loc>https://walidelsayedgemini-dev.github.io/projects/firdaws/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walidelsayedgemini-dev.github.io/projects/firdaws/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://walidelsayedgemini-dev.github.io/ar/projects/firdaws/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walidelsayedgemini-dev.github.io/projects/firdaws/" />
+  </url>
+  <url>
+    <loc>https://walidelsayedgemini-dev.github.io/ar/projects/firdaws/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walidelsayedgemini-dev.github.io/projects/firdaws/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://walidelsayedgemini-dev.github.io/ar/projects/firdaws/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walidelsayedgemini-dev.github.io/projects/firdaws/" />
+  </url>
+  <url>
+    <loc>https://walidelsayedgemini-dev.github.io/projects/lastthread/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walidelsayedgemini-dev.github.io/projects/lastthread/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://walidelsayedgemini-dev.github.io/ar/projects/lastthread/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walidelsayedgemini-dev.github.io/projects/lastthread/" />
+  </url>
+  <url>
+    <loc>https://walidelsayedgemini-dev.github.io/ar/projects/lastthread/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walidelsayedgemini-dev.github.io/projects/lastthread/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://walidelsayedgemini-dev.github.io/ar/projects/lastthread/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walidelsayedgemini-dev.github.io/projects/lastthread/" />
   </url>
 </urlset>

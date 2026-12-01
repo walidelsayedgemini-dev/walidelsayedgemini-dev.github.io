@@ -1,34 +1,25 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Lock, X } from "lucide-react";
 import { useI18n } from "../i18n";
 import { projectData, type Project } from "../data/projects";
-import { highlights, previews } from "../data/highlights";
+import { highlights } from "../data/highlights";
+import { caseStudies } from "../data/case-studies";
 import { LANG_COLORS, fmtBytes } from "../data/github";
-import { asset, fmtDay, GithubIcon } from "../lib/util";
+import { asset, fmtDay, GithubIcon, usePrefersReduced } from "../lib/util";
+import { useDialogFocus } from "../lib/dialog";
+import { CaseStudy } from "./CaseStudy";
+import { SOFT_EASE } from "../lib/motion-profile";
 
 export function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
   const { t, pick, lang, num } = useI18n();
+  const reduced = usePrefersReduced();
   const d = projectData(p);
-  const closeBtn = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const items = highlights[p.id] ?? [];
-  const video = previews[p.id];
-
-  useEffect(() => {
-    const lenis = (window as unknown as { __lenis?: { stop(): void; start(): void } }).__lenis;
-    lenis?.stop();
-    const prevOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    closeBtn.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = prevOverflow;
-      lenis?.start();
-    };
-  }, [onClose]);
+  const hasCaseStudy = Boolean(caseStudies[p.id]);
+  useDialogFocus(dialogRef, onClose);
 
   const total = Object.values(d.languages).reduce((a, b) => a + b, 0) || 1;
   const langs = Object.entries(d.languages)
@@ -37,34 +28,29 @@ export function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }
     .slice(0, 5);
 
   return createPortal(
-    <motion.div className="pm-back" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={onClose}>
+    <motion.div className="pm-back" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: reduced ? 1 : 0 }} transition={reduced ? { duration: 0 } : { duration: 0.24, ease: SOFT_EASE }} onMouseDown={onClose}>
       <motion.div
         className="pm"
+        ref={dialogRef}
         role="dialog"
-        aria-modal
+        aria-modal="true"
         aria-label={pick(p.name)}
+        tabIndex={-1}
         style={{ ["--c" as string]: p.color }}
-        initial={{ y: 40, scale: 0.97, opacity: 0 }}
+        initial={reduced ? false : { y: 16, scale: 0.99, opacity: 0 }}
         animate={{ y: 0, scale: 1, opacity: 1 }}
-        exit={{ y: 24, scale: 0.98, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 320, damping: 32 }}
+        exit={reduced ? { opacity: 1 } : { y: 8, scale: 0.995, opacity: 0 }}
+        transition={reduced ? { duration: 0 } : { duration: 0.28, ease: SOFT_EASE }}
         onMouseDown={(e) => e.stopPropagation()}
         data-lenis-prevent
       >
-        <button ref={closeBtn} className="pm-x" onClick={onClose} aria-label={t("modal.close")}>
+        <button className="pm-x" onClick={onClose} aria-label={t("modal.close")}>
           <X size={18} />
         </button>
 
         <div className="pm-media">
-          {video ? (
-            <>
-              <img className="bg" src={asset(p.cover)} alt="" />
-              <video src={asset(video)} poster={asset(p.cover)} autoPlay muted loop playsInline preload="metadata" />
-            </>
-          ) : (
-            <img src={asset(p.cover)} alt="" />
-          )}
-          <span className="pm-cap">{video ? t("modal.preview") : pick(p.kind)}</span>
+          <img src={asset(p.cover)} alt="" width={1280} height={800} />
+          <span className="pm-cap">{pick(p.kind)}</span>
         </div>
 
         <div className="pm-body">
@@ -88,12 +74,14 @@ export function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }
             )}
           </div>
 
-          {items.length > 0 && (
+          {hasCaseStudy && <CaseStudy p={p} />}
+
+          {items.length > 0 && !hasCaseStudy && (
             <>
               <h4>{t("modal.highlights")}</h4>
               <ul className="pm-list">
                 {items.map((h, i) => (
-                  <motion.li key={i} initial={{ opacity: 0, x: lang === "ar" ? 14 : -14 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.12 + i * 0.07 }}>
+                  <motion.li key={i} initial={reduced ? false : { opacity: 0, x: lang === "ar" ? 14 : -14 }} animate={{ opacity: 1, x: 0 }} transition={reduced ? { duration: 0 } : { delay: 0.12 + i * 0.07 }}>
                     {pick(h)}
                   </motion.li>
                 ))}

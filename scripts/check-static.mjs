@@ -1,0 +1,107 @@
+import assert from "node:assert/strict";
+import { readFile, access } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { featuredIds, homeRoutes, projectPath } from "./static-pages.mjs";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dist = path.join(root, "dist");
+const origin = "https://walidelsayedgemini-dev.github.io";
+const routeFile = (route) => {
+  const parts = route.split("/").filter(Boolean);
+  return path.join(dist, ...parts, "index.html");
+};
+const readRoute = async (route) => readFile(routeFile(route), "utf8");
+const valueOf = (html, regexp, name) => {
+  const match = html.match(regexp);
+  assert.ok(match, `missing ${name}`);
+  return match[1];
+};
+const routes = [
+  ...homeRoutes.map(({ path }) => path),
+  ...featuredIds.flatMap((id) => [projectPath(id, "en"), projectPath(id, "ar")]),
+];
+assert.equal(routes.length, 8, "the public set must have exactly eight pages");
+
+const titles = new Set();
+const pages = new Map();
+for (const route of routes) {
+  const html = await readRoute(route);
+  pages.set(route, html);
+  const title = valueOf(html, /<title>([\s\S]*?)<\/title>/i, `title for ${route}`);
+  assert.ok(!titles.has(title), `duplicate title: ${title}`);
+  titles.add(title);
+  const description = valueOf(html, /<meta\s+name="description"\s+content="([^"]*)"\s*\/?\s*>/i, `description for ${route}`);
+  assert.ok(description.length >= 50 && description.length <= 160, `description length ${description.length} outside 50–160 for ${route}`);
+  const keywords = valueOf(html, /<meta\s+name="keywords"\s+content="([^"]*)"\s*\/?\s*>/i, `keywords for ${route}`);
+  assert.ok(keywords.split(",").filter(Boolean).length >= 3 && keywords.split(",").filter(Boolean).length <= 8, `keyword count outside 3–8 for ${route}`);
+  const canonical = valueOf(html, /<link\s+rel="canonical"\s+href="([^"]+)"\s*\/?\s*>/i, `canonical for ${route}`);
+  assert.equal(canonical, `${origin}${route}`, `canonical mismatch for ${route}`);
+  assert.match(html, /property="og:type"/i, `Open Graph type missing for ${route}`);
+  assert.match(html, /property="og:title"/i, `Open Graph title missing for ${route}`);
+  assert.match(html, /property="og:description"/i, `Open Graph description missing for ${route}`);
+  assert.match(html, /property="og:url"/i, `Open Graph URL missing for ${route}`);
+  assert.match(html, /property="og:image"/i, `Open Graph image missing for ${route}`);
+  assert.match(html, /name="twitter:card"/i, `Twitter card missing for ${route}`);
+  assert.match(html, /name="twitter:title"/i, `Twitter title missing for ${route}`);
+  assert.match(html, /name="twitter:description"/i, `Twitter description missing for ${route}`);
+  assert.match(html, /name="twitter:image"/i, `Twitter image missing for ${route}`);
+  assert.match(html, /hreflang="en"/i, `English alternate missing for ${route}`);
+  assert.match(html, /hreflang="ar"/i, `Arabic alternate missing for ${route}`);
+  assert.match(html, /hreflang="x-default"/i, `x-default alternate missing for ${route}`);
+  assert.match(html, /application\/ld\+json/, `JSON-LD missing for ${route}`);
+  assert.doesNotMatch(html, /aggregateRating|"review"\s*:/i, `unsupported review/rating markup found for ${route}`);
+  if (route === "/" || route === "/ar/") {
+    assert.match(html, /<html lang="(?:en|ar)" dir="(?:ltr|rtl)">/i, `malformed lang/dir html element for ${route}`);
+    assert.doesNotMatch(html, /<html\b[^>]*>\s*>/i, `extra closing bracket in html element for ${route}`);
+    assert.match(html, /<div id="root">[\s\S]*?<h1\b/i, `home body is not inside #root for ${route}`);
+    assert.match(html, /id="work"[\s\S]*?id="skills"[\s\S]*?id="about"[\s\S]*?id="contact"/i, `home fallback sections missing for ${route}`);
+    const storyPrefix = route === "/ar/" ? "/ar/projects/" : "/projects/";
+    assert.ok(featuredIds.some((id) => html.includes(`href="${storyPrefix}${id}/"`)), `home story links missing for ${route}`);
+  } else {
+    assert.match(html, /<h1\b/, `story heading missing for ${route}`);
+    assert.match(html, /The challenge|التحدي/, `challenge section missing for ${route}`);
+    assert.match(html, /Approach &amp; implementation|النهج والتنفيذ/, `approach section missing for ${route}`);
+    assert.match(html, /Delivered outcome|ما تم تسليمه/, `outcome section missing for ${route}`);
+    assert.match(html, /Verifiable project details|تفاصيل قابلة للتحقق/, `evidence section missing for ${route}`);
+    assert.match(html, /<video\s+controls\s+preload="none"/, `manual video with preload=none missing for ${route}`);
+    assert.match(html, /shot[-m]?[-]/i, `local project screenshot reference missing for ${route}`);
+    for (const match of html.matchAll(/(?:href|src|poster)="((?:\.\.\/|\.\/)[^"]+)"/g)) {
+      const assetPath = path.resolve(path.dirname(routeFile(route)), match[1]);
+      await access(assetPath).catch(() => assert.fail(`missing local asset ${match[1]} referenced by ${route}`));
+    }
+    assert.ok(html.includes(`${origin}/img/cover-${route.split("/").filter(Boolean).at(-1)}.webp`), `project-specific OG cover missing for ${route}`);
+    assert.match(html, /href="\/"|href="\/ar\/"/, `home/back link missing for ${route}`);
+    const other = route.startsWith("/ar/") ? route.replace("/ar/", "/") : `/ar${route}`;
+    assert.match(html, new RegExp(`href="${other.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`), `cross-language story route missing for ${route}`);
+  }
+}
+
+const manifest = JSON.parse(await readFile(path.join(dist, "manus-routes.json"), "utf8"));
+assert.equal(manifest.routes.length, 8, "manifest route count mismatch");
+assert.deepEqual(new Set(manifest.routes.map((entry) => entry.path)), new Set(routes), "manifest does not match generated routes");
+const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
+assert.equal([...sitemap.matchAll(/<loc>/g)].length, 8, "sitemap must contain exactly eight canonical locations");
+for (const route of routes) assert.ok(sitemap.includes(`<loc>${origin}${route}</loc>`), `sitemap lacks ${route}`);
+const robots = await readFile(path.join(dist, "robots.txt"), "utf8");
+assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`), "robots sitemap URL must use the original origin");
+const notFound = await readFile(path.join(dist, "404.html"), "utf8");
+assert.match(notFound, /name="robots" content="noindex,follow"/i, "404 must be noindex");
+assert.match(notFound, /<h1\b/, "404 content missing");
+
+const github = JSON.parse(await readFile(path.join(root, "src/data/github.generated.json"), "utf8"));
+const repoByName = new Map(github.repos.map((repo) => [repo.name, repo]));
+const projectModule = await readFile(path.join(root, "src/data/projects.ts"), "utf8");
+for (const id of featuredIds) {
+  const repoName = id === "linkme" ? "LinkMe" : id === "firdaws" ? "islamic_prayer_app" : "the-last-thread";
+  const repo = repoByName.get(repoName);
+  assert.ok(repo, `missing repo facts for ${id}`);
+  if (repo.private) {
+    for (const lang of ["en", "ar"]) {
+      const html = pages.get(projectPath(id, lang));
+      assert.ok(!html.includes(repo.url), `private repository URL leaked into ${id} ${lang} HTML`);
+    }
+  }
+}
+assert.ok(projectModule.includes("role:"), "project roles should remain sourced from projects.ts");
+console.log(`Static SEO checks passed for ${routes.length} routes, 404.html, sitemap, robots, and route manifest.`);

@@ -1,0 +1,22 @@
+.proof { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+.proof-item { min-width: 0; padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(155deg, rgba(232, 198, 117, 0.065), rgba(9, 12, 17, 0.65)); }
+.proof-icon { color: var(--amber); }
+.proof-item h3 { font-family: var(--f-display); font-size: 1.35rem; margin: 0.8rem 0 0.65rem; line-height: 1.4; }
+.proof-item p { color: var(--mute); font-size: 0.93rem; margin: 0 0 1.1rem; }
+.proof-item ul { list-style: none; padding: 0; margin: 0; }
+.proof-item li + li { border-top: 1px solid var(--line); }
+.proof-item a { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; padding-block: 0.8rem; min-height: 48px; font-size: 0.94rem; overflow-wrap: anywhere; }
+.proof-item a:hover { color: var(--amber); }
+.proof-item small { display: block; color: var(--mute); margin-top: 0.2rem; line-height: 1.5; }
+.proof-link-label { display: inline-flex; gap: 0.3rem; align-items: center; color: var(--amber); font-size: 0.72rem; white-space: nowrap; }
+.proof-source { color: var(--mute); font-size: 0.76rem; max-width: 110ch; margin-top: 1.3rem; }
+html[data-theme="light"] .proof-item { background: linear-gradient(155deg, rgba(255, 255, 255, 0.8), rgba(238, 230, 210, 0.7)); }
+@media (max-width: 960px) { .proof-grid { grid-template-columns: 1fr; } .proof-item { padding: 1.4rem; } }
+
+.proof-deliveries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin-top: 2rem; padding-block: 1.5rem; border-block: 1px solid var(--line); }
+.proof-deliveries h3 { color: var(--amber); font: 600 1.2rem var(--f-display); margin: 0 0 .6rem; }
+.proof-deliveries p { color: var(--mute); font-size: .9rem; line-height: 1.85; }
+.proof-deliveries a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .85rem; text-decoration: underline; text-underline-offset: .25em; }
+.proof-deliveries a:hover { color: var(--amber); }
+@media (max-width: 960px) { .proof-deliveries { grid-template-columns: 1fr; gap: 1rem; } }

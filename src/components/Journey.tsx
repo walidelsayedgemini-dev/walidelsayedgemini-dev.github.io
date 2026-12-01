@@ -1,16 +1,11 @@
 import { motion } from "framer-motion";
 import { useI18n } from "../i18n";
 import { extra, hasJourney } from "../data/extra";
-
-const rise = (d = 0) => ({
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-8%" },
-  transition: { duration: 0.7, delay: d, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
-});
+import { useReveal } from "../lib/util";
 
 export function Journey() {
   const { t, pick } = useI18n();
+  const rise = useReveal(30, 0.7);
   if (!hasJourney) return null;
   const col = (title: string, list: typeof extra.education) =>
     list.length > 0 && (

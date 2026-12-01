@@ -1,0 +1,102 @@
+/* Original geometric W: assemble, trace, illuminate, hold. No looping flips. */
+.mk { --mark-ease: cubic-bezier(0.22, 0.72, 0.25, 1); }
+.mk::before, .mk::after { animation: none; opacity: 0.7; transform: none; }
+.mk-sheen { opacity: 0; pointer-events: none; transform: translateX(-28px); }
+.mk-loop, .mk-loop .mk-rot { animation: none; opacity: 1; filter: none; }
+
+.mk-boot {
+  animation: mark-arrive 760ms var(--mark-ease) both;
+  filter: drop-shadow(0 0 20px rgba(232, 198, 117, 0.18));
+}
+.mk-boot .mk-rot { animation: mark-poise 900ms var(--mark-ease) both; }
+.mk-boot .mk-a { animation: mark-left 720ms var(--mark-ease) both; }
+.mk-boot .mk-b { animation: mark-right 720ms 70ms var(--mark-ease) both; }
+.mk-boot .mk-line {
+  stroke-width: 0.7;
+  stroke-dasharray: 1;
+  animation: mark-trace 600ms 40ms var(--mark-ease) both, mark-outline-out 260ms 600ms ease-out both;
+}
+.mk-boot .mk-b .mk-line { animation-delay: 110ms, 670ms; }
+.mk-boot .mk-fill { animation: mark-metal 460ms 280ms var(--mark-ease) both; }
+.mk-boot .mk-b .mk-fill { animation-delay: 350ms; }
+.mk-boot .mk-sheen { animation: mark-light 520ms 570ms var(--mark-ease) both; }
+.mk-boot::before { animation: mark-star 520ms 700ms ease-in-out both; }
+.mk-boot::after { animation: mark-star 480ms 820ms ease-in-out both; }
+
+/* This is a signature, not an artificial loading progress bar. */
+.boot-halo { animation: none; opacity: 0.55; transform: none; }
+.boot-line2 { width: 68px; height: 1px; opacity: 0.65; }
+.boot-line2 span { background: linear-gradient(90deg, transparent, #f2d78e, transparent); }
+
+.logo .mk {
+  animation: none;
+  opacity: 1;
+  transition: filter 360ms var(--mark-ease);
+}
+.logo .mk-rot {
+  animation: none;
+  transform: none;
+  transition: transform 480ms var(--mark-ease);
+}
+.logo:focus-visible .mk-rot { transform: rotateY(-8deg) rotateX(3deg); }
+.logo:focus-visible .mk-sheen { animation: mark-light 780ms var(--mark-ease) both; }
+.logo:focus-visible .mk::before { animation: mark-star 780ms ease-in-out both; }
+@media (hover: hover) and (pointer: fine) {
+  .logo:hover .mk-rot { transform: rotateY(-8deg) rotateX(3deg); }
+  .logo:hover .mk-sheen { animation: mark-light 780ms var(--mark-ease) both; }
+  .logo:hover .mk::before { animation: mark-star 780ms ease-in-out both; }
+}
+
+@keyframes mark-arrive {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mark-poise {
+  from { transform: rotateY(-12deg) rotateX(6deg); }
+  to { transform: none; }
+}
+@keyframes mark-left {
+  from { transform: translate3d(-5px, 3px, calc(var(--s) * -0.07)) rotate(-3deg); }
+  to { transform: translateZ(calc(var(--s) * -0.07)); }
+}
+@keyframes mark-right {
+  from { transform: translate3d(5px, -3px, calc(var(--s) * 0.07)) rotate(3deg); }
+  to { transform: translateZ(calc(var(--s) * 0.07)); }
+}
+@keyframes mark-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes mark-outline-out { from { stroke-opacity: 1; } to { stroke-opacity: 0; } }
+@keyframes mark-metal { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+@keyframes mark-light {
+  0% { opacity: 0; transform: translateX(-28px); }
+  18% { opacity: 0.8; }
+  76% { opacity: 0.65; }
+  100% { opacity: 0; transform: translateX(190px); }
+}
+@keyframes mark-star {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  45% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Both explicit visitor preferences and OS reduced motion take priority. */
+html[data-motion="lite"] .mk,
+html[data-motion="lite"] .mk *,
+html[data-motion="off"] .mk,
+html[data-motion="off"] .mk * { animation: none !important; transition: none !important; }
+html[data-motion="lite"] .mk,
+html[data-motion="off"] .mk { opacity: 1; transform: none !important; filter: none; }
+html[data-motion="lite"] .mk-rot,
+html[data-motion="off"] .mk-rot { transform: none !important; }
+html[data-motion="lite"] .mk-fill,
+html[data-motion="off"] .mk-fill { fill-opacity: 1 !important; }
+html[data-motion="lite"] :is(.mk-line, .mk-sheen),
+html[data-motion="off"] :is(.mk-line, .mk-sheen) { display: none; }
+html[data-motion="lite"] .mk::before,
+html[data-motion="lite"] .mk::after,
+html[data-motion="off"] .mk::before,
+html[data-motion="off"] .mk::after { animation: none !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .mk, .mk *, .mk::before, .mk::after { animation: none !important; transition: none !important; }
+  .mk, .logo .mk-rot { opacity: 1; transform: none !important; filter: none; }
+  .mk-fill { fill-opacity: 1 !important; }
+  .mk-line, .mk-sheen { display: none; }
+}

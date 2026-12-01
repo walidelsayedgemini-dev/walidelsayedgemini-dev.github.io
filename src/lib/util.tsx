@@ -1,17 +1,48 @@
 import { useEffect, useRef, useState } from "react";
-import { useInView, useMotionValue, animate } from "framer-motion";
+import { useInView, useMotionValue, useSpring, animate, type MotionProps } from "framer-motion";
+import { getEffectiveMotionMode, useMotionPreference } from "./motion";
+import { SOFT_EASE, easeOutCubic, sectionScrollDuration } from "./motion-profile";
 
 export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
 
 export function usePrefersReduced() {
-  const [r, setR] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const { effectiveMode } = useMotionPreference();
+  return effectiveMode !== "full";
+}
+
+/** Reveal immediately in Lite/Off, including when the preference changes mid-animation. */
+export function useReveal(y = 30, duration = 0.8, margin: NonNullable<MotionProps["viewport"]>["margin"] = "-8%") {
+  const reduced = usePrefersReduced();
+  return (delay = 0): MotionProps => ({
+    initial: reduced ? false : { opacity: 0, y: Math.min(y, 24) },
+    animate: reduced ? { opacity: 1, y: 0 } : undefined,
+    whileInView: reduced ? undefined : { opacity: 1, y: 0 },
+    viewport: { once: true, margin },
+    transition: reduced ? { duration: 0, delay: 0 } : { duration: Math.min(duration, 0.65), delay: Math.min(delay, 0.18), ease: SOFT_EASE },
+  });
+}
+
+/** A small damped response, never raw pointer transforms or touch-device tilt. */
+export function useSoftTilt<T extends HTMLElement>(angle = 4) {
+  const ref = useRef<T>(null);
+  const reduced = usePrefersReduced();
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const sx = useSpring(rx, { stiffness: 150, damping: 28, mass: 0.7 });
+  const sy = useSpring(ry, { stiffness: 150, damping: 28, mass: 0.7 });
   useEffect(() => {
-    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const f = () => setR(m.matches);
-    m.addEventListener("change", f);
-    return () => m.removeEventListener("change", f);
-  }, []);
-  return r;
+    if (!reduced) return;
+    rx.jump(0); ry.jump(0); sx.jump(0); sy.jump(0);
+  }, [reduced, rx, ry, sx, sy]);
+  const reset = () => { rx.set(0); ry.set(0); };
+  const move = (event: React.PointerEvent<T>) => {
+    if (reduced || event.pointerType === "touch" || !ref.current) return;
+    const bounds = ref.current.getBoundingClientRect();
+    const x = Math.max(-0.5, Math.min(0.5, (event.clientX - bounds.left) / bounds.width - 0.5));
+    const y = Math.max(-0.5, Math.min(0.5, (event.clientY - bounds.top) / bounds.height - 0.5));
+    ry.set(x * angle); rx.set(-y * angle);
+  };
+  return { ref, move, reset, style: { rotateX: reduced ? 0 : sx, rotateY: reduced ? 0 : sy, transformPerspective: 1400 } };
 }
 
 export function useMedia(q: string) {
@@ -70,22 +101,28 @@ export function fmtDay(iso: string, lang: "en" | "ar", opts: Intl.DateTimeFormat
   return new Date(iso).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-US", { ...opts, timeZone: "UTC" });
 }
 
-export const scrollToId = (id: string) => {
+export const scrollToId = (id: string, onComplete?: () => void) => {
   const el = document.getElementById(id);
   if (!el) return;
-  const lenis = (window as unknown as { __lenis?: { scrollTo: (t: Element | number, o?: object) => void } }).__lenis;
-  const offset = id === "work" ? 0 : -10;
+  // Materialize deferred sections once, before measuring: no second scroll or landing jump.
+  document.documentElement.classList.add("sections-ready");
+  const top = el.getBoundingClientRect().top;
+  const lenis = (window as unknown as { __lenis?: { resize(): void; scrollTo: (t: Element | number, o?: object) => void } }).__lenis;
+  const reduced = getEffectiveMotionMode() !== "full";
+  const offset = -(parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
   if (lenis) {
-    // Sections below the fold render lazily (content-visibility), so heights can shift mid-scroll: re-aim once it lands.
+    lenis.resize();
     lenis.scrollTo(el, {
       offset,
-      duration: 1.4,
-      onComplete: () => {
-        const miss = el.getBoundingClientRect().top + offset;
-        if (Math.abs(miss) > 6) lenis.scrollTo(el, { offset, duration: 0.5 });
-      },
+      immediate: reduced,
+      duration: sectionScrollDuration(top + offset),
+      easing: easeOutCubic,
+      onComplete,
     });
-  } else el.scrollIntoView({ behavior: "smooth" });
+  } else {
+    el.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
+    onComplete?.();
+  }
 };
 export function GithubIcon(props: React.SVGProps<SVGSVGElement>) {
   return (

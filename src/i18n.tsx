@@ -12,13 +12,13 @@ const dict = {
   "hero.kicker": { en: "Open to full-time & freelance roles · Alexandria, Egypt", ar: "متاح للعمل بدوام كامل ومشاريع حرة · الإسكندرية، مصر" },
   "hero.first": { en: "WALID", ar: "وليد" },
   "hero.last": { en: "SAYED", ar: "سيد" },
-  "hero.intro": { en: "I design, build and ship production-ready web and mobile products with React, TypeScript and Flutter — Arabic-first, bilingual and offline-ready. Nine products delivered end-to-end, three of them live.", ar: "أصمّم وأبني وأُطلق منتجات ويب وموبايل جاهزة للإنتاج باستخدام React وTypeScript وFlutter — عربية أولًا، ثنائية اللغة، وتعمل دون إنترنت. تسعة منتجات نفّذتها من الفكرة حتى الإطلاق، ثلاثة منها منشورة للجمهور." },
+  "hero.intro": { en: "I turn ideas into web apps, mobile products and interactive experiences — from the interface to release, with Arabic and English built in.", ar: "أحوّل الأفكار لتطبيقات ويب وموبايل وتجارب تفاعلية — من الواجهة لحد الإطلاق، باهتمام حقيقي بالعربية والإنجليزية." },
   "hero.cta1": { en: "View selected work", ar: "شاهد أبرز الأعمال" },
   "hero.cta2": { en: "Download CV", ar: "حمّل السيرة الذاتية" },
   "hero.scroll": { en: "scroll", ar: "مرّر" },
-  "stats.title": { en: "Impact at a glance", ar: "الإنجاز في لمحة" },
-  "stats.repos": { en: "Products shipped", ar: "منتج مُطلَق" },
-  "stats.repos.sub": { en: "web apps, mobile apps & games", ar: "تطبيقات ويب وموبايل وألعاب" },
+  "stats.title": { en: "The work, by the numbers", ar: "الشغل بالأرقام" },
+  "stats.repos": { en: "Documented projects", ar: "مشروع موثّق" },
+  "stats.repos.sub": { en: "included in this portfolio", ar: "معروض في هذا البورتفوليو" },
   "stats.commits": { en: "Commits", ar: "Commit" },
   "stats.commits.sub": { en: "across 9 repositories", ar: "عبر ٩ مستودعات" },
   "stats.langs": { en: "Languages", ar: "لغات برمجة" },
@@ -53,7 +53,7 @@ const dict = {
   "about.builds": { en: "Works in", ar: "لغات العمل" },
   "about.buildsV": { en: "Arabic & English", ar: "العربية والإنجليزية" },
   "about.c1": { en: "End-to-end ownership", ar: "مسؤولية كاملة من البداية للنهاية" },
-  "about.c1d": { en: "From the first sketch to a store-ready build — nine products taken all the way to release.", ar: "من أول رسم تخطيطي حتى نسخة جاهزة للمتجر — تسعة منتجات وصلت إلى الإطلاق." },
+  "about.c1d": { en: "From interfaces and APIs to tested web releases and Android packaging — with selected demos and implementation details you can inspect.", ar: "من الواجهات وواجهات API إلى نسخ ويب مختبرة وتغليف أندرويد — مع تجارب مختارة وتفاصيل تنفيذ تقدر تفحصها." },
   "about.c2": { en: "Clear communication", ar: "تواصل واضح" },
   "about.c2d": { en: "Teaching every day: I document, explain trade-offs and help teammates learn fast.", ar: "أُدرّس يوميًا: أوثّق، وأشرح المفاضلات التقنية، وأساعد زملائي على التعلّم بسرعة." },
   "about.c3": { en: "Performance & craft", ar: "الأداء والإتقان" },
@@ -115,7 +115,7 @@ const dict = {
   "nav.cv": { en: "CV", ar: "السيرة الذاتية" },
   "hero.role": { en: "Full-stack & Mobile Developer", ar: "مطوّر Full-stack وتطبيقات موبايل" },
   "hero.cta3": { en: "Get in touch", ar: "تواصل معي" },
-  "hero.badge": { en: "products shipped", ar: "منتجات مُطلَقة" },
+  "hero.badge": { en: "documented projects", ar: "مشاريع موثّقة" },
   "stats.kicker": { en: "By the numbers", ar: "بالأرقام" },
   "stats.live": { en: "Live in production", ar: "منشورة للجمهور" },
   "stats.live.sub": { en: "public — try them today", ar: "متاحة للتجربة الآن" },
@@ -148,8 +148,8 @@ interface Ctx {
 }
 
 const DESC = {
-  en: "Walid Sayed — full-stack & mobile developer in Alexandria, Egypt. Nine products shipped with React, TypeScript, Node, Flutter and Capacitor; Arabic-first, bilingual and offline-ready. Open to full-time and freelance roles.",
-  ar: "وليد سيد — مطوّر Full-stack وتطبيقات موبايل من الإسكندرية، مصر. تسعة منتجات مُطلَقة بـ React وTypeScript وNode وFlutter وCapacitor، عربية أولًا وثنائية اللغة وتعمل دون إنترنت. متاح للعمل بدوام كامل ومشاريع حرة.",
+  en: "Explore Walid Sayed's web, mobile and game projects. React, TypeScript and Flutter development in Alexandria, Egypt. Case studies, live demos and CV.",
+  ar: "تعرّف على أعمال وليد سيد في تطوير الويب والموبايل والألعاب باستخدام React وTypeScript وFlutter. دراسات حالة وتجارب مباشرة وسيرة ذاتية من الإسكندرية، مصر.",
 };
 const I18n = createContext<Ctx>(null as unknown as Ctx);
 
@@ -157,6 +157,7 @@ function initialLang(): Lang {
   try {
     const q = new URLSearchParams(location.search).get("lang");
     if (q === "ar" || q === "en") return q;
+    if (/^\/ar(?:\/|$)/.test(location.pathname)) return "ar";
   } catch {
     /* ignore */
   }
@@ -176,12 +177,30 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
-    document.title = lang === "ar" ? "وليد سيد — مطوّر Full-stack وتطبيقات موبايل | React · TypeScript · Flutter" : "Walid Sayed — Full-stack & Mobile Developer | React · TypeScript · Flutter";
-    document.querySelector('meta[name="description"]')?.setAttribute("content", lang === "ar" ? DESC.ar : DESC.en);
+    const title = lang === "ar" ? "وليد سيد — مطوّر ويب وموبايل وألعاب | دراسات حالة" : "Walid Sayed — Full-stack, Web & Mobile Developer";
+    const url = `https://walidelsayedgemini-dev.github.io/${lang === "ar" ? "ar/" : ""}`;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", DESC[lang]);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+    for (const [selector, value] of [
+      ['meta[property="og:title"]', title],
+      ['meta[property="og:description"]', DESC[lang]],
+      ['meta[property="og:url"]', url],
+      ['meta[property="og:locale"]', lang === "ar" ? "ar_EG" : "en_US"],
+      ['meta[property="og:locale:alternate"]', lang === "ar" ? "en_US" : "ar_EG"],
+      ['meta[name="twitter:title"]', title],
+      ['meta[name="twitter:description"]', DESC[lang]],
+    ]) document.querySelector(selector)?.setAttribute("content", value);
   }, [lang, dir]);
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
+    try {
+      const url = new URL(location.href);
+      url.pathname = l === "ar" ? "/ar/" : "/";
+      url.searchParams.delete("lang");
+      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    } catch { /* Keep the in-page language switch available if history is restricted. */ }
     try {
       localStorage.setItem("lang", l);
     } catch {

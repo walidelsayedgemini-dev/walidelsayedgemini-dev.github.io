@@ -1,0 +1,9 @@
+.project-tour { margin-block: 1.8rem; padding-block-start: 1.5rem; border-top: 1px solid var(--line); }
+.project-tour video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; border: 1px solid var(--line); border-radius: 16px; background: #080b10; }
+.project-tour .tour-caption, .project-tour .tour-status { color: var(--mute); font-size: .85rem; line-height: 1.75; }
+.tour-script { margin-block-start: 1rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 16px; background: var(--amber-soft); }
+.tour-script summary { cursor: pointer; color: var(--amber); font-weight: 600; min-height: 44px; align-content: center; }
+.tour-script summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+.tour-script p { line-height: 1.9; overflow-wrap: anywhere; }
+.tour-script a { min-height: 44px; }
+@media (max-width: 600px) { .tour-script { padding: .8rem 1rem; } }

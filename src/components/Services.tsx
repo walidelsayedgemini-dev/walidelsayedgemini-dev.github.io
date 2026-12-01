@@ -3,7 +3,7 @@ import { ArrowUpRight, Code2, Server, Smartphone, Languages, Sparkles, ShieldChe
 import { useI18n, type Key } from "../i18n";
 import { projects } from "../data/projects";
 import { EMAIL } from "../data/github";
-import { scrollToId } from "../lib/util";
+import { scrollToId, useReveal } from "../lib/util";
 const ITEMS = [
   { n: 1, Icon: Code2, ids: ["linkme", "cheese", "fit"] },
   { n: 2, Icon: Server, ids: ["linkme", "ludo"] },
@@ -14,9 +14,10 @@ const ITEMS = [
 ] as const;
 export function Services() {
   const { t, pick, lang } = useI18n();
+  const rise = useReveal(36, 0.8, "0px 0px -8% 0px");
+  const ctaRise = useReveal(24, 0.8);
   const open = (id: string) => {
-    scrollToId("work");
-    setTimeout(() => window.dispatchEvent(new CustomEvent("open-project", { detail: id })), 650);
+    scrollToId("work", () => window.dispatchEvent(new CustomEvent("open-project", { detail: id })));
   };
   const ar = lang === "ar";
   const role = `mailto:${EMAIL}?subject=${encodeURIComponent(ar ? "فرصة عمل لوليد سيد — [المسمى الوظيفي]" : "Opportunity for Walid Sayed — [Role]")}&body=${encodeURIComponent(
@@ -40,10 +41,7 @@ export function Services() {
             <motion.article
               key={n}
               className="svc"
-              initial={{ opacity: 0, y: 36 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-              transition={{ duration: 0.8, delay: (i % 3) * 0.09, ease: [0.22, 1, 0.36, 1] }}
+              {...rise((i % 3) * 0.09)}
             >
               <div className="svc-top">
                 <span className="svc-ic">
@@ -67,7 +65,7 @@ export function Services() {
             </motion.article>
           ))}
         </div>
-        <motion.div className="svc-cta" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
+        <motion.div className="svc-cta" {...ctaRise()}>
           <span>{t("svc.cta")}</span>
           <div className="svc-cta-btns">
             <a className="btn primary" href={role}>

@@ -3,19 +3,17 @@ import { motion } from "framer-motion";
 import { useI18n } from "../i18n";
 import { gh, LOGIN } from "../data/github";
 import { techCloud, projects } from "../data/projects";
-import { useCountUp, timeAgo } from "../lib/util";
+import { useCountUp, timeAgo, useReveal } from "../lib/util";
 import { Marquee } from "./Chrome";
 
 function Stat({ to, label, sub, i }: { to: number; label: string; sub: string; i: number }) {
   const { num } = useI18n();
   const { ref, val } = useCountUp(to);
+  const rise = useReveal(40, 0.8);
   return (
     <motion.div
       className="stat"
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-8%" }}
-      transition={{ delay: i * 0.1, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      {...rise(i * 0.1)}
     >
       <div className="n" ref={ref as React.RefObject<HTMLDivElement>}>
         {num(val)}

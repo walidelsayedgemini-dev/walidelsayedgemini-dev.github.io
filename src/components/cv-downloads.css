@@ -1,0 +1,106 @@
+.cv-downloads {
+  margin-block: 2.3rem;
+  padding: 1.25rem;
+  border: 1px solid var(--gold-line, var(--line));
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(232, 198, 117, 0.055), rgba(255, 255, 255, 0.018));
+}
+.cv-downloads-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.cv-downloads-head h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.cv-downloads-head p {
+  margin: 0.25rem 0 0;
+  color: var(--mute);
+  font-size: 0.88rem;
+}
+.cv-downloads-head > svg {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.15rem;
+  color: var(--amber);
+}
+.cv-track-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.cv-track {
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(6, 8, 12, 0.26);
+}
+.cv-track h4 {
+  margin: 0 0 0.65rem;
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.cv-track-links {
+  display: grid;
+  gap: 0.45rem;
+}
+.cv-download-link {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--gold-line, var(--line));
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 0.78rem;
+  line-height: 1.25;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.cv-download-link svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  color: var(--amber);
+}
+.cv-download-link:hover {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+.cv-download-link.primary {
+  border-color: rgba(232, 198, 117, 0.48);
+  background: rgba(232, 198, 117, 0.095);
+}
+.cv-download-link:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+html[data-theme="light"] .cv-track {
+  background: rgba(255, 255, 255, 0.48);
+}
+html[data-theme="light"] .cv-download-link.primary {
+  background: rgba(134, 96, 30, 0.1);
+}
+@media (max-width: 720px) {
+  .cv-track-grid {
+    grid-template-columns: 1fr;
+  }
+  .cv-track {
+    padding: 0.8rem;
+  }
+  .cv-track-links {
+    grid-template-columns: 1fr 1fr;
+  }
+}

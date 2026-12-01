@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { useI18n } from "../i18n";
 import { SECTIONS } from "./Hero";
 import { scrollToId } from "../lib/util";
+import { useMotionPreference } from "../lib/motion";
 /* right-edge section index */
 export function SideDots() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [active, setActive] = useState("top");
   const ids = ["top", ...SECTIONS.map((s) => s.id)];
   useEffect(() => {
@@ -16,9 +17,9 @@ export function SideDots() {
     return () => io.disconnect();
   }, []); // eslint-disable-line
   return (
-    <nav className="dots" aria-label="Section index">
+    <nav className="dots" aria-label={lang === "ar" ? "فهرس الأقسام" : "Section index"}>
       {ids.map((id) => (
-        <button key={id} className={active === id ? "on" : ""} onClick={() => scrollToId(id)} aria-label={id}>
+        <button key={id} className={active === id ? "on" : ""} onClick={() => scrollToId(id)} aria-current={active === id ? "location" : undefined} aria-label={id === "top" ? (lang === "ar" ? "أعلى الصفحة" : "Top of page") : t(SECTIONS.find((s) => s.id === id)!.key)}>
           <span>{id === "top" ? "00" : t(SECTIONS.find((s) => s.id === id)!.key)}</span>
           <i />
         </button>
@@ -28,7 +29,12 @@ export function SideDots() {
 }
 /* scroll reveal for headings + magnetic buttons (fine pointers only) */
 export function useFx() {
+  const { effectiveMode } = useMotionPreference();
   useEffect(() => {
+    if (effectiveMode !== "full") {
+      document.documentElement.classList.remove("fx");
+      return;
+    }
     document.documentElement.classList.add("fx");
     const io = new IntersectionObserver(
       (es) =>
@@ -45,27 +51,51 @@ export function useFx() {
     const mo = new MutationObserver(scan);
     mo.observe(document.body, { childList: true, subtree: true });
     let off = () => {};
-    if (window.matchMedia("(pointer: fine)").matches) {
-      const move = (e: PointerEvent) => {
-        const el = (e.target as HTMLElement)?.closest?.(".btn, .social, .mail-big") as HTMLElement | null;
-        document.querySelectorAll<HTMLElement>(".mag").forEach((m) => {
-          if (m !== el) {
-            m.style.translate = "";
-            m.classList.remove("mag");
-          }
-        });
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        el.classList.add("mag");
-        el.style.translate = `${(e.clientX - (r.left + r.width / 2)) * 0.22}px ${(e.clientY - (r.top + r.height / 2)) * 0.3}px`;
+    if (effectiveMode === "full" && window.matchMedia("(pointer: fine)").matches) {
+      let active: HTMLElement | null = null;
+      let target: HTMLElement | null = null;
+      let x = 0, y = 0, raf = 0;
+      const clear = () => {
+        if (active) { active.style.translate = ""; active.classList.remove("mag"); }
+        active = null;
       };
-      window.addEventListener("pointermove", move);
-      off = () => window.removeEventListener("pointermove", move);
+      const update = () => {
+        raf = 0;
+        if (active !== target) clear();
+        active = target;
+        if (!active) return;
+        const r = active.getBoundingClientRect();
+        const dx = Math.max(-3, Math.min(3, (x - (r.left + r.width / 2)) * 0.07));
+        const dy = Math.max(-2, Math.min(2, (y - (r.top + r.height / 2)) * 0.09));
+        active.classList.add("mag");
+        active.style.translate = `${dx}px ${dy}px`;
+      };
+      const move = (e: PointerEvent) => {
+        if (e.pointerType === "touch") return;
+        target = (e.target as HTMLElement)?.closest?.(".btn, .social, .mail-big") as HTMLElement | null;
+        x = e.clientX; y = e.clientY;
+        if (!raf && !document.hidden) raf = requestAnimationFrame(update);
+      };
+      const leave = () => { cancelAnimationFrame(raf); raf = 0; target = null; clear(); };
+      window.addEventListener("pointermove", move, { passive: true });
+      document.documentElement.addEventListener("pointerleave", leave);
+      document.addEventListener("visibilitychange", leave);
+      off = () => {
+        leave();
+        window.removeEventListener("pointermove", move);
+        document.documentElement.removeEventListener("pointerleave", leave);
+        document.removeEventListener("visibilitychange", leave);
+      };
     }
     return () => {
       io.disconnect();
       mo.disconnect();
       off();
+      document.documentElement.classList.remove("fx");
+      document.querySelectorAll<HTMLElement>(".mag").forEach((element) => {
+        element.style.translate = "";
+        element.classList.remove("mag");
+      });
     };
-  }, []);
+  }, [effectiveMode]);
 }

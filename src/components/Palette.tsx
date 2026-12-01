@@ -6,8 +6,10 @@ import { projects, projectData } from "../data/projects";
 import { gh, EMAIL, FACEBOOK } from "../data/github";
 import { extra } from "../data/extra";
 import { asset } from "../lib/util";
-import { scrollToId, GithubIcon, FacebookIcon } from "../lib/util";
+import { scrollToId, GithubIcon, FacebookIcon, usePrefersReduced } from "../lib/util";
+import { useDialogFocus } from "../lib/dialog";
 import { SECTIONS } from "./Hero";
+import { SOFT_EASE } from "../lib/motion-profile";
 
 interface Item {
   group: string;
@@ -19,10 +21,13 @@ interface Item {
 
 export function Palette({ onClose, onCopied }: { onClose: () => void; onCopied: () => void }) {
   const { t, pick, lang, setLang } = useI18n();
+  const reduced = usePrefersReduced();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  useDialogFocus(dialog, onClose);
 
   const items = useMemo<Item[]>(() => {
     const out: Item[] = [];
@@ -62,39 +67,35 @@ export function Palette({ onClose, onCopied }: { onClose: () => void; onCopied: 
 
   useEffect(() => setSel(0), [q]);
   useEffect(() => {
-    input.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
-  useEffect(() => {
     list.current?.querySelector<HTMLElement>(".sel")?.scrollIntoView({ block: "nearest" });
   }, [sel]);
 
   const run = (i: Item | undefined) => {
     if (!i) return;
     onClose();
-    setTimeout(i.run, 120);
+    setTimeout(i.run, reduced ? 0 : 300);
   };
 
   let lastGroup = "";
   return (
-    <motion.div className="pal-back" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={onClose}>
+    <motion.div className="pal-back" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: reduced ? 1 : 0 }} transition={reduced ? { duration: 0 } : { duration: 0.24, ease: SOFT_EASE }} onMouseDown={onClose}>
       <motion.div
+        ref={dialog}
         className="pal"
         role="dialog"
         aria-modal
-        aria-label="Command palette"
-        initial={{ y: -20, scale: 0.97, opacity: 0 }}
+        tabIndex={-1}
+        aria-label={lang === "ar" ? "لوحة البحث والتنقل" : "Search and navigation palette"}
+        initial={reduced ? false : { y: -10, scale: 0.995, opacity: 0 }}
         animate={{ y: 0, scale: 1, opacity: 1 }}
-        exit={{ y: -10, opacity: 0 }}
-        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+        exit={reduced ? { opacity: 1 } : { y: -10, opacity: 0 }}
+        transition={reduced ? { duration: 0 } : { duration: 0.26, ease: SOFT_EASE }}
         onMouseDown={(e) => e.stopPropagation()}
+        data-lenis-prevent
       >
         <input
           ref={input}
+          aria-label={t("pal.placeholder")}
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("pal.placeholder")}

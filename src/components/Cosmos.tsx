@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { useMotionPreference } from "../lib/motion";
 
 /**
  * Site-wide living sky.
@@ -43,12 +44,12 @@ void main(){
   float band = exp(-lat * lat * 10.0);
   float core = exp(-lat * lat * 46.0);
   float dust = fbm(d * 5.5 + 3.0 + vec3(t * 0.6));
-  vec3 col = vec3(0.012, 0.016, 0.026);
-  col += vec3(0.085, 0.090, 0.190) * smoothstep(0.42, 0.95, w) * 0.85;           // indigo veil
-  col += vec3(0.030, 0.105, 0.125) * smoothstep(0.55, 1.0, fbm(q * 1.25 + 5.0)) * 0.55; // teal wisps
-  col += vec3(0.150, 0.060, 0.110) * smoothstep(0.62, 1.0, fbm(q * 0.9 - 7.0)) * 0.35;  // faint rose
-  vec3 milky = mix(vec3(0.20, 0.17, 0.12), vec3(0.34, 0.27, 0.15), core);
-  col += milky * band * (0.30 + 0.70 * w) * 0.55 * smoothstep(0.30, 0.72, dust);
+  vec3 col = vec3(0.012, 0.014, 0.021);
+  col += vec3(0.060, 0.055, 0.112) * smoothstep(0.42, 0.95, w) * 0.76;           // restrained indigo veil
+  col += vec3(0.028, 0.064, 0.073) * smoothstep(0.55, 1.0, fbm(q * 1.25 + 5.0)) * 0.34; // muted teal wisps
+  col += vec3(0.105, 0.048, 0.065) * smoothstep(0.62, 1.0, fbm(q * 0.9 - 7.0)) * 0.24;  // faint rose
+  vec3 milky = mix(vec3(0.17, 0.135, 0.095), vec3(0.26, 0.205, 0.125), core);
+  col += milky * band * (0.30 + 0.70 * w) * 0.36 * smoothstep(0.30, 0.72, dust);
   col *= 1.0 - band * 0.45 * smoothstep(0.52, 0.78, fbm(d * 9.0 - 2.0));         // dark dust lanes
   gl_FragColor = vec4(col, 1.0);
 }`;
@@ -84,9 +85,9 @@ void main(){
   vec2 o1 = vec2(cos(T * 0.043) * 0.75 * asp, sin(T * 0.031) * 0.55);
   vec2 o2 = vec2(cos(T * 0.027 + 2.1) * 0.85 * asp, sin(T * 0.039 + 1.3) * 0.6);
   vec2 o3 = vec2(sin(T * 0.021 + 4.0) * 0.6 * asp, cos(T * 0.034 + 0.5) * 0.7);
-  col += vec3(0.30, 0.23, 0.11) * 0.085 * exp(-dot(p - o1, p - o1) * 1.5) * uGlow;
-  col += vec3(0.10, 0.12, 0.28) * 0.11 * exp(-dot(p - o2, p - o2) * 1.1) * uGlow;
-  col += vec3(0.05, 0.17, 0.19) * 0.06 * exp(-dot(p - o3, p - o3) * 1.9) * uGlow;
+  col += vec3(0.35, 0.25, 0.13) * 0.075 * exp(-dot(p - o1, p - o1) * 1.5) * uGlow;
+  col += vec3(0.10, 0.11, 0.23) * 0.08 * exp(-dot(p - o2, p - o2) * 1.1) * uGlow;
+  col += vec3(0.045, 0.12, 0.14) * 0.045 * exp(-dot(p - o3, p - o3) * 1.9) * uGlow;
   // the light that follows you
   vec2 m = vec2(uMouse.x * asp, uMouse.y);
   float md = dot(p - m, p - m);
@@ -242,13 +243,13 @@ const PLACE: [number, number, number][] = [
 const SKY_R = 44;
 
 const SPECTRAL: [number, [number, number, number]][] = [
-  [0.02, [0.62, 0.7, 1.0]],
-  [0.12, [0.68, 0.76, 1.0]],
-  [0.32, [0.8, 0.85, 1.0]],
-  [0.54, [0.97, 0.97, 1.0]],
-  [0.74, [1.0, 0.95, 0.85]],
-  [0.93, [1.0, 0.83, 0.62]],
-  [1.01, [1.0, 0.72, 0.48]],
+  [0.03, [0.78, 0.84, 1.0]],
+  [0.10, [0.90, 0.93, 1.0]],
+  [0.32, [1.0, 0.97, 0.88]],
+  [0.66, [1.0, 0.87, 0.66]],
+  [0.88, [1.0, 0.75, 0.48]],
+  [0.97, [1.0, 0.93, 0.78]],
+  [1.01, [1.0, 0.99, 0.95]],
 ];
 const starColor = () => {
   const r = Math.random();
@@ -384,10 +385,13 @@ function buildSky(nField: number, nBand: number, bandN: THREE.Vector3): Built {
 /* ------------------------------------------------------------- component */
 export default function Cosmos() {
   const host = useRef<HTMLDivElement>(null);
+  const { effectiveMode } = useMotionPreference();
   useEffect(() => {
     const el = host.current;
     if (!el) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mode = effectiveMode;
+    const fullMotion = mode === "full";
+    const animated = mode !== "off";
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: "high-performance" });
@@ -398,14 +402,26 @@ export default function Cosmos() {
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     const small = Math.min(window.innerWidth, window.innerHeight) < 700;
     const lowEnd = small || coarse || (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4 || !!nav.connection?.saveData;
-    let dpr = Math.min(window.devicePixelRatio || 1, lowEnd ? 1.5 : 2);
-    let nebScale = lowEnd ? 0.36 : 0.5;
+    let dpr = Math.min(window.devicePixelRatio || 1, mode === "full" ? (lowEnd ? 1.5 : 2) : 1);
+    let nebScale = mode === "full" ? (lowEnd ? 0.36 : 0.5) : mode === "lite" ? 0.27 : 0.22;
     renderer.setPixelRatio(dpr);
     renderer.setClearColor(0x05070b, 1);
     el.appendChild(renderer.domElement);
+    let raf = 0;
+    let failed = false;
+    const onContextLost = () => {
+      failed = true;
+      cancelAnimationFrame(raf);
+      renderer.domElement.remove();
+      el.classList.remove("on");
+      document.documentElement.classList.remove("cosmos-on");
+    };
+    renderer.domElement.addEventListener("webglcontextlost", onContextLost);
 
     const bandN = new THREE.Vector3(0.62, 0.78, 0.12).normalize();
-    const sky = buildSky(lowEnd ? 4200 : 8200, lowEnd ? 2600 : 6000, bandN);
+    const fieldCount = mode === "full" ? (lowEnd ? 4200 : 8200) : mode === "lite" ? 1800 : 1400;
+    const bandCount = mode === "full" ? (lowEnd ? 2600 : 6000) : mode === "lite" ? 1050 : 800;
+    const sky = buildSky(fieldCount, bandCount, bandN);
 
     // nebula pass
     const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false, magFilter: THREE.LinearFilter, minFilter: THREE.LinearFilter });
@@ -483,7 +499,7 @@ export default function Cosmos() {
     group.add(lines);
 
     // drifting star-dust (gives the "flying through space" depth)
-    const ND = lowEnd ? 260 : 560;
+    const ND = mode === "full" ? (lowEnd ? 260 : 560) : mode === "lite" ? 110 : 72;
     const dp = new Float32Array(ND * 3);
     const ds = new Float32Array(ND);
     for (let i = 0; i < ND; i++) {
@@ -509,7 +525,24 @@ export default function Cosmos() {
     let W = 1;
     let H = 1;
     let heroH = window.innerHeight;
+    let light = document.documentElement.dataset.theme === "light";
+    let drawFrame: ((now: number, force?: boolean) => void) | undefined;
+    const updateStage = () => {
+      if (!light) {
+        el.style.visibility = "";
+        el.style.clipPath = "";
+        return;
+      }
+      const bottom = heroH - window.scrollY;
+      if (bottom <= 0) {
+        el.style.visibility = "hidden";
+        return;
+      }
+      el.style.visibility = "";
+      el.style.clipPath = `inset(0 0 ${Math.max(0, H - bottom)}px 0)`;
+    };
     const resize = () => {
+      if (failed) return;
       W = el.clientWidth || window.innerWidth;
       H = el.clientHeight || window.innerHeight;
       renderer.setPixelRatio(dpr);
@@ -529,7 +562,8 @@ export default function Cosmos() {
       starMat.uniforms.uPx.value = dpr;
       dustMat.uniforms.uPx.value = dpr;
       heroH = document.getElementById("top")?.offsetHeight ?? window.innerHeight;
-      if (reduced) frame(performance.now(), true);
+      updateStage();
+      if (mode === "off" && drawFrame && !document.hidden) drawFrame(performance.now(), true);
     };
     const ro = new ResizeObserver(resize);
     ro.observe(el);
@@ -543,15 +577,14 @@ export default function Cosmos() {
       mouseOnT = 1;
     };
     const onLeave = () => (mouseOnT = 0);
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onLeave);
-
-    let light = document.documentElement.dataset.theme === "light";
+    if (fullMotion) {
+      window.addEventListener("pointermove", onMove, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onLeave);
+    }
     const mo = new MutationObserver(() => {
       light = document.documentElement.dataset.theme === "light";
-      if (!light) el.style.clipPath = "";
-      el.style.visibility = "";
-      if (reduced) frame(performance.now(), true);
+      updateStage();
+      if (mode === "off" && drawFrame && !document.hidden) drawFrame(performance.now(), true);
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
@@ -614,25 +647,19 @@ export default function Cosmos() {
     };
 
     let shown = false;
-    let raf = 0;
+    let lastRenderAt = 0;
     const frame = (now: number, force = false) => {
+      if (failed || (document.hidden && !force)) return;
       const dtRaw = (now - last) / 1000;
       last = now;
       const dt = Math.min(dtRaw, 0.05);
       const t = (now - start) / 1000;
 
       // light theme: the sky only lives inside the dark hero "stage"
-      if (light) {
-        const bottom = heroH - window.scrollY;
-        if (bottom <= 0) {
-          el.style.visibility = "hidden";
-          return;
-        }
-        el.style.visibility = "";
-        el.style.clipPath = `inset(0 0 ${Math.max(0, H - bottom)}px 0)`;
-      }
+      updateStage();
+      if (light && heroH - window.scrollY <= 0) return;
 
-      if (!force && t > settleUntil && dtRaw < 0.25) {
+      if (fullMotion && !force && t > settleUntil && dtRaw < 0.25) {
         acc += dtRaw;
         frames++;
         if (frames >= 90) {
@@ -646,21 +673,26 @@ export default function Cosmos() {
       sy += (y - sy) * (force ? 1 : smooth(dt, 7));
       const v = dt > 0 ? (y - prevY) / dt : 0;
       prevY = y;
-      vel += (Math.min(Math.abs(v) / H, 4) - vel) * smooth(dt, 3);
-      travel += dt * (0.32 + vel * 2.2);
+      vel += (Math.min(Math.abs(v) / H, 4) - vel) * smooth(dt, fullMotion ? 3 : 1.2);
+      travel += dt * (mode === "full" ? 0.18 + vel * 0.65 : mode === "lite" ? 0.1 + vel * 0.25 : 0);
 
-      mouse.lerp(mouseT, force ? 1 : smooth(dt, 3.2));
-      mouseOn += (mouseOnT - mouseOn) * smooth(dt, 1.6);
-      cam.x += (mouse.x * 0.55 * mouseOn - cam.x) * smooth(dt, 1.4);
-      cam.y += (mouse.y * 0.32 * mouseOn - cam.y) * smooth(dt, 1.4);
+      if (fullMotion) {
+        mouse.lerp(mouseT, force ? 1 : smooth(dt, 3.2));
+        mouseOn += (mouseOnT - mouseOn) * smooth(dt, 1.6);
+        cam.x += (mouse.x * 0.55 * mouseOn - cam.x) * smooth(dt, 1.4);
+        cam.y += (mouse.y * 0.32 * mouseOn - cam.y) * smooth(dt, 1.4);
+      } else {
+        mouseOn = 0;
+        cam.set(0, 0);
+      }
       camera.position.set(cam.x, cam.y, 0);
 
       // sky orientation: scroll pans the band upward, gentle breathing drift on top
-      const tt = reduced ? 0 : t;
-      const alpha = (sy / H) * 0.23;
+      const tt = mode === "full" ? t : mode === "lite" ? t * 0.32 : 0;
+      const alpha = (sy / H) * (mode === "full" ? 0.16 : mode === "lite" ? 0.09 : 0.16);
       qx.setFromAxisAngle(X, alpha);
-      qy.setFromAxisAngle(Y, 0.16 * Math.sin(tt * 0.019) + cam.x * 0.02);
-      qz.setFromAxisAngle(Z, 0.06 * Math.sin(tt * 0.013 + 1.0) - 0.04);
+      qy.setFromAxisAngle(Y, (fullMotion ? 0.16 : mode === "lite" ? 0.045 : 0) * Math.sin(tt * 0.019) + cam.x * 0.02);
+      qz.setFromAxisAngle(Z, (fullMotion ? 0.06 : mode === "lite" ? 0.018 : 0) * Math.sin(tt * 0.013 + 1.0) - (mode === "off" ? 0 : 0.04));
       group.quaternion.copy(qz).multiply(qy).multiply(qx);
       m4.makeRotationFromQuaternion(group.quaternion);
       inv.setFromMatrix4(m4).transpose();
@@ -677,7 +709,7 @@ export default function Cosmos() {
       const dr = lineMat.uniforms.uDraw.value as number[];
       const al = lineMat.uniforms.uAlpha.value as number[];
       for (let i = 0; i < 5; i++) {
-        if (reduced) {
+        if (!fullMotion) {
           dr[i] = 1;
           al[i] = 1;
           continue;
@@ -689,7 +721,7 @@ export default function Cosmos() {
       }
 
       // shooting stars
-      if (!reduced) {
+      if (fullMotion) {
         if (t > nextMeteor) {
           spawn(t);
           nextMeteor = t + rnd(2.5, 6);
@@ -702,43 +734,68 @@ export default function Cosmos() {
         L.set(met[0].len, met[1].len);
       }
 
-      renderer.setRenderTarget(rt);
-      renderer.render(nebScene, ortho);
-      renderer.setRenderTarget(null);
-      renderer.render(scene, camera);
+      try {
+        renderer.setRenderTarget(rt);
+        renderer.render(nebScene, ortho);
+        renderer.setRenderTarget(null);
+        renderer.render(scene, camera);
+      } catch {
+        onContextLost();
+        return;
+      }
       if (!shown) {
         shown = true;
         el.classList.add("on");
         document.documentElement.classList.add("cosmos-on");
       }
     };
+    drawFrame = frame;
     const loop = (now: number) => {
+      if (failed || document.hidden || !animated) return;
+      if (mode !== "lite" || now - lastRenderAt >= 1000 / 24) {
+        lastRenderAt = now;
+        frame(now);
+      }
       raf = requestAnimationFrame(loop);
-      frame(now);
     };
     const onVis = () => {
       cancelAnimationFrame(raf);
-      if (!document.hidden && !reduced) {
+      if (document.hidden || failed) return;
+      if (mode === "off") {
+        drawFrame?.(performance.now(), true);
+      } else {
         last = performance.now();
+        lastRenderAt = last;
         raf = requestAnimationFrame(loop);
       }
     };
+    const onScroll = () => {
+      if (mode === "off") {
+        updateStage();
+        if (light && !shown && !document.hidden && el.style.visibility !== "hidden") drawFrame?.(performance.now(), true);
+      }
+    };
+    const onWindowResize = () => resize();
     document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onWindowResize, { passive: true });
     resize();
-    if (reduced) {
-      frame(performance.now(), true);
-      const onScroll = () => light && frame(performance.now(), true);
-      window.addEventListener("scroll", onScroll, { passive: true });
-    } else raf = requestAnimationFrame(loop);
+    if (animated && !document.hidden) raf = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       mo.disconnect();
       document.removeEventListener("visibilitychange", onVis);
-      window.removeEventListener("pointermove", onMove);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onWindowResize);
+      if (fullMotion) {
+        window.removeEventListener("pointermove", onMove);
+        document.documentElement.removeEventListener("pointerleave", onLeave);
+      }
+      renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
       document.documentElement.classList.remove("cosmos-on");
+      el.classList.remove("on");
       sky.stars.dispose();
       sky.lines.dispose();
       dustGeo.dispose();
@@ -746,8 +803,13 @@ export default function Cosmos() {
       [nebMat, compMat, starMat, lineMat, dustMat].forEach((m) => m.dispose());
       rt.dispose();
       renderer.dispose();
+      try {
+        renderer.forceContextLoss();
+      } catch {
+        // Context loss may already have occurred; GPU resources have been disposed above.
+      }
       renderer.domElement.remove();
     };
-  }, []);
+  }, [effectiveMode]);
   return <div ref={host} className="cosmos" aria-hidden />;
 }

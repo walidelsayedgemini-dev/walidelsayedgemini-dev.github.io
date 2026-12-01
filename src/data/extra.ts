@@ -31,8 +31,8 @@ export const extra: {
       place: { en: "Independent · product development", ar: "مستقل · تطوير منتجات" },
       period: { en: "Current", ar: "حاليًا" },
       note: {
-        en: "Designed, built and shipped nine products end-to-end — including Link Me (English-learning platform, React + tRPC + Drizzle), Firdaws (Flutter + native Kotlin) and The Last Thread (TypeScript game, Android via Capacitor). Own the full cycle: UI, APIs, data, testing, CI/CD and deployment.",
-        ar: "صمّمت وبنيت وأطلقت تسعة منتجات من البداية للنهاية — منها Link Me (منصة لتعلّم الإنجليزية بـ React وtRPC وDrizzle)، و«الفردوس» (Flutter مع Kotlin أصلي)، و«الخيط الأخير» (لعبة TypeScript على أندرويد عبر Capacitor). أتولّى الدورة كاملة: الواجهة وواجهات API والبيانات والاختبار وCI/CD والنشر.",
+        en: "Develop products end-to-end — including Link Me (English-learning platform, React + tRPC + Drizzle), Firdaws (Flutter + native Kotlin) and The Last Thread (TypeScript game, Android via Capacitor). Work spans UI, APIs, data, testing, CI/CD and deployment; the selected projects include direct demos and implementation evidence.",
+        ar: "أطوّر منتجات من البداية للنهاية — منها Link Me (منصة لتعلّم الإنجليزية بـ React وtRPC وDrizzle)، و«الفردوس» (Flutter مع Kotlin أصلي)، و«الخيط الأخير» (لعبة TypeScript على أندرويد عبر Capacitor). يشمل عملي الواجهة وواجهات API والبيانات والاختبار وCI/CD والنشر؛ وتضم المشاريع المختارة تجارب مباشرة وأدلة تنفيذ.",
       },
     },
     {
