@@ -1,0 +1,15 @@
+/* Shared by independent case pages and the on-demand project dialog. */
+.study-overview,.study-next{min-width:0;text-align:start;--reading-accent:var(--gold,#e8c675);--reading-fg:var(--text,#f1ece3);--reading-sub:var(--muted,#c3beb6);color:var(--reading-fg)}
+.study-overview .reading-label,.study-next .reading-label{margin:0 0 .65rem;color:var(--reading-accent);font-size:.8rem;font-weight:650;line-height:1.5}
+.study-overview dl{margin:0;display:grid;gap:.9rem;border-inline-start:2px solid var(--reading-accent);padding-inline-start:1rem}
+.study-overview dt{color:var(--reading-sub);font-size:.8rem;font-weight:600;line-height:1.55;margin:0 0 .15rem}
+.study-overview dd{font-size:clamp(.98rem,.93rem + .24vw,1.13rem);line-height:1.65;margin:0;max-width:55ch;overflow-wrap:break-word}
+.study-action,.study-back{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:44px;box-sizing:border-box;font:inherit;font-weight:650;text-decoration:none;line-height:1.4;text-align:start}
+a.study-action{background:var(--reading-accent);color:#201a10;border-radius:.55rem;padding:.55rem .95rem}
+.study-overview .study-action{margin-top:.15rem}
+a.study-back{color:inherit;text-decoration:underline;text-underline-offset:.24em;padding:.45rem .25rem}
+.study-action:focus-visible,.study-back:focus-visible{outline:2px solid currentColor;outline-offset:4px;box-shadow:0 0 0 3px #15171b}
+.study-action:hover{text-decoration:underline;text-underline-offset:.18em}
+.study-next{margin-block-start:2rem;padding-block:1.15rem;border-block-start:1px solid var(--line,#635c52)}
+.study-next-actions{display:flex;gap:.4rem 1.35rem;align-items:center;flex-wrap:wrap}
+@media(max-width:380px){.study-next-actions{align-items:flex-start;flex-direction:column}}

@@ -1,7 +1,7 @@
 import { useI18n, type Bi } from "../i18n";
 import type { Project } from "../data/projects";
 import { caseStudies } from "../data/case-studies";
-import { asset } from "../lib/util";
+import { ResponsiveImageViewer } from "./ResponsiveImageViewer";
 import "./case-study.css";
 import { ProjectTour } from "./ProjectTour";
 
@@ -25,20 +25,7 @@ export function CaseStudy({ p }: { p: Project }) {
     <section className="case-study" dir={lang === "ar" ? "rtl" : "ltr"}>
       <h4 className="case-study-title">{pick(copy.title)}</h4>
 
-      <figure className="case-study-decision-figure">
-        <img
-          src={asset(study.decisionFigure.src)}
-          alt={pick(study.decisionFigure.alt)}
-          loading="lazy"
-          decoding="async"
-          width={1100}
-          height={656}
-        />
-        <figcaption>
-          <strong>{pick(study.decisionFigure.caption)}</strong>
-          {p.shotM && <a className="case-shot-link" href={asset(p.shotM)} target="_blank" rel="noreferrer">{lang === "ar" ? "افتح لقطة الموبايل" : "View the mobile screenshot"}</a>}
-        </figcaption>
-      </figure>
+      <ResponsiveImageViewer p={p} alt={pick(study.decisionFigure.sharedAlt)} caption={pick(study.decisionFigure.sharedCaption)} className="case-product-screen" />
 
       <ProjectTour p={p} />
 

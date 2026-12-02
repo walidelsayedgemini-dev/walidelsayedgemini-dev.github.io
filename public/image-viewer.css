@@ -1,0 +1,292 @@
+/* Shared paired-image viewer. It does not style unrelated gallery or story controls. */
+.image-viewer {
+  --image-viewer-bg: #080a0e;
+  position: relative;
+  margin: 0;
+  min-width: 0;
+}
+
+.image-viewer > picture,
+.image-viewer > picture > img {
+  display: block;
+}
+
+.image-viewer__image {
+  max-width: 100%;
+}
+
+.image-viewer__caption {
+  margin: .6rem .15rem 0;
+  color: var(--muted, var(--mute, #a6afc4));
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.image-viewer__modes {
+  display: none;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: .65rem;
+}
+
+[data-image-viewer-ready] .image-viewer__modes {
+  display: flex;
+}
+
+.image-viewer__modes button {
+  min-height: 2.75rem;
+  padding: .35rem .7rem;
+  border: 1px solid var(--line, rgba(255, 255, 255, .18));
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+
+.image-viewer__modes button[aria-pressed="true"] {
+  border-color: var(--gold, #e8c675);
+  background: color-mix(in srgb, var(--gold, #e8c675) 18%, transparent);
+  color: var(--gold-hi, #fff5d6);
+}
+
+.image-viewer__modes button:focus-visible {
+  outline: 2px solid var(--gold, #e8c675);
+  outline-offset: 3px;
+}
+
+/* The two links remain in the static renderer for keyboard/no-JS access. */
+.image-viewer__native-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem .9rem;
+  margin-top: .55rem;
+  font-size: .84rem;
+}
+
+.image-viewer__native-links a {
+  color: inherit;
+  text-underline-offset: .2em;
+}
+
+.image-viewer__zoom {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: .75rem;
+  inset-block-start: .75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, #fff 42%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, #080a0e 78%, transparent);
+  color: #fff;
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: zoom-in;
+  box-shadow: 0 .35rem 1rem rgba(0, 0, 0, .25);
+}
+
+.image-viewer__zoom:hover,
+.image-viewer__zoom:focus-visible {
+  background: #e8c675;
+  border-color: #e8c675;
+  color: #17130a;
+}
+
+.image-viewer__zoom:focus-visible,
+.image-viewer__control:focus-visible {
+  outline: 2px solid #e8c675;
+  outline-offset: 3px;
+}
+
+/* The modal's existing media frame supplies the crop and dark backdrop. */
+.pm-media .image-viewer {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  overflow: hidden;
+}
+
+.pm-media .image-viewer > picture,
+.pm-media .image-viewer > picture > img {
+  width: 100%;
+  height: 100%;
+}
+
+.pm-media .image-viewer__image {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.pm-media .image-viewer__zoom {
+  inset-inline-end: 4.4rem;
+  inset-block-end: .85rem;
+}
+
+.pm-media .image-viewer__caption {
+  display: none;
+}
+
+/* Top-level overlay: deliberately outside the project modal to avoid nested dialogs. */
+.image-viewer-open {
+  overflow: hidden;
+}
+
+.image-viewer__overlay[hidden] {
+  display: none;
+}
+
+.image-viewer__overlay {
+  position: fixed;
+  z-index: 300;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(.7rem, 3vw, 2rem);
+  background: rgba(4, 6, 10, .92);
+  color: #f5f1e8;
+}
+
+.image-viewer__dialog {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  width: min(1240px, 100%);
+  height: min(94svh, 980px);
+  min-height: 0;
+  border: 1px solid rgba(232, 198, 117, .32);
+  border-radius: 1rem;
+  background: #080a0e;
+  box-shadow: 0 1.8rem 6rem rgba(0, 0, 0, .65);
+  overflow: hidden;
+}
+
+.image-viewer__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  padding: .7rem .85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.image-viewer__title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: #fff5d6;
+  font-size: .94rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.image-viewer__tools {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  flex: none;
+}
+
+.image-viewer__control {
+  display: grid;
+  place-items: center;
+  min-width: 2.65rem;
+  min-height: 2.65rem;
+  padding: .35rem .6rem;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: .55rem;
+  background: rgba(255, 255, 255, .06);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.image-viewer__control:hover {
+  border-color: #e8c675;
+  background: rgba(232, 198, 117, .16);
+}
+
+.image-viewer__close {
+  margin-inline-start: .2rem;
+  font-size: 1.45rem;
+}
+
+.image-viewer__canvas {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  background: #050608;
+  touch-action: none;
+}
+
+.image-viewer__zoom-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  transform-origin: center center;
+  user-select: none;
+  will-change: transform;
+  cursor: zoom-in;
+}
+
+.image-viewer__overlay[data-image-zoomed] .image-viewer__zoom-image {
+  cursor: grab;
+}
+
+.image-viewer__zoom-image.is-dragging {
+  cursor: grabbing;
+}
+
+.image-viewer__overlay .image-viewer__caption {
+  margin: 0;
+  padding: .7rem .95rem 0;
+  color: #d2d7e5;
+}
+
+.image-viewer__hint {
+  margin: 0;
+  padding: .25rem .95rem .8rem;
+  color: #9da6bb;
+  font-size: .78rem;
+}
+
+@media (max-width: 600px) {
+  .image-viewer__overlay {
+    padding: 0;
+  }
+
+  .image-viewer__dialog {
+    width: 100%;
+    height: 100svh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .image-viewer__toolbar {
+    padding: .6rem;
+  }
+
+  .image-viewer__title {
+    max-width: 38vw;
+  }
+
+  .image-viewer__control {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-viewer__zoom-image {
+    will-change: auto;
+  }
+}
+
+[data-image-viewer-ready] .image-viewer__native-links { display: none; }
+.story-product-screen picture, .case-product-screen picture { display: grid; place-items: center; border: 1px solid var(--line, #645c50); border-radius: .8rem; background: #11161d; overflow: hidden; }
+.story-product-screen picture > img, .case-product-screen picture > img { width: 100%; height: auto; max-height: min(65vh, 34rem); object-fit: contain; }

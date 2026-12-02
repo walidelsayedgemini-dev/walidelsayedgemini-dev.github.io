@@ -9,9 +9,12 @@ export interface DecisionFigure {
   src: string;
   alt: Bi;
   caption: Bi;
+  sharedAlt: Bi;
+  sharedCaption: Bi;
 }
 
 export interface CaseStudyData {
+  reading: { built: Bi; why: Bi; tryLabel: Bi; contactLabel: Bi };
   challenge: Bi;
   approach: Bi[];
   decisions: DesignDecision[];
@@ -23,6 +26,12 @@ export interface CaseStudyData {
 /** Case-study copy is based only on the verified project and highlight records. */
 export const caseStudies: Record<string, CaseStudyData> = {
   linkme: {
+    reading: {
+      built: { en: "I built an English-learning platform with lessons in Egyptian Arabic and a pronunciation lab.", ar: "بنيت منصة لتعلّم الإنجليزي بشرح بالمصري ومعمل لتدريب النطق." },
+      why: { en: "The welcome screen puts the four learning paths side by side, so a learner can pick a starting point without a separate introduction.", ar: "حطّيت مسارات التعلّم الأربعة جنب بعض في شاشة الترحيب، علشان المتعلّم يختار منين يبدأ من غير مقدّمة طويلة." },
+      tryLabel: { en: "Explore the learning paths", ar: "استكشف مسارات التعلّم" },
+      contactLabel: { en: "Discuss a similar platform", ar: "نتكلم عن منصة مشابهة" },
+    },
     challenge: {
       en: "Design an English-learning web product for Egyptians that brings guided learning, pronunciation practice and continued study into one coherent experience.",
       ar: "تصميم منتج ويب لتعلّم الإنجليزية للمصريين يجمع التعلّم الموجّه وممارسة النطق والاستمرار في الدراسة ضمن تجربة واحدة متماسكة.",
@@ -55,6 +64,8 @@ export const caseStudies: Record<string, CaseStudyData> = {
     ],
     decisionFigure: {
       src: "img/shot-linkme.webp",
+      sharedAlt: { en: "Link Me\u2019s learning home screen welcomes the learner in Egyptian Arabic.", ar: "شاشة البداية في Link Me بترحيب بالمصري يقدّم تجربة تعلّم الإنجليزي." },
+      sharedCaption: { en: "The welcome screen introduces the platform before the learner chooses a next step.", ar: "شاشة الترحيب بتعرّف المتعلّم على المنصة قبل ما يختار خطوته الجاية." },
       alt: {
         en: "Link Me landing screen showing an Egyptian Arabic learning message beside Grammar, Speaking, Business and IELTS track cards.",
         ar: "شاشة البداية في Link Me وتعرض رسالة تعليمية بالمصرية إلى جانب بطاقات مسارات Grammar وSpeaking وBusiness وIELTS.",
@@ -93,6 +104,12 @@ export const caseStudies: Record<string, CaseStudyData> = {
     ],
   },
   firdaws: {
+    reading: {
+      built: { en: "I built a prayer companion for Android and the web that brings prayer times, Qibla and daily readings together.", ar: "بنيت رفيق صلاة لأندرويد والويب بيجمع المواقيت والقبلة والورد اليومي." },
+      why: { en: "I shared the screens in Flutter but kept the adhan alarms in native Kotlin: the web gets the same interface, while Android handles its own alerts.", ar: "بنيت الشاشات المشتركة بـFlutter وخلّيت تنبيهات الأذان في Kotlin، علشان الويب يعرض نفس الواجهة وأندرويد يتولّى التنبيهات بنفسه." },
+      tryLabel: { en: "See the next prayer in the web app", ar: "شوف الصلاة الجاية في نسخة الويب" },
+      contactLabel: { en: "Discuss a similar app", ar: "نتكلم عن تطبيق مشابه" },
+    },
     challenge: {
       en: "Shape daily prayer and devotional tools into a calm Arabic RTL companion that spans native Android alarms and a web release.",
       ar: "صياغة أدوات الصلاة والعبادات اليومية في رفيق عربي هادئ باتجاه RTL، يجمع تنبيهات أندرويد الأصلية ونسخة للويب.",
@@ -125,6 +142,8 @@ export const caseStudies: Record<string, CaseStudyData> = {
     ],
     decisionFigure: {
       src: "img/shot-firdaws.webp",
+      sharedAlt: { en: "Firdaws Today screen showing the time until the next prayer above the daily prayer schedule.", ar: "شاشة اليوم في الفردوس، فيها الوقت المتبقي للصلاة الجاية وجدول مواقيت اليوم." },
+      sharedCaption: { en: "The countdown sits above the daily schedule, putting the next prayer first.", ar: "العدّ التنازلي ظاهر قبل جدول المواقيت، علشان الصلاة الجاية تكون أول معلومة تقراها." },
       alt: {
         en: "Firdaws Arabic Today screen showing a next-prayer countdown, prayer-time timeline, Quran verse card and side navigation.",
         ar: "شاشة اليوم العربية في الفردوس وتعرض العدّ التنازلي للصلاة التالية وخط مواقيت الصلاة وبطاقة آية قرآنية وقائمة جانبية.",
@@ -163,6 +182,12 @@ export const caseStudies: Record<string, CaseStudyData> = {
     ],
   },
   lastthread: {
+    reading: {
+      built: { en: "I wrote and built a detective game in Egyptian Arabic, set between Abis and Alexandria.", ar: "كتبت وطوّرت لعبة تحقيق بالمصري بتتنقّل بين أبيس وإسكندرية." },
+      why: { en: "The story, saves and hints run in the browser without a server. I used Capacitor to bring that same investigation to Android instead of maintaining two games.", ar: "خلّيت القصة والحفظ والتلميحات يشتغلوا في المتصفّح من غير خادم، وغلّفت نفس التحقيق لأندرويد بـCapacitor بدل ما أعمل لعبتين." },
+      tryLabel: { en: "Start a new investigation", ar: "ابدأ تحقيق جديد" },
+      contactLabel: { en: "Discuss a similar game", ar: "نتكلم عن لعبة مشابهة" },
+    },
     challenge: {
       en: "Create an Arabic-first noir investigation that players can explore through locations and clues in a browser, with a path to Android packaging.",
       ar: "إنشاء تحقيق نوار عربي أولًا يستكشف فيه اللاعبون المواقع والأدلة عبر المتصفح، مع إمكانية تغليفه لأندرويد.",
@@ -199,6 +224,8 @@ export const caseStudies: Record<string, CaseStudyData> = {
     ],
     decisionFigure: {
       src: "img/shot-lastthread.webp",
+      sharedAlt: { en: "The Last Thread\u2019s Arabic title screen introduces the case and offers a new investigation.", ar: "شاشة العنوان العربية في الخيط الأخير، تعرض بداية القضية وزر تحقيق جديد." },
+      sharedCaption: { en: "The title screen introduces your uncle\u2019s disappearance and lets you start the investigation.", ar: "من شاشة البداية تعرف إن خالك اختفى، ومنها تبدأ التحقيق بنفسك." },
       alt: {
         en: "The Last Thread Arabic title screen showing the red-thread mystery, Abis/Alexandria case label and New investigation and statistics entries.",
         ar: "شاشة العنوان العربية في الخيط الأخير وتعرض لغز الخيط الأحمر وبيان القضية أبيس/الإسكندرية وخياري تحقيق جديد والإحصاءات.",

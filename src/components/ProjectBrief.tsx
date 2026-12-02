@@ -24,6 +24,7 @@ import {
   type ContactFailureReason,
 } from "../lib/contact-transport";
 import { mountHCaptcha, removeHCaptcha, resetHCaptcha, type HCaptchaApi } from "../lib/contact-captcha";
+import type { ContactBriefIntent } from "../lib/contact-intent";
 import "./project-brief.css";
 
 const labels = {
@@ -121,7 +122,9 @@ function formatWait(ms: number, lang: "en" | "ar") {
   return lang === "ar" ? ` ${Math.ceil(ms / 1000)} ثوانٍ` : ` ${Math.ceil(ms / 1000)} seconds`;
 }
 
-export function ProjectBrief() {
+type ProjectBriefProps = { intent?: ContactBriefIntent | null };
+
+export function ProjectBrief({ intent = null }: ProjectBriefProps) {
   const { pick, lang } = useI18n();
   const [brief, setBrief] = useState<ProjectBriefInput>(initialBrief);
   const [errors, setErrors] = useState<Partial<Record<BriefField, BriefValidationError>>>({});
@@ -145,6 +148,16 @@ export function ProjectBrief() {
   const captchaWidgetIdRef = useRef<string | number | null>(null);
   const requestIdRef = useRef(0);
   const requestControllerRef = useRef<AbortController | null>(null);
+  const appliedIntentRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!intent || appliedIntentRef.current === intent.key) return;
+    appliedIntentRef.current = intent.key;
+    setBrief((current) => {
+      const hasUserInput = Object.values(current).some((value) => value.trim().length > 0);
+      return hasUserInput ? current : { ...current, projectType: intent.projectType };
+    });
+  }, [intent]);
 
   const ensureConfig = () => {
     if (configState === "loading" && configRequestRef.current) return configRequestRef.current;
@@ -307,7 +320,7 @@ export function ProjectBrief() {
   const directConfigured = isContactConfigured(config);
 
   return (
-    <div className="project-brief">
+    <div className="project-brief" data-brief-intent={intent?.key}>
       <header className="project-brief__header">
         <p className="project-brief__eyebrow">{pick(labels.eyebrow)}</p>
         <h3 className="project-brief__title">{pick(labels.heading)}</h3>
