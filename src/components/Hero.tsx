@@ -20,9 +20,10 @@ export const SECTIONS: { id: string; key: Key }[] = [
 ];
 
 function Logo() {
+  const { effectiveMode } = useMotionPreference();
   return (
     <a href="#top" className="logo" onClick={(e) => (e.preventDefault(), scrollToId("top"))} aria-label="Walid Sayed">
-      <Mark size={32} id="nav" />
+      <Mark size={32} animate={effectiveMode === "full"} id="nav" />
       <span>walid.sayed</span>
     </a>
   );

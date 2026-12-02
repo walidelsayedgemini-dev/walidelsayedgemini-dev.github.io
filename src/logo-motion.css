@@ -100,3 +100,7 @@ html[data-motion="off"] .mk::after { animation: none !important; transform: none
   .mk-fill { fill-opacity: 1 !important; }
   .mk-line, .mk-sheen { display: none; }
 }
+
+/* The entry signature now lives in the nav, not in a blocking fullscreen loader. */
+html[data-motion="full"] .logo .mk-boot { animation: mark-arrive 760ms var(--mark-ease) both; }
+html[data-motion="full"] .logo .mk-boot .mk-rot { animation: mark-poise 900ms var(--mark-ease) both; }

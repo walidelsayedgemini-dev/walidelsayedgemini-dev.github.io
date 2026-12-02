@@ -11,9 +11,13 @@ try {
       assert.equal(new URL(asset(file), base).pathname, `/${file}`);
     }
   }
-  assert.equal(getMotionMode(), "lite");
+  assert.equal(getMotionMode(), "full");
   globalThis.window = { localStorage: { getItem: () => { throw Error("denied"); } }, matchMedia: () => ({ matches: false }) };
-  assert.equal(getMotionMode(), "lite", "storage-denied must stay lightweight");
+  assert.equal(getMotionMode(), "full", "storage-denied must retain the animated default");
+  for (const saved of ["lite", "off"]) {
+    window.localStorage.getItem = () => saved;
+    assert.equal(getEffectiveMotionMode(), saved, "saved motion choices must remain respected");
+  }
   window.localStorage.getItem = () => "full";
   assert.equal(getEffectiveMotionMode(), "full", "explicit full choice must work");
   window.matchMedia = () => ({ matches: true });
@@ -34,5 +38,5 @@ try {
   assert.doesNotMatch(app, /import Lenis from/);
   assert.match(app, /ready && effectiveMode === "full"/);
   assert.match(app, /import\("lenis"\)/);
-  console.log("PASS root assets for EN/AR, safe lightweight defaults, full/OS precedence, matching prerender, six original fonts and deferred heavy modules");
+  console.log("PASS root assets for EN/AR, animated default and saved Lite/Off/OS precedence, matching prerender, six original fonts and deferred heavy modules");
 } finally { delete globalThis.window; await close(); }
