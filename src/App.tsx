@@ -1,8 +1,8 @@
-import { lazy, Suspense, useCallback, useEffect, useState, type ComponentType } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import { I18nProvider, useI18n } from "./i18n";
-import { Boot, Cursor, ScrollProgress } from "./components/Chrome";
+import { Cursor, ScrollProgress } from "./components/Chrome";
 import { Hero, Nav } from "./components/Hero";
 import { Stats } from "./components/Stats";
 import { Services } from "./components/Services";
@@ -14,30 +14,32 @@ import { Proof } from "./components/Proof";
 import { withModuleFallback } from "./lib/optional-module";
 const Cosmos = lazy(() => withModuleFallback<ComponentType>(() => import("./components/Cosmos"), () => null));
 const Palette = lazy(() => import("./components/Palette").then((m) => ({ default: m.Palette })));
+import { ModuleBoundary } from "./components/ModuleBoundary";
 import { SideDots, useFx } from "./components/Extras";
 import { usePrefersReduced } from "./lib/util";
 import { useMotionPreference } from "./lib/motion";
 import { SOFT_EASE, easeOutCubic } from "./lib/motion-profile";
 
-function DeferredCosmos({ enabled }: { enabled: boolean }) {
+function DeferredCosmos() {
   const { effectiveMode } = useMotionPreference();
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    if (!enabled || effectiveMode === "off") {
+    if (effectiveMode !== "full") {
       setReady(false);
       return;
     }
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(() => setReady(true), { timeout: 1200 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const id = setTimeout(() => setReady(true), 400);
-    return () => clearTimeout(id);
-  }, [enabled, effectiveMode]);
+    // Never compete with first paint; Lite/Off keep the original CSS star sky.
+    let idle = 0;
+    const timer = window.setTimeout(() => {
+      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(() => setReady(true), { timeout: 2000 });
+      else setReady(true);
+    }, 2000);
+    return () => { clearTimeout(timer); if (idle) window.cancelIdleCallback(idle); };
+  }, [effectiveMode]);
   return (
     <>
       <div className="ambient-sky" aria-hidden="true" />
-      {ready && effectiveMode !== "off" && <Suspense fallback={null}><Cosmos /></Suspense>}
+      {ready && effectiveMode === "full" && <Suspense fallback={null}><Cosmos /></Suspense>}
     </>
   );
 }
@@ -46,57 +48,48 @@ function Shell() {
   const { t, lang } = useI18n();
   const reduced = usePrefersReduced();
   const { effectiveMode } = useMotionPreference();
-  const [booted, setBooted] = useState(() => {
-    try { return reduced || sessionStorage.getItem("booted") === "1"; } catch { return reduced; }
-  });
-  const [heroReady, setHeroReady] = useState(booted);
-  const onBootExit = useCallback(() => setHeroReady(true), []);
   useFx();
   const [palette, setPalette] = useState(false);
   const [toast, setToast] = useState(false);
-
-  const onBootDone = useCallback(() => {
-    try { sessionStorage.setItem("booted", "1"); } catch { /* Storage can be disabled. */ }
-    setBooted(true);
-  }, []);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const closePalette = useCallback(() => setPalette(false), []);
   const flash = useCallback(() => {
     setToast(true);
-    setTimeout(() => setToast(false), 1800);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(false), 1800);
   }, []);
+  useEffect(() => () => clearTimeout(toastTimer.current), []);
 
   useEffect(() => {
     document.documentElement.dataset.motion = effectiveMode;
   }, [effectiveMode]);
 
   useEffect(() => {
-    if (reduced) {
-      setBooted(true);
-      setHeroReady(true);
-    }
-  }, [reduced]);
-
-  useEffect(() => {
-    if (reduced) return;
-    const lenis = new Lenis({ duration: 0.85, easing: easeOutCubic, smoothWheel: true, syncTouch: false });
-    (window as unknown as { __lenis: Lenis }).__lenis = lenis;
+    if (effectiveMode !== "full" || !window.matchMedia("(pointer: fine) and (min-width: 901px)").matches) return;
+    let disposed = false;
+    let lenis: Lenis | undefined;
     let raf = 0;
-    const loop = (time: number) => {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
-    };
+    const loop = (time: number) => { lenis?.raf(time); raf = requestAnimationFrame(loop); };
     const onVisibility = () => {
       cancelAnimationFrame(raf);
-      if (!document.hidden) raf = requestAnimationFrame(loop);
+      if (lenis && !document.hidden) raf = requestAnimationFrame(loop);
     };
-    document.addEventListener("visibilitychange", onVisibility);
-    onVisibility();
+    void import("lenis").then(({ default: SmoothScroll }) => {
+      if (disposed) return;
+      lenis = new SmoothScroll({ duration: 0.65, easing: easeOutCubic, smoothWheel: true, syncTouch: false });
+      (window as unknown as { __lenis: Lenis }).__lenis = lenis;
+      if (document.body.classList.contains("locked") || document.documentElement.style.overflow === "hidden") lenis.stop();
+      document.addEventListener("visibilitychange", onVisibility);
+      onVisibility();
+    }).catch(() => { /* Native scrolling stays usable if optional smoothing cannot load. */ });
     return () => {
+      disposed = true;
       cancelAnimationFrame(raf);
       document.removeEventListener("visibilitychange", onVisibility);
-      lenis.destroy();
-      delete (window as unknown as { __lenis?: Lenis }).__lenis;
+      lenis?.destroy();
+      if ((window as unknown as { __lenis?: Lenis }).__lenis === lenis) delete (window as unknown as { __lenis?: Lenis }).__lenis;
     };
-  }, [reduced]);
+  }, [effectiveMode]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -114,12 +107,11 @@ function Shell() {
 
   return (
     <MotionConfig reducedMotion={reduced ? "always" : "never"}>
-      <DeferredCosmos enabled={heroReady} />
+      <DeferredCosmos />
       <div className="grain" aria-hidden />
       <Cursor />
       <ScrollProgress />
-      {!booted && <Boot onDone={onBootDone} onExit={onBootExit} />}
-      {booted && <SideDots />}
+      <SideDots />
       <a className="skip" href="#main-content" onClick={(e) => {
         e.preventDefault();
         const main = document.getElementById("main-content");
@@ -130,7 +122,7 @@ function Shell() {
       </a>
       <Nav openPalette={() => setPalette(true)} />
       <main id="main-content" tabIndex={-1}>
-        <Hero ready={heroReady} />
+        <Hero ready />
         <Stats />
         <Work />
         <Services />
@@ -141,10 +133,12 @@ function Shell() {
         <Contact onCopied={flash} />
       </main>
       <AnimatePresence>{palette && (
+        <ModuleBoundary onClose={closePalette}>
           <Suspense fallback={null}>
-            <Palette onClose={() => setPalette(false)} onCopied={flash} />
+            <Palette onClose={closePalette} onCopied={flash} />
           </Suspense>
-        )}</AnimatePresence>
+        </ModuleBoundary>
+      )}</AnimatePresence>
       <AnimatePresence>
         {toast && (
           <motion.div className="toast" role="status" aria-live="polite" initial={reduced ? false : { y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={reduced ? { opacity: 1 } : { y: 6, opacity: 0 }} transition={reduced ? { duration: 0 } : { duration: 0.24, ease: SOFT_EASE }}>
@@ -157,9 +151,5 @@ function Shell() {
 }
 
 export default function App() {
-  return (
-    <I18nProvider>
-      <Shell />
-    </I18nProvider>
-  );
+  return <I18nProvider><Shell /></I18nProvider>;
 }

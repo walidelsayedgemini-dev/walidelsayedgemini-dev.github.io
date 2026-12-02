@@ -9,15 +9,15 @@ let volatileMode: MotionMode | null = null;
 
 const isMotionMode = (value: unknown): value is MotionMode => value === "full" || value === "lite" || value === "off";
 
-/** Read the saved choice, defaulting to Full when storage is unavailable or unset. */
+/** Start lightweight; expensive decoration is an explicit, persistent visitor choice. */
 export function getMotionMode(): MotionMode {
-  if (typeof window === "undefined") return "full";
+  if (typeof window === "undefined") return "lite";
   if (volatileMode) return volatileMode;
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    return isMotionMode(saved) ? saved : "full";
+    return isMotionMode(saved) ? saved : "lite";
   } catch {
-    return "full";
+    return "lite";
   }
 }
 

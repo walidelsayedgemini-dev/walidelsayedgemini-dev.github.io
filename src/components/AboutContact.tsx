@@ -9,6 +9,7 @@ import { MotionControls } from "./MotionControls";
 import { ProjectBrief } from "./ProjectBrief";
 import { CvDownloads } from "./CvDownloads";
 import { asset, GithubIcon, FacebookIcon, scrollToId, useReveal, useSoftTilt } from "../lib/util";
+import { copyText } from "../lib/clipboard";
 
 export function About() {
   const { t } = useI18n();
@@ -71,17 +72,11 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
   const { t, lang } = useI18n();
   const rise = useReveal(36, 0.8);
   const [done, setDone] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = EMAIL;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-    }
+    const copied = await copyText(EMAIL);
+    setCopyFailed(!copied);
+    if (!copied) return;
     setDone(true);
     onCopied();
     setTimeout(() => setDone(false), 2000);
@@ -119,6 +114,7 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
                 <Mail /> {t("contact.mail")} <ArrowUpRight className="arr" />
               </a>
             </motion.div>
+            {copyFailed && <p role="alert">{lang === "ar" ? "تعذّر النسخ. يمكنك تحديد البريد ونسخه يدويًا أو الضغط على كتابة بريد." : "Copy failed. Select and copy the email manually, or use Write an email."}</p>}
             <motion.div className="socials" {...rise(0.2)}>
               <a className="social" href={gh.profile.html_url} target="_blank" rel="noreferrer">
                 <GithubIcon />

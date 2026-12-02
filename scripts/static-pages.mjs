@@ -299,10 +299,10 @@ export function renderStoryDocument(site, project, lang, study, data, assetPrefi
     .replace("__STORY_HEAD__", storyHead(site, project, lang, study));
 }
 
-export function renderHomeDocument(template, site, lang, data, assetPrefix = "./") {
+export function renderHomeDocument(template, site, lang, data, assetPrefix = "./", markup) {
   const html = template
     .replace(/<!--STATIC_SEO_HEAD_START-->[\s\S]*?<!--STATIC_SEO_HEAD_END-->/, homeHead(site, lang))
-    .replace("<!--STATIC_HOME_BODY-->", homeBody(site, lang, data, assetPrefix))
+    .replace("<!--STATIC_HOME_BODY-->", markup ?? homeBody(site, lang, data, assetPrefix))
     .replace(/<html lang="[^"]*" dir="[^"]*">/, `<html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">`);
   if (html.includes("<!--STATIC_HOME_BODY-->") || html.includes("STATIC_SEO_HEAD_START")) {
     throw new Error("Home HTML template is missing its static SEO placeholders.");

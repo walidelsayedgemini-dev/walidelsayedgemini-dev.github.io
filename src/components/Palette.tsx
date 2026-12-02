@@ -10,6 +10,7 @@ import { scrollToId, GithubIcon, FacebookIcon, usePrefersReduced } from "../lib/
 import { useDialogFocus } from "../lib/dialog";
 import { SECTIONS } from "./Hero";
 import { SOFT_EASE } from "../lib/motion-profile";
+import { copyText } from "../lib/clipboard";
 
 interface Item {
   group: string;
@@ -17,6 +18,8 @@ interface Item {
   hint?: string;
   icon: React.ReactNode;
   run: () => void;
+  keepOpen?: boolean;
+  immediate?: boolean;
 }
 
 export function Palette({ onClose, onCopied }: { onClose: () => void; onCopied: () => void }) {
@@ -24,6 +27,7 @@ export function Palette({ onClose, onCopied }: { onClose: () => void; onCopied: 
   const reduced = usePrefersReduced();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
+  const [copyFailed, setCopyFailed] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDivElement>(null);
@@ -46,19 +50,20 @@ export function Palette({ onClose, onCopied }: { onClose: () => void; onCopied: 
     });
     out.push(
       { group: t("pal.actions"), label: t("pal.lang"), icon: <Languages />, run: () => setLang(lang === "en" ? "ar" : "en") },
-      { group: t("pal.actions"), label: t("pal.gh"), icon: <GithubIcon />, run: () => window.open(gh.profile.html_url, "_blank", "noopener") },
-      ...(extra.cvUrl[lang] ? [{ group: t("pal.actions"), label: t("pal.cv"), icon: <Download />, run: () => window.open(asset(extra.cvUrl[lang]), "_blank", "noopener") }] : []),
-      ...(FACEBOOK ? [{ group: t("pal.actions"), label: t("pal.fb"), icon: <FacebookIcon />, run: () => window.open(FACEBOOK, "_blank", "noopener") }] : []),
+      { group: t("pal.actions"), label: t("pal.gh"), icon: <GithubIcon />, immediate: true, run: () => window.open(gh.profile.html_url, "_blank", "noopener") },
+      ...(extra.cvUrl[lang] ? [{ group: t("pal.actions"), label: t("pal.cv"), icon: <Download />, immediate: true, run: () => window.open(asset(extra.cvUrl[lang]), "_blank", "noopener") }] : []),
+      ...(FACEBOOK ? [{ group: t("pal.actions"), label: t("pal.fb"), icon: <FacebookIcon />, immediate: true, run: () => window.open(FACEBOOK, "_blank", "noopener") }] : []),
       {
         group: t("pal.actions"),
         label: t("pal.mail"),
         hint: EMAIL,
         icon: <Mail />,
-        run: () => navigator.clipboard?.writeText(EMAIL).then(onCopied, onCopied),
+        keepOpen: true,
+        run: () => { void copyText(EMAIL).then((copied) => { if (copied) { onCopied(); onClose(); } else setCopyFailed(true); }); },
       },
     );
     return out;
-  }, [t, pick, lang, setLang, onCopied]);
+  }, [t, pick, lang, setLang, onCopied, onClose]);
 
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
@@ -72,8 +77,10 @@ export function Palette({ onClose, onCopied }: { onClose: () => void; onCopied: 
 
   const run = (i: Item | undefined) => {
     if (!i) return;
+    if (i.keepOpen) { i.run(); return; }
     onClose();
-    setTimeout(i.run, reduced ? 0 : 300);
+    if (i.immediate) i.run();
+    else setTimeout(i.run, reduced ? 0 : 300);
   };
 
   let lastGroup = "";
@@ -123,6 +130,7 @@ export function Palette({ onClose, onCopied }: { onClose: () => void; onCopied: 
           })}
         </div>
         <div className="pal-foot">
+          {copyFailed && <p role="alert">{lang === "ar" ? `تعذّر النسخ. انسخ البريد يدويًا: ${EMAIL}` : `Copy failed. Copy the email manually: ${EMAIL}`}</p>}
           <CornerDownLeft size={11} style={{ display: "inline", verticalAlign: "-1px" }} /> {t("pal.hint")}
         </div>
       </motion.div>

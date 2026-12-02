@@ -54,10 +54,11 @@ try {
   assert.match(css, /animation: none !important; transition: none !important/);
   assert.match(css, /\.logo:focus-visible \.mk-sheen/);
   assert.match(css, /@media \(hover: hover\) and \(pointer: fine\)/);
-  assert.match(source("src/App.tsx"), /return reduced \|\| sessionStorage\.getItem\("booted"\) === "1"/);
+  assert.match(source("src/App.tsx"), /<Hero ready\s*\/>/);
+  assert.doesNotMatch(source("src/App.tsx"), /<Boot\b/);
   assert.match(source("src/lib/util.tsx"), /return effectiveMode !== "full"/);
   assert.match(source("src/pro.css"), /body \{ background: transparent; \}/);
-  console.log("PASS keyboard/pointer feedback, static Lite/Off/OS override, once-per-session boot and restored cosmic layering preserved");
+  console.log("PASS original W feedback, Lite/Off/OS override, immediate content without blocking boot and cosmic layering");
 } finally {
   await close();
 }

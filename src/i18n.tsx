@@ -177,6 +177,13 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
+    try {
+      const current = new URL(location.href);
+      current.pathname = lang === "ar" ? "/ar/" : "/";
+      current.searchParams.delete("lang");
+      const next = `${current.pathname}${current.search}${current.hash}`;
+      if (next !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(null, "", next);
+    } catch { /* Language remains usable even if history is restricted. */ }
     const title = lang === "ar" ? "وليد سيد — مطوّر ويب وموبايل وألعاب | دراسات حالة" : "Walid Sayed — Full-stack, Web & Mobile Developer";
     const url = `https://walidelsayedgemini-dev.github.io/${lang === "ar" ? "ar/" : ""}`;
     document.title = title;
