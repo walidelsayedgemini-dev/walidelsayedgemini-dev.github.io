@@ -17,7 +17,11 @@ export function SideDots() {
     });
     scan();
     const mo = new MutationObserver(scan);
-    mo.observe(document.body, { childList: true, subtree: true });
+    const main = document.querySelector("main");
+    if (main) {
+      mo.observe(main, { childList: true });
+      main.querySelectorAll("[data-deferred-island]").forEach((shell) => mo.observe(shell, { childList: true }));
+    }
     return () => { io.disconnect(); mo.disconnect(); };
   }, []); // eslint-disable-line
   return (

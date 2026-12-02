@@ -76,17 +76,23 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
     on();
     window.addEventListener("scroll", on, { passive: true });
     const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id === "top" ? "" : e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" },
     );
     const observed = new Set<Element>();
-    const scan = () => SECTIONS.forEach((s) => {
-      const el = document.getElementById(s.id);
+    const scan = () => ["top", ...SECTIONS.map(s => s.id)].forEach((id) => {
+      const el = document.getElementById(id);
       if (el && !observed.has(el)) { observed.add(el); io.observe(el); }
     });
     scan();
     const mo = new MutationObserver(scan);
-    mo.observe(document.body, { childList: true, subtree: true });
+    // Only a replaced section/shell can change its navigation target. Mutations
+    // inside search results, counters and dialogs need no section scan.
+    const main = document.querySelector("main");
+    if (main) {
+      mo.observe(main, { childList: true });
+      main.querySelectorAll("[data-deferred-island]").forEach((shell) => mo.observe(shell, { childList: true }));
+    }
     return () => {
       window.removeEventListener("scroll", on);
       io.disconnect();
@@ -105,7 +111,7 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
         ))}
       </nav>
       <div className="nav-tools">
-        <a className="chip-btn cv-btn" href={asset(extra.cvUrl[lang])} target="_blank" rel="noreferrer" download>
+        <a className="chip-btn cv-btn" aria-label={lang === "ar" ? "تنزيل السيرة الذاتية" : "Download CV"} href={asset(extra.cvUrl[lang])} target="_blank" rel="noreferrer" download>
           <Download size={14} />
           <span>{t("nav.cv")}</span>
         </a>
@@ -134,6 +140,7 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
             <a
               key={s.id}
               href={`#${s.id}`}
+              aria-current={active === s.id ? "location" : undefined}
               style={{ transitionDelay: `${menu && !reduced ? 35 + i * 30 : 0}ms` }}
               onClick={(e) => (e.preventDefault(), setMenu(false), setTimeout(() => scrollToId(s.id), 60))}
             >
@@ -230,6 +237,11 @@ export function Hero({ ready }: { ready: boolean }) {
           >
             {t("hero.intro")}
           </motion.p>
+          <p className="hero-proof">
+            <span><strong>{num(9)}</strong> {t("hero.badge")}</span>
+            <span className="hero-proof__divider" aria-hidden="true">·</span>
+            <span><strong>{num(3)}</strong> {t("hero.demos")}</span>
+          </p>
           <motion.div
             className="cta-row"
             initial={still ? false : { opacity: 0, y: 10 }}
@@ -268,10 +280,6 @@ export function Hero({ ready }: { ready: boolean }) {
             <div className="tint" />
           </div>
           <div className="portrait-stars" aria-hidden="true"><i /><i /><i /></div>
-          <div className="badge-float">
-            <b>{num(gh.repos.length)}</b>
-            {t("hero.badge")}
-          </div>
         </motion.div>
         </motion.div>
       </div>

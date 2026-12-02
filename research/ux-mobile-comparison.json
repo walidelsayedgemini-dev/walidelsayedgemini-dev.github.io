@@ -1,0 +1,191 @@
+{
+  "baselineSource": "22651d25cfe6e56e6eab672b6c6dbd6dbcd5b60f",
+  "baselinePublishedBuild": "228ee141d345c0af5a5f5311971ab0295971e0ab",
+  "method": {
+    "language": "en",
+    "mode": "Full",
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 1,
+      "isMobile": true,
+      "hasTouch": true
+    },
+    "cpuSlowdownRate": 4,
+    "runs": 3,
+    "scrollSequence": "7 trusted Playwright mouse-wheel inputs of 260px with 28ms spacing from scrollY=0; 1400ms RAF/main-thread observation",
+    "projectPath": "#work .card button[aria-haspopup=\"dialog\"] first quick-details control; trusted click; role=dialog usability check",
+    "searchPath": "#work .work-discovery input[type=\"search\"]; trusted click + pressSequentially(\"journal\", delay 24ms)",
+    "externalRequests": "GitHub API mocked; other external requests aborted; no send controls exercised"
+  },
+  "browser": "Headless Chromium, GPU disabled; same local server, 4x CPU throttle; no network throttle or real device. Identical measurement code and selectors. No real messages.",
+  "entryBytes": {
+    "before": 324480,
+    "after": 296322
+  },
+  "sampleLimit": "Three fresh contexts per build. Values are comparative observations, not a guarantee of frame rate, responsiveness, or visual stability on any visitor’s device. Max RAF gap did not improve.",
+  "builds": {
+    "before": {
+      "summary": {
+        "successfulRuns": 3,
+        "median": {
+          "scrollDurationMs": 1467,
+          "scrollFrameCount": 19,
+          "scrollMaxFrameGapMs": 216.70000000000027,
+          "scrollLongTaskCount": 7,
+          "scrollLongTaskTotalMs": 525,
+          "scrollY": 1820,
+          "projectClickToDialogMs": 639.4000000003725,
+          "searchInputToCorrectResultsMs": 198.7999999988824
+        },
+        "correctness": {
+          "dialogUsableAllRuns": true,
+          "searchCorrectAllRuns": true,
+          "noOverflowAllRuns": true,
+          "noHydrationFailuresAllRuns": true,
+          "noRuntimeErrorsAllRuns": true
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scroll": {
+            "durationMs": 1467,
+            "frameCount": 18,
+            "maxFrameGapMs": 233.30000000000018,
+            "scrollEvents": 7,
+            "scrollY": 1820,
+            "longTaskCount": 9,
+            "longTaskTotalMs": 609
+          },
+          "clickToDialogMs": 476,
+          "firstInputToCorrectResultsMs": 198.7999999988824,
+          "focusedDialog": true,
+          "searchCorrect": true,
+          "errors": [],
+          "overflow": false,
+          "failedIslands": []
+        },
+        {
+          "run": 2,
+          "scroll": {
+            "durationMs": 1471.1000000000004,
+            "frameCount": 19,
+            "maxFrameGapMs": 216.70000000000027,
+            "scrollEvents": 7,
+            "scrollY": 1820,
+            "longTaskCount": 7,
+            "longTaskTotalMs": 525
+          },
+          "clickToDialogMs": 639.4000000003725,
+          "firstInputToCorrectResultsMs": 203.40000000037253,
+          "focusedDialog": true,
+          "searchCorrect": true,
+          "errors": [],
+          "overflow": false,
+          "failedIslands": []
+        },
+        {
+          "run": 3,
+          "scroll": {
+            "durationMs": 1401.6999999996274,
+            "frameCount": 19,
+            "maxFrameGapMs": 216.69999999999982,
+            "scrollEvents": 7,
+            "scrollY": 1820,
+            "longTaskCount": 7,
+            "longTaskTotalMs": 499
+          },
+          "clickToDialogMs": 794.1000000014901,
+          "firstInputToCorrectResultsMs": 158.80000000074506,
+          "focusedDialog": true,
+          "searchCorrect": true,
+          "errors": [],
+          "overflow": false,
+          "failedIslands": []
+        }
+      ]
+    },
+    "after": {
+      "summary": {
+        "successfulRuns": 3,
+        "median": {
+          "scrollDurationMs": 1414.199999999255,
+          "scrollFrameCount": 22,
+          "scrollMaxFrameGapMs": 233.30000000000018,
+          "scrollLongTaskCount": 4,
+          "scrollLongTaskTotalMs": 259,
+          "scrollY": 1820,
+          "projectClickToDialogMs": 372.5,
+          "searchInputToCorrectResultsMs": 174.2000000011176
+        },
+        "correctness": {
+          "dialogUsableAllRuns": true,
+          "searchCorrectAllRuns": true,
+          "noOverflowAllRuns": true,
+          "noHydrationFailuresAllRuns": true,
+          "noRuntimeErrorsAllRuns": true
+        }
+      },
+      "runs": [
+        {
+          "run": 1,
+          "scroll": {
+            "durationMs": 1407.6999999996278,
+            "frameCount": 22,
+            "maxFrameGapMs": 233.30000000000018,
+            "scrollEvents": 7,
+            "scrollY": 1820,
+            "longTaskCount": 2,
+            "longTaskTotalMs": 166
+          },
+          "clickToDialogMs": 356.80000000074506,
+          "firstInputToCorrectResultsMs": 157.90000000037253,
+          "focusedDialog": true,
+          "searchCorrect": true,
+          "errors": [],
+          "overflow": false,
+          "failedIslands": []
+        },
+        {
+          "run": 2,
+          "scroll": {
+            "durationMs": 1414.199999999255,
+            "frameCount": 23,
+            "maxFrameGapMs": 216.5999999999999,
+            "scrollEvents": 7,
+            "scrollY": 1820,
+            "longTaskCount": 4,
+            "longTaskTotalMs": 259
+          },
+          "clickToDialogMs": 425.09999999962747,
+          "firstInputToCorrectResultsMs": 180.2000000011176,
+          "focusedDialog": true,
+          "searchCorrect": true,
+          "errors": [],
+          "overflow": false,
+          "failedIslands": []
+        },
+        {
+          "run": 3,
+          "scroll": {
+            "durationMs": 1415.70000000149,
+            "frameCount": 19,
+            "maxFrameGapMs": 266.5999999999999,
+            "scrollEvents": 7,
+            "scrollY": 1820,
+            "longTaskCount": 5,
+            "longTaskTotalMs": 354
+          },
+          "clickToDialogMs": 372.5,
+          "firstInputToCorrectResultsMs": 174.2000000011176,
+          "focusedDialog": true,
+          "searchCorrect": true,
+          "errors": [],
+          "overflow": false,
+          "failedIslands": []
+        }
+      ]
+    }
+  }
+}

@@ -1,15 +1,33 @@
-import { useState } from "react";
+import { lazy, Suspense, useState, type ComponentType } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Copy, Mail, Check, Download } from "lucide-react";
+import { Check, Copy, Mail } from "lucide-react";
 import { useI18n } from "../i18n";
 import { gh, EMAIL, FACEBOOK } from "../data/github";
-import { extra } from "../data/extra";
 import { Mark } from "./Mark";
 import { MotionControls } from "./MotionControls";
-import { ProjectBrief } from "./ProjectBrief";
+import { withModuleFallback } from "../lib/optional-module";
 import { CvDownloads } from "./CvDownloads";
 import { asset, GithubIcon, FacebookIcon, scrollToId, stableCurrentYear, useSoftTilt } from "../lib/util";
 import { copyText } from "../lib/clipboard";
+import "./about-contact.css";
+
+function BriefFallback() {
+  const { lang } = useI18n();
+  return (
+    <p className="contact-brief__fallback">
+      {lang === "ar"
+        ? "يمكنك استخدام البريد أعلاه مباشرة. لم يتم إرسال أي شيء من هذه الصفحة."
+        : "You can use the email above directly. Nothing is sent from this page."}
+    </p>
+  );
+}
+
+const LazyProjectBrief = lazy(() =>
+  withModuleFallback<ComponentType>(
+    () => import("./ProjectBrief").then(({ ProjectBrief }) => ({ default: ProjectBrief })),
+    BriefFallback,
+  ),
+);
 
 export function About() {
   const { t } = useI18n();
@@ -71,6 +89,8 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
   const { t, lang } = useI18n();
   const [done, setDone] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
+  const [briefOpen, setBriefOpen] = useState(false);
+  const [briefRequested, setBriefRequested] = useState(false);
   const copy = async () => {
     const copied = await copyText(EMAIL);
     setCopyFailed(!copied);
@@ -101,18 +121,15 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
             <p className="lead">
               {t("contact.sub")}
             </p>
-            <div className="mail-row">
-              <a className="mail-big ltr" dir="ltr" href={`mailto:${EMAIL}`} data-hot>
-                {EMAIL}
+            <div className="mail-row contact-mail-row">
+              <a className="mail-big contact-mail-primary ltr" dir="ltr" href={`mailto:${EMAIL}`} data-hot>
+                <Mail aria-hidden="true" /> <span>{EMAIL}</span>
               </a>
-              <button className="btn ghost" onClick={copy}>
-                {done ? <Check /> : <Copy />} {done ? t("contact.copied") : t("contact.copy")}
+              <button className="btn ghost contact-copy" type="button" onClick={copy}>
+                {done ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />} {done ? t("contact.copied") : t("contact.copy")}
               </button>
-              <a className="btn primary" href={`mailto:${EMAIL}`}>
-                <Mail /> {t("contact.mail")} <ArrowUpRight className="arr" />
-              </a>
             </div>
-            {copyFailed && <p role="alert">{lang === "ar" ? "تعذّر النسخ. يمكنك تحديد البريد ونسخه يدويًا أو الضغط على كتابة بريد." : "Copy failed. Select and copy the email manually, or use Write an email."}</p>}
+            {copyFailed && <p role="alert">{lang === "ar" ? "تعذّر النسخ. يمكنك تحديد البريد ونسخه يدويًا أو فتح رابط البريد." : "Copy failed. Select and copy the email manually, or open the email link."}</p>}
             <div className="socials">
               <a className="social" href={gh.profile.html_url} target="_blank" rel="noreferrer">
                 <GithubIcon />
@@ -121,15 +138,6 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
                   <span className="ltr">@{gh.profile.login}</span>
                 </span>
               </a>
-              {extra.cvUrl[lang] && (
-                <a className="social" href={asset(extra.cvUrl[lang])} target="_blank" rel="noreferrer" download>
-                  <Download />
-                  <span>
-                    <small>CV</small>
-                    {t("contact.cv")}
-                  </span>
-                </a>
-              )}
               {FACEBOOK && (
                 <a className="social" href={FACEBOOK} target="_blank" rel="noreferrer">
                   <FacebookIcon />
@@ -143,7 +151,32 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
           </div>
           <div className="contact-resources">
             <CvDownloads />
-            <ProjectBrief />
+            <details
+              className="contact-brief"
+              dir={lang === "ar" ? "rtl" : "ltr"}
+              onToggle={(event) => {
+                const open = event.currentTarget.open;
+                setBriefOpen(open);
+                if (open) setBriefRequested(true);
+              }}
+            >
+              <summary className="contact-brief__summary">
+                <span>
+                  <span className="contact-brief__eyebrow">{lang === "ar" ? "اختياري" : "Optional"}</span>
+                  <span className="contact-brief__title">{lang === "ar" ? "أرسل تفاصيل مشروعك" : "Share project details"}</span>
+                </span>
+                <span className="contact-brief__marker" aria-hidden="true" />
+              </summary>
+              {!briefRequested ? (
+                <BriefFallback />
+              ) : (
+                <div hidden={!briefOpen}>
+                  <Suspense fallback={<BriefFallback />}>
+                    <LazyProjectBrief />
+                  </Suspense>
+                </div>
+              )}
+            </details>
           </div>
         </div>
         <div className="footer-preferences">

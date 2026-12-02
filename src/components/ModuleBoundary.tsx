@@ -3,7 +3,7 @@ import { useDialogFocus } from "../lib/dialog";
 import { useI18n } from "../i18n";
 import { useRef } from "react";
 
-function ModuleFailure({ onClose }: { onClose: () => void }) {
+export function ModuleFailure({ onClose }: { onClose: () => void }) {
   const { lang } = useI18n();
   const panel = useRef<HTMLDivElement>(null);
   useDialogFocus(panel, onClose);
