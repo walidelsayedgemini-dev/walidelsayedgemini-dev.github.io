@@ -27,7 +27,7 @@ try {
     const html = await readFile(new URL(`../dist/${route}`, import.meta.url), "utf8");
     assert.match(html, /data-ssr-lang="(?:en|ar)"/);
     assert.match(html, /var m="full"/, "HTML and React must share the animated default");
-    assert.doesNotMatch(html, /href="\/story\.css"/, "the complete React home does not need story styles");
+    assert.doesNotMatch(html, /href="[./]*story\.css"/, "the complete React home does not need story styles after Vite rewrites paths");
     assert.match(html, /class="name"/);
     assert.doesNotMatch(html, /class="boot"/);
     assert.doesNotMatch(html, /(?:src|href)="\.\/img\//);
