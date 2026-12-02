@@ -1,14 +1,11 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Check, Lock, Radio, RotateCcw, Search, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { ArrowUpRight, RotateCcw, Search, X } from "lucide-react";
 import { useI18n, type Bi } from "../i18n";
 import { projects, projectData, featured, others, type Project } from "../data/projects";
-import { highlights } from "../data/highlights";
 import { caseStudyPath } from "../data/case-studies";
-const ProjectModal = lazy(() => import("./ProjectModal").then((m) => ({ default: m.ProjectModal })));
-import { asset, usePrefersReduced, useSoftTilt, GithubIcon } from "../lib/util";
-import { ModuleBoundary } from "./ModuleBoundary";
-import { SOFT_EASE } from "../lib/motion-profile";
+import { asset } from "../lib/util";
+import { ModuleBoundary, ModuleFailure } from "./ModuleBoundary";
 import "./work-controls.css";
 type WorkFilter = "all" | "live" | "web" | "mobile" | "games";
 type DiscoveryCategory = Exclude<WorkFilter, "all">;
@@ -82,217 +79,107 @@ function indexProjects(): IndexedProject[] {
   });
 }
 
-function Card({ p, i, onOpen }: { p: Project; i: number; onOpen: () => void }) {
-  const { t, pick, num } = useI18n();
-  const d = projectData(p);
-  const tilt = useSoftTilt<HTMLElement>(4);
-  const reduced = usePrefersReduced();
+// Scannable outcomes and responsibilities; full specifications remain in the study/dialog.
+const summaries: Partial<Record<string, { outcome: Bi; role?: Bi }>> = {
+  linkme: {
+    outcome: { en: "Practise English with lessons in Egyptian Arabic and get immediate feedback on your pronunciation.", ar: "اتعلّم الإنجليزي بشرح بالمصري، وجرّب نطقك وخد ملاحظات فورية." },
+    role: { en: "I built the learning experience, API and database, and deployed the platform.", ar: "صمّمت تجربة التعلّم، وبنيت الواجهة والخادم وقاعدة البيانات، ونشرت المنصة." },
+  },
+  firdaws: {
+    outcome: { en: "Find prayer times, Qibla and daily readings in one app, with adhan reminders on Android.", ar: "اعرف مواقيت الصلاة واتجاه القبلة، واقرأ وردك في تطبيق واحد، مع تنبيه الأذان على أندرويد." },
+    role: { en: "I built the Flutter app and its native Android prayer alerts.", ar: "طوّرت تطبيق Flutter وبرمجت تنبيهات الأذان الأصلية لأندرويد." },
+  },
+  cheese: { outcome: { en: "Pass one phone around and work out who ate the cheese, even without an internet connection.", ar: "مرّروا موبايل واحد بينكم واكتشفوا مين أكل الجبنة، حتى من غير نت." } },
+  arcade: { outcome: { en: "Challenge a friend to ten offline games on one phone, from air hockey to a penalty shootout.", ar: "اتحدّى صاحبك في عشر ألعاب على نفس الموبايل من غير نت، من الهوكي لضربات الجزاء." } },
+  ludo: { outcome: { en: "Pick an Egyptian character and play Ludo against opponents with three difficulty levels.", ar: "اختار شخصية مصرية والعب ليدو ضد الكمبيوتر على واحد من تلات مستويات صعوبة." } },
+  crime: { outcome: { en: "Compare evidence and interrogation notes to find the killer in an offline social deduction game.", ar: "قارن الأدلة بمحاضر الاستجواب واكشف القاتل في لعبة استنتاج جماعية من غير نت." } },
+  fit: { outcome: { en: "Follow a voice-guided workout offline and see which muscles each exercise works.", ar: "اتمرّن مع مدرّب صوتي من غير نت، وشوف كل تمرين بيشغّل أنهي عضلات." } },
+  journal: { outcome: { en: "Record voice notes and revisit a month of moods in a private, offline journal.", ar: "سجّل يومياتك بصوتك وارجع لشهر كامل من تغيّرات مزاجك، في مفكرة خاصة من غير نت." } },
+  lastthread: {
+    outcome: { en: "Follow clues across Alexandria to solve your uncle’s disappearance in a mystery played entirely in Egyptian Arabic.", ar: "تتبّع الأدلة في إسكندرية عشان تحلّ لغز اختفاء خالك، في لعبة تحقيق بالمصري." },
+    role: { en: "I wrote the story and built the game engine, sound and Android release.", ar: "كتبت القصة وطوّرت محرّك اللعبة والصوت وجهّزت نسخة أندرويد." },
+  },
+};
 
+function ProjectImage({ p }: { p: Project }) {
+  return <img className="gallery-shot" src={asset(p.shot ?? p.cover)} alt="" width={p.shot ? 1100 : 1280} height={p.shot ? 656 : 800} loading="lazy" decoding="async" />;
+}
+
+function ProjectSource({ p }: { p: Project }) {
+  const { lang, t, pick } = useI18n();
+  const repo = projectData(p);
+  const label = repo.private ? (p.live ? (lang === "ar" ? "الكود خاص" : "Private source") : t("work.private")) : t("work.repo");
+  if (repo.private && p.live) return <span className="gallery-source">{label}</span>;
+  return <a className="gallery-source" href={repo.private ? "#contact" : repo.url} target={repo.private ? undefined : "_blank"} rel={repo.private ? undefined : "noreferrer"} aria-label={`${pick(p.name)} — ${label}`}>{label}</a>;
+}
+
+function Card({ p, i, onOpen }: { p: Project; i: number; onOpen: () => void }) {
+  const { t, pick, lang } = useI18n();
+  const summary = summaries[p.id];
   return (
-    <motion.article
-      ref={tilt.ref}
-      className="card"
-      style={{ ["--c" as string]: p.color, ...tilt.style }}
-      onPointerMove={tilt.move}
-      onPointerLeave={tilt.reset}
-      onClick={(e) => {
-        if (!(e.target as HTMLElement).closest("a, button")) onOpen();
-      }}
-      initial={reduced ? false : { opacity: 0, y: 24, scale: 0.995 }}
-      animate={reduced ? { opacity: 1, y: 0, scale: 1 } : undefined}
-      whileInView={reduced ? undefined : { opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: "0px 0px -4% 0px" }}
-      onViewportEnter={() => tilt.ref.current?.classList.add("in")}
-      transition={reduced ? { duration: 0 } : { duration: 0.6, delay: (i % 3) * 0.05, ease: SOFT_EASE }}
-    >
-      <div className="glare" />
+    <article className="card" style={{ ["--c" as string]: p.color }} onClick={(e) => {
+      if (!(e.target as HTMLElement).closest("a, button")) onOpen();
+    }}>
       <div className="card-media">
-        <img className="cv" src={asset(p.cover)} alt={`${pick(p.name)} — ${pick(p.kind)}`} loading="lazy" decoding="async" width={1280} height={800} />
+        <ProjectImage p={p} />
         <span className="card-idx">{String(i + 1).padStart(2, "0")}</span>
-        {p.live ? (
-          <span className="vis live">
-            <Radio /> LIVE
-          </span>
-        ) : d.private ? (
-          <span className="vis">
-            <Lock /> {t("work.private")}
-          </span>
-        ) : (
-          <span className="vis">
-            <GithubIcon width={12} height={12} /> Public
-          </span>
-        )}
-        {p.shot && (
-          <div className="shot">
-            <div className="bar">
-              <i />
-              <i />
-              <i />
-            </div>
-            <img src={asset(p.shot)} alt="" loading="lazy" decoding="async" />
-          </div>
-        )}
-        {p.shotM && <img className="shotm" src={asset(p.shotM)} alt="" loading="lazy" decoding="async" />}
       </div>
       <div className="card-body">
         <div className="card-kind">{pick(p.kind)}</div>
         <h3>{pick(p.name)}</h3>
-        <p>{pick(p.desc)}</p>
-        <div className="tags">
-          {p.tags.map((x) => (
-            <span key={x}>{x}</span>
-          ))}
-        </div>
-        <div className="card-foot">
-          <span className="cm">
-            {num(d.commits)} {t("work.commits")}
-          </span>
-          <div className="card-links">
-            <button
-              className="lnk"
-              type="button"
-              aria-haspopup="dialog"
-              aria-label={`${pick(p.name)} — ${pick(workCopy.quickDetails)}`}
-              onClick={onOpen}
-            >
-              {pick(workCopy.quickDetails)}
-            </button>
-            {p.live && (
-              <a className="lnk main" href={p.live} target="_blank" rel="noreferrer">
-                {t("work.live")} <ArrowUpRight />
-              </a>
-            )}
-            {d.private ? (
-              <span className="lnk dis">
-                <Lock /> {t("work.private")}
-              </span>
-            ) : (
-              <a className="lnk" href={d.url} target="_blank" rel="noreferrer">
-                <GithubIcon width={12} height={12} /> {t("work.repo")}
-              </a>
-            )}
-          </div>
-        </div>
+        <p>{pick(summary?.outcome ?? p.desc)}</p>
+        <div className="card-foot"><div className="card-links">
+          {p.live && <a className="lnk main" href={p.live} target="_blank" rel="noreferrer">{t("work.live")} <ArrowUpRight /></a>}
+          {p.role && <a className="lnk" href={caseStudyPath(p.id, lang)}>{pick(workCopy.readFullCase)}</a>}
+          <button className={p.live ? "lnk" : "lnk main"} type="button" aria-haspopup="dialog" aria-label={`${pick(p.name)} — ${pick(workCopy.quickDetails)}`} onClick={onOpen}>{pick(workCopy.quickDetails)}</button>
+          <ProjectSource p={p} />
+        </div></div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
 function Case({ p, i, onOpen }: { p: Project; i: number; onOpen: () => void }) {
-  const { t, pick, num, lang } = useI18n();
-  const d = projectData(p);
-  const reduced = usePrefersReduced();
-  const items = (highlights[p.id] ?? []).slice(0, 3);
-  const total = Object.values(d.languages).reduce((a, b) => a + b, 0) || 1;
-  const langs = Object.entries(d.languages)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
-    .map(([n, b]) => `${n} ${Math.round((b / total) * 100)}%`);
+  const { t, pick, lang } = useI18n();
+  const study = caseStudyPath(p.id, lang);
+  const summary = summaries[p.id];
+  const role = summary?.role ?? p.role;
   return (
-    <motion.article
-      className={`case${i % 2 ? " flip" : ""}`}
-      style={{ ["--c" as string]: p.color }}
-      initial={reduced ? false : { opacity: 0, y: 24 }}
-      animate={reduced ? { opacity: 1, y: 0 } : undefined}
-      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -4% 0px" }}
-      transition={reduced ? { duration: 0 } : { duration: 0.65, ease: SOFT_EASE }}
-    >
-      <button className="case-media" type="button" onClick={onOpen} aria-haspopup="dialog" aria-label={`${pick(p.name)} — ${t("work.details")}`}>
-        <img className="cv" src={asset(p.cover)} alt="" loading="lazy" decoding="async" width={1280} height={800} />
-        {p.shot && (
-          <div className="shot">
-            <div className="bar">
-              <i />
-              <i />
-              <i />
-            </div>
-            <img src={asset(p.shot)} alt="" loading="lazy" decoding="async" />
-          </div>
-        )}
-        {p.shotM && <img className="shotm" src={asset(p.shotM)} alt="" loading="lazy" decoding="async" />}
-        <span className="vis live">
-          <Radio /> LIVE
-        </span>
+    <article className={`case${i % 2 ? " flip" : ""}`} style={{ ["--c" as string]: p.color }}>
+      <button className="case-media" type="button" onClick={onOpen} aria-haspopup="dialog" aria-label={`${pick(p.name)} — ${pick(workCopy.quickDetails)}`}>
+        <ProjectImage p={p} />
         <span className="case-media__open" aria-hidden="true"><ArrowUpRight size={19} /></span>
       </button>
       <div className="case-body">
-        <div className="case-top mono">
-          <span>{String(i + 1).padStart(2, "0")}</span>
-          <i />
-          <span>{t("work.featured")}</span>
-        </div>
-        <div className="card-kind">{pick(p.kind)}</div>
+        <div className="case-top mono"><span>{String(i + 1).padStart(2, "0")}</span><i /><span>{pick(p.kind)}</span></div>
         <h3>{pick(p.name)}</h3>
-        <p className="case-desc">{pick(p.desc)}</p>
-        <dl className="case-facts">
-          {p.role && (
-            <div>
-              <dt>{t("work.role")}</dt>
-              <dd>{pick(p.role)}</dd>
-            </div>
-          )}
-          {p.platform && (
-            <div>
-              <dt>{t("work.platform")}</dt>
-              <dd>{pick(p.platform)}</dd>
-            </div>
-          )}
-        </dl>
-        {items.length > 0 && (
-          <>
-            <div className="case-label">{t("work.built")}</div>
-            <ul className="case-list">
-              {items.map((h, k) => (
-                <li key={k}>
-                  <Check size={15} />
-                  <span>{pick(h)}</span>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        <div className="tags">
-          {p.tags.map((x) => (
-            <span key={x}>{x}</span>
-          ))}
-        </div>
-        <div className="case-metrics mono">
-          <span>
-            <b>{num(d.commits)}</b> {t("work.commits")}
-          </span>
-          <span className="ltr">{langs.join(" · ")}</span>
-        </div>
+        <p className="case-desc">{pick(summary?.outcome ?? p.desc)}</p>
+        {role && <dl className="case-facts"><div><dt>{t("work.role")}</dt><dd>{pick(role)}</dd></div></dl>}
         <div className="case-cta">
-          {p.live && (
-            <a className="btn primary" href={p.live} target="_blank" rel="noreferrer">
-              {t("work.live")} <ArrowUpRight size={16} className="arr" />
-            </a>
-          )}
-          <a className="btn ghost" href={caseStudyPath(p.id, lang)}>
-            {pick(workCopy.readFullCase)} <ArrowUpRight size={16} className="arr" />
-          </a>
-          <button className="btn text" type="button" onClick={onOpen} aria-haspopup="dialog">
-            {pick(workCopy.quickDetails)}
-          </button>
-          {d.private ? (
-            <span className="lnk dis">
-              <Lock /> {t("work.private")}
-            </span>
-          ) : (
-            <a className="lnk" href={d.url} target="_blank" rel="noreferrer">
-              <GithubIcon width={12} height={12} /> {t("work.repo")}
-            </a>
-          )}
+          {p.live && <a className="btn primary" href={p.live} target="_blank" rel="noreferrer">{t("work.live")} <ArrowUpRight size={16} className="arr" /></a>}
+          <a className={p.live ? "btn ghost" : "btn primary"} href={study}>{pick(workCopy.readFullCase)} <ArrowUpRight size={16} className="arr" /></a>
+          <ProjectSource p={p} />
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
 export function Work() {
   const { t, pick, num, lang } = useI18n();
   const [openId, setOpenId] = useState<string | null>(null);
+  const [Panel, setPanel] = useState<typeof import("./ProjectModal").ProjectModal | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  useEffect(() => {
+    if (!openId || Panel || loadFailed) return;
+    let active = true;
+    // Commit the actual dialog as soon as the on-demand import is ready. A
+    // new Suspense boundary would otherwise delay even a resolved local chunk.
+    import("./ProjectModal").then(({ ProjectModal }) => {
+      if (active) setPanel(() => ProjectModal);
+    }, () => { if (active) setLoadFailed(true); });
+    return () => { active = false; };
+  }, [openId, Panel, loadFailed]);
   const [filter, setFilter] = useState<WorkFilter>("all");
   const [query, setQuery] = useState("");
   const projectIndex = useMemo(indexProjects, []);
@@ -434,9 +321,8 @@ export function Work() {
       )}
       <AnimatePresence>{openProject && (
         <ModuleBoundary key={openProject.id} onClose={() => setOpenId(null)}>
-          <Suspense fallback={null}>
-            <ProjectModal p={openProject} onClose={() => setOpenId(null)} />
-          </Suspense>
+          {Panel ? <Panel p={openProject} onClose={() => setOpenId(null)} /> : loadFailed ? <ModuleFailure onClose={() => setOpenId(null)} /> :
+            <span className="work-discovery__sr-only" role="status">{lang === "ar" ? "جارٍ فتح تفاصيل المشروع" : "Opening project details"}</span>}
         </ModuleBoundary>
         )}</AnimatePresence>
     </section>

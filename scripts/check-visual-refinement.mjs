@@ -11,6 +11,7 @@ try {
   const { I18nProvider } = await server.ssrLoadModule("/src/i18n.tsx");
   const { Hero, Nav } = await server.ssrLoadModule("/src/components/Hero.tsx");
   const { Contact } = await server.ssrLoadModule("/src/components/AboutContact.tsx");
+  const { projects, projectData } = await server.ssrLoadModule("/src/data/projects.ts");
   const { Work } = await server.ssrLoadModule("/src/components/Work.tsx");
   const { Stack } = await server.ssrLoadModule("/src/components/Sections.tsx");
   const { getEffectiveMotionMode } = await server.ssrLoadModule("/src/lib/motion.ts");
@@ -55,6 +56,10 @@ try {
       assert.match(hero, /img\/walid\.webp/);
       assert.match(hero, lang === "ar" ? /وليد/ : /WALID/);
       assert.equal((hero.match(/<h1\b/g) ?? []).length, 1);
+      const proof = hero.match(/<p class="hero-proof">(.*?)<\/p>/s)?.[1] ?? "";
+      const fmt = new Intl.NumberFormat(lang === "ar" ? "ar-EG" : "en");
+      assert.deepEqual([...proof.matchAll(/<strong>(.*?)<\/strong>/g)].map(m => m[1]),
+        [projects.length, projects.filter(p => p.live).length].map(n => fmt.format(n)), "Hero proof must match real portfolio entries and demos");
       const nav = render(Nav, { openPalette() {} });
       assert.match(nav, /id="mobile-navigation"/);
       assert.match(nav, /aria-expanded="false"/);
@@ -64,11 +69,14 @@ try {
       assert.match(contact, /class="contact-grid"/);
       assert.match(contact, /class="contact-direct"/);
       assert.match(contact, /class="contact-resources"/);
-      assert(contact.indexOf('class="mail-row"') < contact.indexOf('class="contact-resources"'));
+      assert.match(contact, /<div class="mail-row contact-mail-row"><a[^>]+href="mailto:[^"]+"/);
+      assert(contact.indexOf('class="mail-row ') < contact.indexOf('class="contact-resources"'));
       const cvPaths = new Set(contact.match(/\/cv\/[^"<> ]+\.pdf/g) ?? []);
       assert.equal(cvPaths.size, 6, "All six bilingual CV downloads remain available");
       assert.match(contact, /mailto:/);
-      assert.match(contact, /class="project-brief/);
+      assert.equal((contact.match(/href="mailto:/g) ?? []).length, 1);
+      assert.match(contact, /<details class="contact-brief"[^>]*><summary/);
+      assert(!contact.includes('id="project-brief-type"'), "Do not load the form until requested");
       assert.match(contact, /class="footer-preferences"/);
       assert(!contact.includes('type="password"'));
 
@@ -76,6 +84,20 @@ try {
       assert.equal((work.match(/class="case(?: flip)?"/g) ?? []).length, 3);
       assert.equal((work.match(/class="card"/g) ?? []).length, 6);
       assert.equal((work.match(/class="case-media__open"/g) ?? []).length, 3);
+      const cases = [...work.matchAll(/<article class="case(?: flip)?"[\s\S]*?<\/article>/g)];
+      for (const [card] of cases) {
+        assert.equal((card.match(/<img /g) ?? []).length, 1);
+        assert.match(card, /src="[^"]*img\/shot-[^"]+\.webp"/);
+        assert.match(card, /class="case-facts"/);
+        assert.match(card, /class="case-cta"><a class="btn primary" href="https:/);
+        assert(!/class="(?:case-metrics|case-list|tags)"/.test(card));
+      }
+      for (const p of projects) {
+        const repo = projectData(p);
+        if (!repo.private) assert(work.includes(`href="${repo.url}"`), `${p.id}: public source missing from HTML`);
+      }
+      assert.equal((work.match(/class="gallery-source" href="#contact"/g) ?? []).length,
+        projects.filter(p => projectData(p).private && !p.live).length, "Private demos should have a native contact link");
       assert.match(work, /aria-pressed="true"/);
       assert.match(work, /projects\/linkme\//);
       const stack = render(Stack);
