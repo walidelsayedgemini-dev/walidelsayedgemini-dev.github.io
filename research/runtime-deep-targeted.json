@@ -1,0 +1,36 @@
+[
+  {
+    "scenario": "light-desktop",
+    "contrast": {
+      "color": "rgb(243, 238, 227)",
+      "bg": "rgba(8, 11, 17, 0.98)",
+      "ratio": 17.021634961568594
+    },
+    "badge": {
+      "color": "rgb(243, 238, 227)",
+      "bg": "rgba(11, 14, 19, 0.92)"
+    },
+    "errors": []
+  },
+  {
+    "scenario": "light-mobile-ar",
+    "contrast": {
+      "color": "rgb(243, 238, 227)",
+      "bg": "rgba(8, 11, 17, 0.98)",
+      "ratio": 17.021634961568594
+    },
+    "badge": {
+      "color": "rgb(243, 238, 227)",
+      "bg": "rgba(11, 14, 19, 0.92)"
+    },
+    "errors": []
+  },
+  {
+    "scenario": "missing-texture",
+    "errors": []
+  },
+  {
+    "scenario": "no-canvas",
+    "errors": []
+  }
+]

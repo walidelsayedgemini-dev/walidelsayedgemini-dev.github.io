@@ -33,8 +33,10 @@ function useLive(): Live | null {
   const [live, setLive] = useState<Live | null>(null);
   useEffect(() => {
     const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), 7000);
-    (async () => {
+    let timeout = 0;
+    let idle = 0;
+    const refresh = async () => {
+      timeout = window.setTimeout(() => ctl.abort(), 7000);
       try {
         const [u, r] = await Promise.all([
           fetch(`https://api.github.com/users/${LOGIN}`, { signal: ctl.signal }).then((x) => (x.ok ? x.json() : Promise.reject())),
@@ -45,9 +47,15 @@ function useLive(): Live | null {
       } catch {
         /* offline / rate-limited: keep the baked snapshot */
       }
-    })();
+    };
+    const timer = window.setTimeout(() => {
+      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(() => { void refresh(); }, { timeout: 2000 });
+      else void refresh();
+    }, 1600);
     return () => {
-      clearTimeout(t);
+      clearTimeout(timer);
+      clearTimeout(timeout);
+      if (idle) window.cancelIdleCallback(idle);
       ctl.abort();
     };
   }, []);

@@ -126,15 +126,12 @@ export default defineConfig({
   plugins: [staticSeoRoutes(), react()],
   server: { host: "0.0.0.0", port: 3000, allowedHosts: true },
   preview: { host: "0.0.0.0", port: 3000, allowedHosts: true },
-  // Cosmos is deferred; discover its large dependency before the first idle import.
-  optimizeDeps: { include: ["three"] },
   build: {
     outDir: "dist",
     chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
         manualChunks(id: string) {
-          if (id.includes("node_modules/three")) return "three";
           if (id.includes("node_modules/framer-motion") || id.includes("node_modules/motion-")) return "motion";
         },
       },

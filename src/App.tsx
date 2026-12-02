@@ -30,11 +30,19 @@ function DeferredCosmos() {
     }
     // Never compete with first paint; Lite/Off keep the original CSS star sky.
     let idle = 0;
-    const timer = window.setTimeout(() => {
-      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(() => setReady(true), { timeout: 2000 });
-      else setReady(true);
-    }, 2000);
-    return () => { clearTimeout(timer); if (idle) window.cancelIdleCallback(idle); };
+    let timer = 0;
+    const cancel = () => { clearTimeout(timer); timer = 0; if (idle) window.cancelIdleCallback(idle); idle = 0; };
+    const schedule = () => {
+      cancel();
+      if (document.hidden) return;
+      timer = window.setTimeout(() => {
+        if ("requestIdleCallback" in window) idle = window.requestIdleCallback(() => { if (!document.hidden) setReady(true); }, { timeout: 1500 });
+        else setReady(true);
+      }, 1200);
+    };
+    document.addEventListener("visibilitychange", schedule);
+    schedule();
+    return () => { cancel(); document.removeEventListener("visibilitychange", schedule); };
   }, [effectiveMode]);
   return (
     <>
@@ -65,26 +73,71 @@ function Shell() {
   }, [effectiveMode]);
 
   useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) entry.target.toggleAttribute("data-motion-paused", !entry.isIntersecting);
+    }, { rootMargin: "150px" });
+    const animatedStages = document.querySelectorAll(".hero, .marquee");
+    animatedStages.forEach((element) => observer.observe(element));
+    return () => {
+      observer.disconnect();
+      animatedStages.forEach((element) => element.removeAttribute("data-motion-paused"));
+    };
+  }, []);
+
+  useEffect(() => {
     if (effectiveMode !== "full" || !window.matchMedia("(pointer: fine) and (min-width: 901px)").matches) return;
     let disposed = false;
+    let loading = false;
     let lenis: Lenis | undefined;
     let raf = 0;
-    const loop = (time: number) => { lenis?.raf(time); raf = requestAnimationFrame(loop); };
+    const subscriptions: (() => void)[] = [];
+    const wake = () => {
+      if (lenis && !lenis.isStopped && !document.hidden && !raf) raf = requestAnimationFrame(loop);
+    };
+    const loop = (time: number) => {
+      raf = 0;
+      lenis?.raf(time);
+      if (lenis?.isScrolling === "smooth") wake();
+    };
     const onVisibility = () => {
       cancelAnimationFrame(raf);
-      if (lenis && !document.hidden) raf = requestAnimationFrame(loop);
+      raf = 0;
+      if (lenis?.isScrolling === "smooth") wake();
     };
-    void import("lenis").then(({ default: SmoothScroll }) => {
-      if (disposed) return;
-      lenis = new SmoothScroll({ duration: 0.65, easing: easeOutCubic, smoothWheel: true, syncTouch: false });
-      (window as unknown as { __lenis: Lenis }).__lenis = lenis;
-      if (document.body.classList.contains("locked") || document.documentElement.style.overflow === "hidden") lenis.stop();
-      document.addEventListener("visibilitychange", onVisibility);
-      onVisibility();
-    }).catch(() => { /* Native scrolling stays usable if optional smoothing cannot load. */ });
+    const removeIntent = () => {
+      window.removeEventListener("wheel", start);
+      window.removeEventListener("keydown", onKeyIntent);
+      document.removeEventListener("pointerdown", onPointerIntent);
+    };
+    const start = () => {
+      if (loading || disposed || document.hidden) return;
+      loading = true;
+      removeIntent();
+      void import("lenis").then(({ default: SmoothScroll }) => {
+        if (disposed) return;
+        lenis = new SmoothScroll({ duration: 0.65, easing: easeOutCubic, smoothWheel: true, syncTouch: false });
+        const originalScrollTo = lenis.scrollTo.bind(lenis);
+        lenis.scrollTo = (...args: Parameters<Lenis["scrollTo"]>) => { originalScrollTo(...args); wake(); };
+        subscriptions.push(lenis.on("virtual-scroll", wake), lenis.on("scroll", wake));
+        (window as unknown as { __lenis: Lenis }).__lenis = lenis;
+        if (document.body.classList.contains("locked") || document.documentElement.style.overflow === "hidden") lenis.stop();
+        document.addEventListener("visibilitychange", onVisibility);
+      }).catch(() => { /* Native scrolling stays usable if optional smoothing cannot load. */ });
+    };
+    const onKeyIntent = (event: KeyboardEvent) => {
+      if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) start();
+    };
+    const onPointerIntent = (event: PointerEvent) => {
+      if ((event.target as Element)?.closest?.('a[href^="#"],.dots button')) start();
+    };
+    window.addEventListener("wheel", start, { passive: true });
+    window.addEventListener("keydown", onKeyIntent);
+    document.addEventListener("pointerdown", onPointerIntent, { passive: true });
     return () => {
       disposed = true;
+      removeIntent();
       cancelAnimationFrame(raf);
+      subscriptions.forEach((unsubscribe) => unsubscribe());
       document.removeEventListener("visibilitychange", onVisibility);
       lenis?.destroy();
       if ((window as unknown as { __lenis?: Lenis }).__lenis === lenis) delete (window as unknown as { __lenis?: Lenis }).__lenis;

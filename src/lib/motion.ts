@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 export type MotionMode = "full" | "lite" | "off";
 
@@ -31,12 +31,10 @@ export function getEffectiveMotionMode(mode: MotionMode = getMotionMode()): Moti
   }
 }
 
-/** Suitable for non-React consumers that need the initial effective mode. */
 export function getInitialEffectiveMotionMode(): MotionMode {
   return getEffectiveMotionMode(getMotionMode());
 }
 
-/** Persist a choice and notify subscribers in this tab. */
 export function setMotionMode(mode: MotionMode): void {
   if (!isMotionMode(mode)) return;
   try {
@@ -48,55 +46,45 @@ export function setMotionMode(mode: MotionMode): void {
   window.dispatchEvent(new Event(MOTION_PREFERENCE_EVENT));
 }
 
-interface MotionSnapshot {
-  mode: MotionMode;
-  effectiveMode: MotionMode;
-}
-
+interface MotionSnapshot { mode: MotionMode; effectiveMode: MotionMode }
+let snapshot: MotionSnapshot | undefined;
 function readSnapshot(): MotionSnapshot {
   const mode = getMotionMode();
-  return { mode, effectiveMode: getEffectiveMotionMode(mode) };
+  const effectiveMode = getEffectiveMotionMode(mode);
+  if (!snapshot || snapshot.mode !== mode || snapshot.effectiveMode !== effectiveMode) snapshot = { mode, effectiveMode };
+  return snapshot;
 }
 
-/**
- * Shared motion setting for controls and animation systems.
- * `mode` is the user's saved choice; `effectiveMode` includes the OS override.
- */
-export function useMotionPreference(): {
-  mode: MotionMode;
-  setMode: (mode: MotionMode) => void;
-  effectiveMode: MotionMode;
-} {
-  const [snapshot, setSnapshot] = useState<MotionSnapshot>(readSnapshot);
-
-  useEffect(() => {
-    const sync = () => setSnapshot(readSnapshot());
+// One browser subscription for the entire portfolio, not three listeners and an
+// unconditional post-mount state update for every reveal, card and heading.
+const listeners = new Set<() => void>();
+let disconnect: (() => void) | undefined;
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  if (listeners.size === 1) {
+    const sync = () => { for (const notify of listeners) notify(); };
     const onStorage = (event: StorageEvent) => {
-      if (event.key === null || event.key === STORAGE_KEY) {
-        volatileMode = null;
-        sync();
-      }
+      if (event.key === null || event.key === STORAGE_KEY) { volatileMode = null; sync(); }
     };
     const media = window.matchMedia(REDUCED_QUERY);
-
     window.addEventListener(MOTION_PREFERENCE_EVENT, sync);
     window.addEventListener("storage", onStorage);
     if (typeof media.addEventListener === "function") media.addEventListener("change", sync);
     else media.addListener(sync);
-    sync();
-
-    return () => {
+    disconnect = () => {
       window.removeEventListener(MOTION_PREFERENCE_EVENT, sync);
       window.removeEventListener("storage", onStorage);
       if (typeof media.removeEventListener === "function") media.removeEventListener("change", sync);
       else media.removeListener(sync);
     };
-  }, []);
+  }
+  return () => {
+    listeners.delete(listener);
+    if (!listeners.size) { disconnect?.(); disconnect = undefined; }
+  };
+}
 
-  const setMode = useCallback((mode: MotionMode) => {
-    setMotionMode(mode);
-    setSnapshot(readSnapshot());
-  }, []);
-
-  return { mode: snapshot.mode, setMode, effectiveMode: snapshot.effectiveMode };
+export function useMotionPreference() {
+  const value = useSyncExternalStore(subscribe, readSnapshot, readSnapshot);
+  return { ...value, setMode: setMotionMode };
 }

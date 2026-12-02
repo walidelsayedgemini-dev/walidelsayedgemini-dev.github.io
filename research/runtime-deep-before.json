@@ -1,0 +1,434 @@
+[
+  {
+    "scenario": "desktop",
+    "load": {
+      "resources": [
+        {
+          "name": "index-BIowQGSX.js",
+          "type": "script",
+          "bytes": 355017
+        },
+        {
+          "name": "rolldown-runtime-WkwZ5CU-.js",
+          "type": "other",
+          "bytes": 599
+        },
+        {
+          "name": "motion-DWQowmUK.js",
+          "type": "other",
+          "bytes": 181244
+        },
+        {
+          "name": "index-BgtGibCc.css",
+          "type": "link",
+          "bytes": 122739
+        },
+        {
+          "name": "walid.webp",
+          "type": "link",
+          "bytes": 27592
+        },
+        {
+          "name": "story.css",
+          "type": "link",
+          "bytes": 20014
+        },
+        {
+          "name": "inter-latin-wght-normal-Dx4kXJAl.woff2",
+          "type": "css",
+          "bytes": 48256
+        },
+        {
+          "name": "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+          "type": "css",
+          "bytes": 41344
+        },
+        {
+          "name": "jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+          "type": "css",
+          "bytes": 40404
+        },
+        {
+          "name": "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+          "type": "css",
+          "bytes": 22128
+        },
+        {
+          "name": "readex-pro-arabic-wght-normal-DiwT_uOQ.woff2",
+          "type": "css",
+          "bytes": 22864
+        },
+        {
+          "name": "walidelsayedgemini-dev",
+          "type": "fetch",
+          "bytes": 0
+        },
+        {
+          "name": "repos?sort=pushed&per_page=1",
+          "type": "fetch",
+          "bytes": 0
+        },
+        {
+          "name": "lenis-CYImKCAN.js",
+          "type": "script",
+          "bytes": 18775
+        },
+        {
+          "name": "favicon.png",
+          "type": "other",
+          "bytes": 14689
+        },
+        {
+          "name": "favicon.svg",
+          "type": "other",
+          "bytes": 1284
+        },
+        {
+          "name": "Cosmos-lw5zlAwe.js",
+          "type": "script",
+          "bytes": 20305
+        },
+        {
+          "name": "three-B8Z-5DhD.js",
+          "type": "script",
+          "bytes": 527055
+        }
+      ],
+      "mode": "full",
+      "canvas": [
+        {
+          "width": 1440,
+          "height": 900
+        }
+      ],
+      "long": [
+        379,
+        81,
+        115,
+        118,
+        439,
+        183,
+        171,
+        149,
+        168,
+        153,
+        173,
+        168,
+        159,
+        165,
+        167,
+        161,
+        180,
+        149,
+        174,
+        157,
+        158,
+        170,
+        162
+      ],
+      "cls": 0.004348339441872428
+    },
+    "loadElapsed": 19007,
+    "idle": {
+      "TaskDuration": 4.523409,
+      "ScriptDuration": 0.022682999999999953,
+      "RecalcStyleDuration": 0.017038000000000025,
+      "LayoutDuration": 0,
+      "LayoutCount": 0,
+      "RecalcStyleCount": 27
+    },
+    "scroll": {
+      "TaskDuration": 5.54161,
+      "ScriptDuration": 0.084368,
+      "RecalcStyleDuration": 0.05708399999999997,
+      "LayoutDuration": 0.01725199999999999,
+      "LayoutCount": 26,
+      "RecalcStyleCount": 71
+    },
+    "skyDrawCallsPerSecond": 26,
+    "frames": {
+      "median": 166.8000000000011,
+      "p95": 266.6999999999998,
+      "max": 449.9000000000001
+    },
+    "errors": []
+  },
+  {
+    "scenario": "mobile",
+    "load": {
+      "resources": [
+        {
+          "name": "index-BIowQGSX.js",
+          "type": "script",
+          "bytes": 355017
+        },
+        {
+          "name": "rolldown-runtime-WkwZ5CU-.js",
+          "type": "other",
+          "bytes": 599
+        },
+        {
+          "name": "motion-DWQowmUK.js",
+          "type": "other",
+          "bytes": 181244
+        },
+        {
+          "name": "index-BgtGibCc.css",
+          "type": "link",
+          "bytes": 122739
+        },
+        {
+          "name": "walid.webp",
+          "type": "link",
+          "bytes": 27592
+        },
+        {
+          "name": "story.css",
+          "type": "link",
+          "bytes": 20014
+        },
+        {
+          "name": "inter-latin-wght-normal-Dx4kXJAl.woff2",
+          "type": "css",
+          "bytes": 48256
+        },
+        {
+          "name": "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+          "type": "css",
+          "bytes": 41344
+        },
+        {
+          "name": "jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+          "type": "css",
+          "bytes": 40404
+        },
+        {
+          "name": "readex-pro-arabic-wght-normal-DiwT_uOQ.woff2",
+          "type": "css",
+          "bytes": 22864
+        },
+        {
+          "name": "walidelsayedgemini-dev",
+          "type": "fetch",
+          "bytes": 0
+        },
+        {
+          "name": "repos?sort=pushed&per_page=1",
+          "type": "fetch",
+          "bytes": 0
+        },
+        {
+          "name": "favicon.png",
+          "type": "other",
+          "bytes": 14689
+        },
+        {
+          "name": "favicon.svg",
+          "type": "other",
+          "bytes": 1284
+        },
+        {
+          "name": "Cosmos-lw5zlAwe.js",
+          "type": "script",
+          "bytes": 20305
+        },
+        {
+          "name": "three-B8Z-5DhD.js",
+          "type": "script",
+          "bytes": 527055
+        }
+      ],
+      "mode": "full",
+      "canvas": [
+        {
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "long": [
+        550,
+        592,
+        251,
+        302,
+        541,
+        264,
+        144,
+        109,
+        112,
+        54,
+        116,
+        424,
+        83,
+        55,
+        59,
+        55,
+        58,
+        54,
+        57,
+        63,
+        56,
+        58,
+        63,
+        50,
+        50,
+        50,
+        50
+      ],
+      "cls": 0.0003978041153440122
+    },
+    "loadElapsed": 19480,
+    "idle": {
+      "TaskDuration": 4.7119740000000006,
+      "ScriptDuration": 0.25407099999999994,
+      "RecalcStyleDuration": 0.319986,
+      "LayoutDuration": 0,
+      "LayoutCount": 0,
+      "RecalcStyleCount": 134
+    },
+    "scroll": {
+      "TaskDuration": 5.705836999999999,
+      "ScriptDuration": 0.5048770000000002,
+      "RecalcStyleDuration": 0.3220049999999999,
+      "LayoutDuration": 0.06956399999999996,
+      "LayoutCount": 34,
+      "RecalcStyleCount": 200
+    },
+    "skyDrawCallsPerSecond": 89.2,
+    "frames": {
+      "median": 50,
+      "p95": 66.70000000000073,
+      "max": 99.89999999999964
+    },
+    "errors": []
+  },
+  {
+    "scenario": "desktop-no-sky",
+    "load": {
+      "resources": [
+        {
+          "name": "index-BIowQGSX.js",
+          "type": "script",
+          "bytes": 355017
+        },
+        {
+          "name": "rolldown-runtime-WkwZ5CU-.js",
+          "type": "other",
+          "bytes": 599
+        },
+        {
+          "name": "motion-DWQowmUK.js",
+          "type": "other",
+          "bytes": 181244
+        },
+        {
+          "name": "index-BgtGibCc.css",
+          "type": "link",
+          "bytes": 122739
+        },
+        {
+          "name": "walid.webp",
+          "type": "link",
+          "bytes": 27592
+        },
+        {
+          "name": "story.css",
+          "type": "link",
+          "bytes": 20014
+        },
+        {
+          "name": "inter-latin-wght-normal-Dx4kXJAl.woff2",
+          "type": "css",
+          "bytes": 48256
+        },
+        {
+          "name": "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+          "type": "css",
+          "bytes": 41344
+        },
+        {
+          "name": "jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+          "type": "css",
+          "bytes": 40404
+        },
+        {
+          "name": "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+          "type": "css",
+          "bytes": 22128
+        },
+        {
+          "name": "readex-pro-arabic-wght-normal-DiwT_uOQ.woff2",
+          "type": "css",
+          "bytes": 22864
+        },
+        {
+          "name": "walidelsayedgemini-dev",
+          "type": "fetch",
+          "bytes": 0
+        },
+        {
+          "name": "repos?sort=pushed&per_page=1",
+          "type": "fetch",
+          "bytes": 0
+        },
+        {
+          "name": "lenis-CYImKCAN.js",
+          "type": "script",
+          "bytes": 18775
+        },
+        {
+          "name": "favicon.png",
+          "type": "other",
+          "bytes": 14689
+        },
+        {
+          "name": "favicon.svg",
+          "type": "other",
+          "bytes": 1284
+        },
+        {
+          "name": "Cosmos-lw5zlAwe.js",
+          "type": "script",
+          "bytes": 0
+        },
+        {
+          "name": "three-B8Z-5DhD.js",
+          "type": "script",
+          "bytes": 527055
+        }
+      ],
+      "mode": "full",
+      "canvas": [],
+      "long": [
+        133,
+        69,
+        98,
+        115
+      ],
+      "cls": 0.004130234053497942
+    },
+    "loadElapsed": 15646,
+    "idle": {
+      "TaskDuration": 0.20326899999999992,
+      "ScriptDuration": 0.00461700000000001,
+      "RecalcStyleDuration": 0.041174000000000016,
+      "LayoutDuration": 0,
+      "LayoutCount": 0,
+      "RecalcStyleCount": 82
+    },
+    "scroll": {
+      "TaskDuration": 0.5445260000000001,
+      "ScriptDuration": 0.08417999999999998,
+      "RecalcStyleDuration": 0.087234,
+      "LayoutDuration": 0.023515000000000008,
+      "LayoutCount": 47,
+      "RecalcStyleCount": 98
+    },
+    "skyDrawCallsPerSecond": 0,
+    "frames": {
+      "median": 66.59999999999991,
+      "p95": 116.60000000000036,
+      "max": 166.70000000000073
+    },
+    "errors": []
+  }
+]

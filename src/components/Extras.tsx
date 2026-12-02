@@ -46,9 +46,17 @@ export function useFx() {
         }),
       { threshold: 0.2 },
     );
-    const scan = () => document.querySelectorAll(".h2:not(.in), .kicker:not(.in), .lead:not(.in), .big:not(.in)").forEach((n) => io.observe(n));
-    scan();
-    const mo = new MutationObserver(scan);
+    const selector = ".h2:not(.in), .kicker:not(.in), .lead:not(.in), .big:not(.in)";
+    const scan = (root: ParentNode) => {
+      if (root instanceof Element && root.matches(selector)) io.observe(root);
+      root.querySelectorAll(selector).forEach((node) => io.observe(node));
+    };
+    scan(document);
+    const mo = new MutationObserver((records) => {
+      for (const record of records) for (const node of record.addedNodes) {
+        if (node instanceof Element) scan(node);
+      }
+    });
     mo.observe(document.body, { childList: true, subtree: true });
     let off = () => {};
     if (effectiveMode === "full" && window.matchMedia("(pointer: fine)").matches) {
@@ -73,6 +81,7 @@ export function useFx() {
       const move = (e: PointerEvent) => {
         if (e.pointerType === "touch") return;
         target = (e.target as HTMLElement)?.closest?.(".btn, .social, .mail-big") as HTMLElement | null;
+        if (!target && !active) return;
         x = e.clientX; y = e.clientY;
         if (!raf && !document.hidden) raf = requestAnimationFrame(update);
       };

@@ -1,4 +1,108 @@
-/* Preserve the original surfaces and stars without costly viewport repainting. */
+/* Performance guardrails: preserve Full identity motion while avoiding redundant
+   full-viewport paints, broad layer promotion, and repeated blur compositing. */
+
+/* The aurora is decorative and does not need a 26s full-viewport repaint loop.
+   Keep its static gradients; the CSS sky/Cosmos still provide the living backdrop. */
+body::before {
+  animation: none !important;
+  transform: none;
+  will-change: auto;
+  contain: paint;
+}
+
+/* These fixed texture/sky layers have no layout dependencies of their own. */
+.ambient-sky {
+  contain: strict;
+  will-change: auto;
+}
+.grain {
+  contain: paint;
+  will-change: auto;
+}
+
+/* The name is animated through background-position, not transform; avoid a
+   permanent compositor layer for every character. The active work track and
+   pointer-following cursor retain their targeted promotion hints in base CSS. */
+.name .ch { will-change: auto; }
+.card {
+  will-change: auto;
+  contain: paint;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover { will-change: transform; }
+}
+
+/* Replace costly backdrop-filter surfaces with opaque-enough static surfaces.
+   This keeps the hierarchy readable without blurring every frame underneath. */
+.nav,
+.nav.solid,
+.nav::before,
+.badge-float,
+.jr-col li,
+.card-idx,
+.vis,
+.sheet,
+.pal-back,
+.pm-back {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.nav {
+  background: rgba(8, 11, 17, 0.94);
+  transition-property: background-color, padding;
+}
+.nav.solid { background: rgba(9, 12, 18, 0.97); }
+.nav::before { background: rgba(8, 11, 17, 0.94); }
+.badge-float { background: rgba(16, 20, 27, 0.97); }
+.card-idx,
+.vis { background: rgba(11, 14, 19, 0.92); }
+.pal-back,
+.pm-back { background: rgba(8, 10, 14, 0.84); }
+.sheet { background-color: rgba(11, 14, 19, 0.98); }
+html[data-theme="light"] .nav.solid,
+html[data-theme="light"] .nav.solid::before {
+  background: rgba(248, 245, 237, 0.98);
+}
+/* The initial nav and mobile sheet intentionally use dark-stage ink tokens. */
+html[data-theme="light"] .nav:not(.solid),
+html[data-theme="light"] .nav:not(.solid)::before,
+html[data-theme="light"] .sheet { background-color: rgba(8, 11, 17, 0.98); }
+.card-idx, .vis:not(.live) { color: #f3eee3; }
+
+/* Keep the modal's image treatment, but remove the large Gaussian blur pass. */
+.pm-media img.bg {
+  filter: brightness(0.45) saturate(1.3);
+}
+
+/* Entrance blur on every project image and every revealed heading is a short
+   decorative flourish, not content; transform/opacity retain the motion. */
+.card .card-media > img.cv { filter: none; }
+.fx .h2,
+.fx .kicker,
+.fx .lead,
+.fx .contact .big {
+  filter: none;
+  transition-property: transform, opacity;
+}
+
+/* A glow shadow on every enabled heatmap cell multiplies paint work across the
+   full timeline; the cell colour remains the information-bearing treatment. */
+.hm-cell.on { box-shadow: none; }
+
+/* Already lazy sections also skip their descendants' paint/layout while well
+   below the viewport. Do not apply this to sticky/pinned work content. */
+.services,
+.proof,
+.stack,
+.timeline,
+.journey,
+.about,
+.contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+/* Preserve the saved motion semantics; Lite/Off remain explicit user choices. */
 html[data-motion="lite"] :is(.grain, .cursor-dot, .cursor-ring) { display: none; }
 html[data-motion="lite"] :is(.hero-fade, .dot-live, .mk, .mk::before, .mk::after, .boot-halo) { animation: none !important; }
 html[data-motion="lite"] :is(.nav, .nav::before) { backdrop-filter: none; }
@@ -6,9 +110,50 @@ html[data-motion="lite"] .nav.solid { background-color: rgba(8, 11, 17, 0.97); }
 html[data-motion="lite"][data-theme="light"] .nav.solid { background-color: rgba(246, 242, 233, 0.97); }
 html[data-motion="lite"] .name .row.outline { filter: none; }
 html[data-motion="lite"] .card .card-media > img.cv { filter: none; }
-html[data-page-hidden] *, html[data-page-hidden] *::before, html[data-page-hidden] *::after { animation-play-state: paused !important; }
+html[data-page-hidden] *,
+html[data-page-hidden] *::before,
+html[data-page-hidden] *::after {
+  animation-play-state: paused !important;
+}
 
-.module-failure-backdrop { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 1rem; background: rgba(0, 0, 0, 0.8); }
-.module-failure { max-width: 32rem; padding: 2rem; border: 1px solid var(--gold-line); border-radius: 1rem; color: var(--ink, #eee); background: var(--bg, #0b0e13); }
+/* Touch screens do not need a blended full-viewport grain layer, a second
+   mobile nav blur layer, or an auto-scrolling terminal feed. Required Full
+   name/ring/photo/mark/marquee motion is intentionally left running. */
+@media (max-width: 900px) {
+  body::before { display: none; }
+  .grain { display: none; }
+  .term-scroll { animation: none; }
+  .card { contain: paint; }
+}
+
+.module-failure-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.8);
+}
+.module-failure {
+  max-width: 32rem;
+  padding: 2rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 1rem;
+  color: var(--ink, #eee);
+  background: var(--bg, #0b0e13);
+}
 .module-failure p { margin-block: 1rem; line-height: 1.7; }
 .module-failure .btn { margin-inline-end: 0.5rem; margin-block-start: 0.5rem; }
+
+/* Navigation materializes every deferred section before measuring its offset. */
+html.sections-ready :is(.services, .proof, .stack, .timeline, .journey, .about, .contact) {
+  content-visibility: visible;
+}
+/* Inert background is not part of a dialog interaction; resume on close. */
+main[inert] *, main[inert] *::before, main[inert] *::after {
+  animation-play-state: paused !important;
+}
+[data-motion-paused], [data-motion-paused] *, [data-motion-paused] *::before, [data-motion-paused] *::after {
+  animation-play-state: paused !important;
+}
