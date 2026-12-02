@@ -11,15 +11,7 @@
   letter-spacing: 0.14em;
 }
 
-.case-study-media {
-  display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(5.5rem, 0.65fr);
-  align-items: stretch;
-  gap: 0.65rem;
-  margin-bottom: 1.15rem;
-}
-
-.case-study-figure {
+.case-study-decision-figure {
   min-width: 0;
   margin: 0;
   overflow: hidden;
@@ -28,18 +20,15 @@
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.12));
 }
 
-.case-study-figure img {
+.case-study-decision-figure img {
   width: 100%;
-  height: 11rem;
+  height: 12rem;
   object-fit: contain;
   object-position: center;
 }
 
-.case-study-figure--mobile img {
-  height: 11rem;
-}
-
-.case-study-figure figcaption {
+.case-study-decision-figure figcaption {
+  display: block;
   padding: 0.3rem 0.55rem 0.4rem;
   border-top: 1px solid rgba(232, 198, 117, 0.14);
   color: #c9c0aa;
@@ -48,9 +37,15 @@
   line-height: 1.4;
 }
 
-[dir="rtl"] .case-study-figure figcaption {
+[dir="rtl"] .case-study-decision-figure figcaption {
   font-family: var(--f-body);
   font-size: 0.75rem;
+}
+
+.case-study-decision-figure figcaption strong {
+  display: block;
+  color: #e3dfd5;
+  font-weight: 500;
 }
 
 .case-study-copy {
@@ -88,6 +83,44 @@
   color: var(--c, #e8c675);
 }
 
+.case-study-decision-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding-inline-start: 1.35rem;
+  color: #e3dfd5;
+  font-size: 0.91rem;
+  line-height: 1.65;
+}
+
+.case-study-decision-list li::marker {
+  color: var(--c, #e8c675);
+  font-weight: 700;
+}
+
+.case-study-decision-list li {
+  padding-inline-start: 0.15rem;
+}
+
+.case-study-decision-list strong,
+.case-study-decision-list span {
+  display: block;
+}
+
+.case-study-decision-list strong {
+  color: #f0d79d;
+  font-weight: 650;
+}
+
+.case-study-decision-list span {
+  color: #d6d1c6;
+}
+
+.case-study-decision-list b {
+  color: #e3dfd5;
+  font-weight: 650;
+}
+
 .case-study-evidence {
   display: grid;
   gap: 0.55rem;
@@ -112,18 +145,14 @@
 }
 
 @media (max-width: 560px) {
-  .case-study-media {
-    grid-template-columns: minmax(0, 1fr) minmax(4.5rem, 0.52fr);
-    gap: 0.45rem;
+  .case-study-decision-figure img {
+    height: 9rem;
   }
 
-  .case-study-figure img,
-  .case-study-figure--mobile img {
-    height: 8.5rem;
-  }
-
-  .case-study-figure figcaption {
+  .case-study-decision-figure figcaption {
     padding-inline: 0.4rem;
     font-size: 0.62rem;
   }
 }
+
+.case-shot-link { display: block; width: fit-content; margin-block-start: .45rem; color: inherit; text-decoration: underline; text-underline-offset: .2em; }

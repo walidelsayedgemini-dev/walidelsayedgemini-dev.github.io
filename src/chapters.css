@@ -1,0 +1,39 @@
+/* A bright first chapter, a quieter reading surface, then a clear closing invitation. */
+#work {
+  padding-block: clamp(1.75rem, 4.25vw, 4.25rem) clamp(3.25rem, 7vw, 7rem);
+  background: var(--bg);
+  border-top: 1px solid var(--ui-line);
+}
+#work .work-head { padding-block: 0; }
+#work .work-head .h2 { max-width: 23ch; margin-block: .55rem .65rem; }
+#work .work-head .lead { margin-block: 0; }
+#work .work-spotlight { margin-top: clamp(1rem, 2vw, 1.75rem); }
+#work .work-spotlight .case { background: var(--bg2); border-color: var(--ui-line); box-shadow: none; }
+#work .work-spotlight .case-media { border-color: var(--ui-line); }
+#work .work-discovery { margin-block-start: clamp(1.5rem, 3.2vw, 3rem); }
+#work #work-discovery, #work article[id] { scroll-margin-block-start: 6.5rem; }
+.experience-chapter {
+  background: var(--bg2);
+  border-block: 1px solid var(--ui-line);
+  scroll-margin-block-start: 5rem;
+}
+.experience-chapter .about { padding-block-start: clamp(3.25rem, 7vw, 6.5rem); }
+.experience-chapter :is(.journey, .services, .proof, .stack, .stats) { padding-block: clamp(2.25rem, 4.2vw, 4.25rem); }
+.experience-chapter :is(.journey, .services, .proof, .stack, .stats) .h2 { font-size: clamp(1.55rem, 3.2vw, 2.8rem); }
+.experience-chapter .stats { padding-block-end: clamp(3.25rem, 6vw, 6rem); }
+.experience-chapter .kicker { color: var(--mute); }
+.experience-chapter .about .kicker, #contact .contact-direct > .kicker, #work .work-head > .kicker { color: var(--amber); }
+#contact { background-color: var(--bg); }
+@media (max-width: 640px) {
+  #work .work-head .h2 { font-size: clamp(1.8rem, 7.8vw, 2.45rem); }
+  #work .work-spotlight .case { gap: 1rem; }
+  #work .work-spotlight .case-body { padding-block: .1rem; }
+}
+
+/* On phones the search's desktop flex-basis must not turn into a tall column. */
+@media (max-width: 640px) {
+  #work .work-discovery__toolbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #work .work-discovery__search { grid-column: 1 / -1; }
+  #work .work-discovery__toolbar button { min-inline-size: 0; }
+  #work .work-discovery__toolbar > button { padding-inline: .55rem; white-space: normal; }
+}

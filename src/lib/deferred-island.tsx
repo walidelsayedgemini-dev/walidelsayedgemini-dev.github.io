@@ -143,7 +143,14 @@ export function DeferredIsland({ name, children }: { name: IslandName; children?
     container.addEventListener("input", onInput, true);
     const onLanguage = () => { if (!roots.get(name)?.hydrated) start(true); };
     window.addEventListener("languagechange", onLanguage);
-    const onHash = () => { if (name === "work" && /^#p\/[\w-]+$/.test(location.hash)) start(true); };
+    const onHash = () => {
+      if (name !== "work") return;
+      const galleryUrl = new URL(location.href);
+      const galleryIntent = /^#(?:p\/[\w-]+|project-[\w-]+|work)$/.test(galleryUrl.hash)
+        || galleryUrl.searchParams.has("work")
+        || galleryUrl.searchParams.has("q");
+      if (galleryIntent) start(true);
+    };
     window.addEventListener("hashchange", onHash);
     onHash();
     const onProjectOpen = (event: Event) => {

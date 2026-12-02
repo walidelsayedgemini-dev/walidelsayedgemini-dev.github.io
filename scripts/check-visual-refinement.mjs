@@ -84,7 +84,11 @@ try {
       assert.equal((work.match(/class="case(?: flip)?"/g) ?? []).length, 3);
       assert.equal((work.match(/class="card"/g) ?? []).length, 6);
       assert.equal((work.match(/class="case-media__open"/g) ?? []).length, 3);
-      const cases = [...work.matchAll(/<article class="case(?: flip)?"[\s\S]*?<\/article>/g)];
+      const cases = [...work.matchAll(/<article\b[^>]*\bclass="case(?: flip)?"[^>]*>[\s\S]*?<\/article>/g)];
+      assert.equal(cases.length, 3);
+      assert.match(cases[0][0], /id="project-linkme"/);
+      assert.match(cases[0][0], lang === "ar" ? /جرّب المنصة/ : /Try the platform/);
+      assert(work.indexOf('id="project-linkme"') < work.indexOf('class="wrap work-discovery"'), "Lead project belongs above search controls");
       for (const [card] of cases) {
         assert.equal((card.match(/<img /g) ?? []).length, 1);
         assert.match(card, /src="[^"]*img\/shot-[^"]+\.webp"/);

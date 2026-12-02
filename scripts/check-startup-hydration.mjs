@@ -35,6 +35,9 @@ try {
     for (const id of ["top", "work", "services", "proof", "stack", "about", "journey", "contact"]) {
       assert.equal((html.match(new RegExp(`id="${id}"`, "g")) ?? []).length, 1, `${lang}: ${id} must have one stable target`);
     }
+    const chapterOrder = ['id="top"', 'data-deferred-island="work"', 'id="experience"', 'id="about"', 'data-deferred-island="stats"', 'id="contact"'];
+    const positions = chapterOrder.map(token => html.indexOf(token));
+    assert(positions.every((position, i) => position >= 0 && (!i || position > positions[i - 1])), `${lang}: work → experience → contact`);
     assert.match(html, /id="contact"[\s\S]*mailto:/, `${lang}: contact links must remain in SSR HTML`);
     assert.match(html, /project-brief|mailto:/i, `${lang}: contact/form content must remain discoverable`);
     assert.doesNotMatch(html, /<section[^>]*>\s*>/, `${lang}: malformed nested section markup`);

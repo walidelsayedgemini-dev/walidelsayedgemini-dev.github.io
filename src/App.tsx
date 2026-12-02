@@ -174,13 +174,15 @@ function Shell({ islands }: { islands?: ServerIslands }) {
       <Nav openPalette={() => setPalette(true)} />
       <main id="main-content" tabIndex={-1}>
         <Hero ready />
-        <DeferredIsland name="stats">{islands?.stats}</DeferredIsland>
         <DeferredIsland name="work">{islands?.work}</DeferredIsland>
-        <DeferredIsland name="services">{islands?.services}</DeferredIsland>
-        <DeferredIsland name="proof">{islands?.proof}</DeferredIsland>
-        <DeferredIsland name="stack">{islands?.stack}</DeferredIsland>
-        <About />
-        <DeferredIsland name="journey">{islands?.journey}</DeferredIsland>
+        <section id="experience" className="experience-chapter" aria-label={lang === "ar" ? "خبرتي" : "My experience"}>
+          <About />
+          <DeferredIsland name="journey">{islands?.journey}</DeferredIsland>
+          <DeferredIsland name="services">{islands?.services}</DeferredIsland>
+          <DeferredIsland name="proof">{islands?.proof}</DeferredIsland>
+          <DeferredIsland name="stack">{islands?.stack}</DeferredIsland>
+          <DeferredIsland name="stats">{islands?.stats}</DeferredIsland>
+        </section>
         <Contact onCopied={flash} />
       </main>
       <AnimatePresence>{palette && (

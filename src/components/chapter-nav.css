@@ -1,0 +1,226 @@
+/* Navigation-specific overrides live with Hero so the shared page chrome stays untouched. */
+.nav-desktop-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sheet-scroll {
+  min-block-size: 0;
+}
+
+.sheet-secondary h2,
+.sheet-preferences h2 {
+  margin: 0 0 0.75rem;
+  color: var(--mute);
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.sheet-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.55rem;
+  min-block-size: 44px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 0.86rem;
+  text-align: start;
+}
+
+.sheet-action:hover,
+.sheet-action:focus-visible {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+
+@media (min-width: 901px) {
+  .sheet {
+    display: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-desktop-tools {
+    display: none;
+  }
+
+  .nav-language {
+    min-inline-size: 44px;
+  }
+
+  /* The sheet itself is fixed; only its content scrolls, so short landscape
+     viewports and long Arabic/English menus never lose the final actions. */
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 5.4rem var(--pad) max(1.1rem, env(safe-area-inset-bottom));
+  }
+
+  .sheet-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block-end: 1.25rem;
+    scrollbar-width: thin;
+  }
+
+  .sheet nav.sheet-primary {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .sheet nav.sheet-primary a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-family: var(--f-display);
+    font-size: clamp(1.55rem, 8vw, 2.45rem);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .sheet.open nav.sheet-primary a {
+    opacity: 1;
+    transform: none;
+  }
+
+  .sheet nav.sheet-primary a small {
+    flex: none;
+    min-inline-size: 1.4rem;
+    color: var(--amber);
+    font-family: var(--f-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+
+  .sheet nav.sheet-primary a.on,
+  .sheet nav.sheet-primary a:focus-visible,
+  .sheet nav.sheet-primary a:active {
+    color: var(--amber);
+  }
+
+  .sheet-secondary,
+  .sheet-preferences {
+    margin-block-start: 1.55rem;
+  }
+
+  .sheet-secondary h2,
+  .sheet-preferences h2 {
+    margin-block-end: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  [dir="rtl"] .sheet-secondary h2,
+  [dir="rtl"] .sheet-preferences h2 {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .sheet nav.sheet-secondary-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .sheet nav.sheet-secondary-nav a {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--mute);
+    font-family: var(--f-body);
+    font-size: 0.84rem;
+    line-height: 1.25;
+    opacity: 1;
+    transform: none;
+  }
+
+  .sheet nav.sheet-secondary-nav a:hover,
+  .sheet nav.sheet-secondary-nav a:focus-visible,
+  .sheet nav.sheet-secondary-nav a[aria-current="location"] {
+    border-color: var(--amber);
+    color: var(--ink);
+    background: var(--amber-soft);
+  }
+
+  .sheet-preference-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .sheet-preference-grid .sheet-action {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .sheet-preference-grid .sheet-action span {
+    min-inline-size: 0;
+  }
+
+  .sheet-foot {
+    flex: none;
+    margin-block-start: 0.35rem;
+  }
+
+  .sheet-foot a {
+    min-block-size: 44px;
+  }
+
+}
+
+@media (max-width: 380px) {
+  .sheet {
+    padding-inline: max(1rem, var(--pad));
+  }
+
+  .sheet nav.sheet-primary a {
+    font-size: clamp(1.45rem, 8vw, 2rem);
+  }
+
+  .sheet nav.sheet-secondary-nav a,
+  .sheet-action {
+    padding-inline: 0.6rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 460px) {
+  .sheet {
+    padding-top: 4.55rem;
+  }
+
+  .sheet nav.sheet-primary a {
+    padding-block: 0.38rem;
+  }
+
+  .sheet-secondary,
+  .sheet-preferences {
+    margin-block-start: 1rem;
+  }
+
+  .sheet-scroll {
+    padding-block-end: 0.75rem;
+  }
+}
+
+/* The mobile sheet stays dark even when the surrounding page uses light mode. */
+html[data-theme="light"] .sheet {
+  --ink: #f3eee3;
+  --mute: #c4c9d1;
+  --line: rgba(226, 218, 200, .24);
+}

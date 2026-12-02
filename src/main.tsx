@@ -11,6 +11,7 @@ import "./performance.css";
 import "./deferred-islands.css";
 import "./components/work-controls.css";
 import "./components/proof.css";
+import "./chapters.css";
 import App from "./App";
 
 const syncVisibility = () => { document.documentElement.toggleAttribute("data-page-hidden", document.hidden); };

@@ -27,9 +27,9 @@ const dict = {
   "live.push": { en: "last public push", ar: "آخر push عام" },
   "live.public": { en: "public repos", ar: "مستودعات عامة" },
   "live.synced": { en: "synced", ar: "آخر مزامنة" },
-  "work.kicker": { en: "Selected work", ar: "أبرز الأعمال" },
+  "work.kicker": { en: "01 / My work", ar: "٠١ / شغلي" },
   "work.title": { en: "Products I designed, built and shipped.", ar: "منتجات صمّمتها وبنيتها وأطلقتها." },
-  "work.sub": { en: "Three in-depth case studies, then six more products. Private repositories can be walked through live in an interview.", ar: "ثلاث دراسات حالة مفصّلة، ثم ستة منتجات أخرى. المستودعات الخاصة يمكن عرضها مباشرة خلال المقابلة." },
+  "work.sub": { en: "Start with Link Me, or browse all nine projects below.", ar: "ابدأ بـ Link Me، أو تصفّح المشاريع التسعة تحت." },
   "work.live": { en: "Live demo", ar: "جرّب المشروع" },
   "work.repo": { en: "Source", ar: "الكود" },
   "work.private": { en: "Private · demo on request", ar: "خاص · عرض عند الطلب" },
@@ -41,7 +41,7 @@ const dict = {
   "stack.used": { en: "in", ar: "في" },
   "stack.repos": { en: "repos", ar: "مشاريع" },
   "stack.total": { en: "of code in total", ar: "إجمالي الكود" },
-  "about.kicker": { en: "About", ar: "نبذة" },
+  "about.kicker": { en: "02 / My experience", ar: "٠٢ / خبرتي" },
   "about.title": { en: "A developer with a teacher's clarity.", ar: "مطوّر بوضوح المعلّم." },
   "about.p1": { en: "I'm Walid Sayed, a full-stack and mobile developer based in Alexandria, Egypt. I take products from idea to release: interface design, front-end, APIs and databases, native mobile, testing and deployment.", ar: "أنا وليد سيد، مطوّر Full-stack وتطبيقات موبايل من الإسكندرية، مصر. أنقل المنتج من الفكرة إلى الإطلاق: تصميم الواجهة، والواجهة الأمامية، وواجهات API وقواعد البيانات، وتطبيقات الموبايل الأصلية، والاختبار والنشر." },
   "about.p2": { en: "I also teach ICT at Alex Dream Language School, and it shapes how I work: I write readable code, explain technical decisions in plain language, and design for real users in Arabic and English. I'm ready to bring that ownership and communication to a product team.", ar: "أعمل أيضًا معلّمًا لمادة ICT في مدرسة Alex Dream Language School، وهذا ينعكس على طريقة عملي: أكتب كودًا مقروءًا، وأشرح القرارات التقنية بلغة بسيطة، وأصمّم لمستخدمين حقيقيين بالعربية والإنجليزية. وأنا جاهز لنقل هذه المسؤولية ومهارة التواصل إلى فريق منتج." },
@@ -58,7 +58,7 @@ const dict = {
   "about.c2d": { en: "Teaching every day: I document, explain trade-offs and help teammates learn fast.", ar: "أُدرّس يوميًا: أوثّق، وأشرح المفاضلات التقنية، وأساعد زملائي على التعلّم بسرعة." },
   "about.c3": { en: "Performance & craft", ar: "الأداء والإتقان" },
   "about.c3d": { en: "Offline-first, fast on mid-range phones, polished in both RTL and LTR.", ar: "تعمل دون إنترنت، وسريعة على الهواتف المتوسطة، ومتقنة في الاتجاهين RTL وLTR." },
-  "contact.kicker": { en: "Contact", ar: "تواصل" },
+  "contact.kicker": { en: "03 / Contact", ar: "٠٣ / تواصل" },
   "contact.title": { en: "Have a role in mind? Let's talk.", ar: "عندك فرصة مناسبة؟ لنتحدث." },
   "contact.sub": { en: "Open to full-time positions, contract work and freelance projects. Email is the fastest way to reach me — my CV is one click away.", ar: "متاح لوظائف بدوام كامل وعقود ومشاريع حرة. البريد الإلكتروني أسرع وسيلة للتواصل — وسيرتي الذاتية على بُعد نقرة." },
   "contact.copy": { en: "Copy email", ar: "انسخ البريد" },
@@ -207,7 +207,7 @@ export function I18nProvider({ children, initialLang: initial, syncDocument = tr
       current.pathname = lang === "ar" ? "/ar/" : "/";
       current.searchParams.delete("lang");
       const next = `${current.pathname}${current.search}${current.hash}`;
-      if (next !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(null, "", next);
+      if (next !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(history.state, "", next);
     } catch { /* Language remains usable even if history is restricted. */ }
     const title = lang === "ar" ? "وليد سيد — مطوّر ويب وموبايل وألعاب | دراسات حالة" : "Walid Sayed — Full-stack, Web & Mobile Developer";
     const url = `https://walidelsayedgemini-dev.github.io/${lang === "ar" ? "ar/" : ""}`;
@@ -244,7 +244,7 @@ export function I18nProvider({ children, initialLang: initial, syncDocument = tr
       const url = new URL(location.href);
       url.pathname = l === "ar" ? "/ar/" : "/";
       url.searchParams.delete("lang");
-      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+      history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
     } catch { /* Keep the in-page language switch available if history is restricted. */ }
     try {
       localStorage.setItem("lang", l);

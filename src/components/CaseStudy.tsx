@@ -10,10 +10,10 @@ const copy = {
   challenge: { en: "Design goal", ar: "هدف التصميم" },
   role: { en: "My role", ar: "دوري" },
   approach: { en: "Implementation", ar: "التنفيذ" },
+  decisions: { en: "Design decisions", ar: "قرارات التصميم" },
+  rationale: { en: "Rationale", ar: "السبب" },
   outcome: { en: "Delivered outcome", ar: "ما تم تسليمه" },
   evidence: { en: "Evidence from the project", ar: "دلائل من المشروع" },
-  desktop: { en: "Desktop capture", ar: "لقطة شاشة لسطح المكتب" },
-  mobile: { en: "Mobile capture", ar: "لقطة شاشة للموبايل" },
 } satisfies Record<string, Bi>;
 
 export function CaseStudy({ p }: { p: Project }) {
@@ -25,36 +25,20 @@ export function CaseStudy({ p }: { p: Project }) {
     <section className="case-study" dir={lang === "ar" ? "rtl" : "ltr"}>
       <h4 className="case-study-title">{pick(copy.title)}</h4>
 
-      {(p.shot || p.shotM) && (
-        <div className="case-study-media">
-          {p.shot && (
-            <figure className="case-study-figure case-study-figure--desktop">
-              <img
-                src={asset(p.shot)}
-                alt={`${pick(p.name)} — ${pick(copy.desktop)}`}
-                loading="lazy"
-                decoding="async"
-                width={1280}
-                height={800}
-              />
-              <figcaption>{pick(copy.desktop)}</figcaption>
-            </figure>
-          )}
-          {p.shotM && (
-            <figure className="case-study-figure case-study-figure--mobile">
-              <img
-                src={asset(p.shotM)}
-                alt={`${pick(p.name)} — ${pick(copy.mobile)}`}
-                loading="lazy"
-                decoding="async"
-                width={540}
-                height={960}
-              />
-              <figcaption>{pick(copy.mobile)}</figcaption>
-            </figure>
-          )}
-        </div>
-      )}
+      <figure className="case-study-decision-figure">
+        <img
+          src={asset(study.decisionFigure.src)}
+          alt={pick(study.decisionFigure.alt)}
+          loading="lazy"
+          decoding="async"
+          width={1100}
+          height={656}
+        />
+        <figcaption>
+          <strong>{pick(study.decisionFigure.caption)}</strong>
+          {p.shotM && <a className="case-shot-link" href={asset(p.shotM)} target="_blank" rel="noreferrer">{lang === "ar" ? "افتح لقطة الموبايل" : "View the mobile screenshot"}</a>}
+        </figcaption>
+      </figure>
 
       <ProjectTour p={p} />
 
@@ -76,6 +60,18 @@ export function CaseStudy({ p }: { p: Project }) {
           <ul className="case-study-list">
             {study.approach.map((item, index) => <li key={index}>{pick(item)}</li>)}
           </ul>
+        </section>
+
+        <section className="case-study-block case-study-decisions">
+          <h4>{pick(copy.decisions)}</h4>
+          <ol className="case-study-decision-list">
+            {study.decisions.map((item, index) => (
+              <li key={index}>
+                <strong>{pick(item.title)}</strong>
+                <span><b>{pick(copy.rationale)}:</b> {pick(item.rationale)}</span>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="case-study-block">

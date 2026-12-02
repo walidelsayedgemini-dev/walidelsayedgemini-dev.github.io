@@ -197,7 +197,7 @@ export default function Cosmos() {
     let lastRenderAt = 0;
     let last = performance.now();
     let W = 1, H = 1, dpr = 1, heroH = window.innerHeight;
-    let light = document.documentElement.dataset.theme === "light";
+    const hero = document.getElementById("top");
     let stageVisible = true;
 
     const canvas = document.createElement("canvas");
@@ -248,18 +248,16 @@ export default function Cosmos() {
     let measuredFrames = 0;
 
     const updateStage = () => {
-      light = document.documentElement.dataset.theme === "light";
-      heroH = document.getElementById("top")?.offsetHeight ?? window.innerHeight;
-      if (!light) {
-        stageVisible = true;
-        el.style.visibility = "";
-        el.style.clipPath = "";
-        return true;
-      }
+      // Both themes use an opaque reading surface below the hero. Do not
+      // keep painting a hidden sky underneath the gallery or experience chapter.
       const bottom = heroH - window.scrollY;
-      stageVisible = bottom > 0;
-      el.style.visibility = stageVisible ? "" : "hidden";
-      if (stageVisible) el.style.clipPath = `inset(0 0 ${Math.max(0, H - bottom)}px 0)`;
+      const visible = bottom > 0;
+      if (visible !== stageVisible) el.style.visibility = visible ? "" : "hidden";
+      stageVisible = visible;
+      if (visible) {
+        const clip = bottom < H ? `inset(0 0 ${Math.ceil(H - bottom)}px 0)` : "";
+        if (el.style.clipPath !== clip) el.style.clipPath = clip;
+      }
       return stageVisible;
     };
 
@@ -281,6 +279,7 @@ export default function Cosmos() {
 
     const resize = () => {
       if (failed) return;
+      heroH = hero?.offsetHeight ?? window.innerHeight;
       W = el.clientWidth || window.innerWidth;
       H = el.clientHeight || window.innerHeight;
       dpr = Math.min(window.devicePixelRatio || 1, resolutionCap, Math.sqrt(pixelBudget / Math.max(1, W * H)));
@@ -299,7 +298,6 @@ export default function Cosmos() {
       fallback.vignette.addColorStop(0.72, "rgba(0,0,0,.08)");
       fallback.vignette.addColorStop(1, "rgba(0,0,0,.48)");
       lastProjection.ax = Number.NaN;
-      updateStage();
       updateLoopState();
       if (!paused() && stageVisible) drawFrame(performance.now(), true);
     };
@@ -567,11 +565,12 @@ export default function Cosmos() {
       mouseTarget.on = 1;
     };
     const onLeave = () => { mouseTarget.on = 0; };
-    const onScroll = () => { updateStage(); updateLoopState(); if (!animated && !paused()) drawFrame(performance.now(), true); };
-    const onVisibility = () => { updateLoopState(); if (!paused() && !animated) drawFrame(performance.now(), true); };
-    const onMutation = () => { updateLoopState(); if (!animated && !paused()) drawFrame(performance.now(), true); };
+    const onScroll = () => { updateLoopState(); if (!animated && !paused() && stageVisible) drawFrame(performance.now(), true); };
+    const onVisibility = () => { updateLoopState(); if (!paused() && !animated && stageVisible) drawFrame(performance.now(), true); };
+    const onMutation = () => { updateLoopState(); if (!animated && !paused() && stageVisible) drawFrame(performance.now(), true); };
     const ro = new ResizeObserver(scheduleResize);
     ro.observe(el);
+    if (hero) ro.observe(hero);
     const mo = new MutationObserver(onMutation);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "style"] });
     mo.observe(document.body, { attributes: true, attributeFilter: ["class", "style"] });
