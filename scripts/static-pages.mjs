@@ -304,8 +304,8 @@ export function renderHomeDocument(template, site, lang, data, assetPrefix = "./
   // React prerender. Loading them here caused an unnecessary late style pass.
   const hasReactMarkup = typeof markup === "string" && markup.trim().length > 0;
   const homeTemplate = !hasReactMarkup ? template : template
-    .replace(/\s*<link rel="stylesheet" href="\/story\.css" media="print" onload="this\.media='all'" \/>/, "")
-    .replace(/\s*<noscript><link rel="stylesheet" href="\/story\.css" \/><\/noscript>/, "");
+    .replace(/\s*<link\b(?=[^>]*\brel="stylesheet")(?=[^>]*\bhref="[./]*story\.css")[^>]*>/g, "")
+    .replace(/\s*<noscript>\s*<\/noscript>/g, "");
   const html = homeTemplate
     .replace(/<!--STATIC_SEO_HEAD_START-->[\s\S]*?<!--STATIC_SEO_HEAD_END-->/, homeHead(site, lang))
     .replace("<!--STATIC_HOME_BODY-->", hasReactMarkup ? markup : homeBody(site, lang, data, assetPrefix))
