@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#0b0e13">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="../../story.css">
+    <script defer src="/gallery-return.js"></script>
     <meta name="static-story-page" content="true">
     
     <title>Link Me — Case Study | Walid Sayed</title>
@@ -35,10 +36,10 @@
   <body class="story-page">
     <a class="story-skip" href="#story-main">Skip to content</a>
     <header class="story-header">
-      <a class="story-brand" href="/"><img src="../../walid-logo.svg" width="40" height="40" alt=""><span>Walid Sayed</span></a>
+      <a class="story-brand" href="/#project-linkme" data-gallery-return aria-label="Back to project"><img src="../../walid-logo.svg" width="40" height="40" alt=""><span>Walid Sayed</span></a>
       <nav aria-label="Main navigation">
-        <a href="/">Back to the portfolio</a>
-        <a href="/ar/projects/linkme/" lang="ar" hreflang="ar">العربية</a>
+        <a href="/#project-linkme" data-gallery-return>Back to project</a>
+        <a href="/ar/projects/linkme/" data-story-language="ar" lang="ar" hreflang="ar">العربية</a>
       </nav>
     </header>
     <main id="story-main" class="story-main" tabindex="-1">
@@ -56,6 +57,7 @@
       <section class="story-section" aria-labelledby="approach-title"><h2 id="approach-title">Approach &amp; implementation</h2><ol class="story-approach"><li>Built the platform with React 19 and TypeScript, using tRPC, Drizzle and Express across its application stack.</li>
 <li>Combined two cartoon mentors with an AI pronunciation lab that returns a 0–100% score and instant feedback, alongside streaks, XP and badges.</li>
 <li>Included learning tracks from beginner through IELTS Band 7 and Business English, with GitHub Actions CI and a Docker setup.</li></ol></section>
+      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">Design decisions</h2><div class="story-decision-grid"><figure class="story-decision-figure"><img src="../../img/shot-linkme.webp" width="1100" height="656" alt="Link Me landing screen showing an Egyptian Arabic learning message beside Grammar, Speaking, Business and IELTS track cards." loading="lazy"><figcaption>Real screenshot of Link Me’s landing screen: the Egyptian Arabic headline sits beside Grammar, Speaking, Business and IELTS track cards.<a class="case-shot-link" href="../../img/shotm-linkme.webp" target="_blank" rel="noreferrer">View the mobile screenshot</a></figcaption></figure><ol class="story-decision-list"><li><h3>Put the learning loop on one welcoming home screen</h3><p><strong>Rationale:</strong> I placed the Egyptian Arabic welcome next to the four study paths so a learner can choose where to start without reading a separate introduction. Pronunciation practice is part of the same platform, not a second product.</p></li></ol></div></section>
       <section class="story-section story-outcome" aria-labelledby="outcome-title"><h2 id="outcome-title">Delivered outcome</h2><p>Delivered a live English-learning web platform with guided tracks, pronunciation practice and study-continuity features; the project is deployed on Vercel.</p></section>
       <section class="story-section" aria-labelledby="evidence-title"><h2 id="evidence-title">Verifiable project details</h2><ul class="story-evidence"><li><h3>Pronunciation lab</h3><p>Speak into the microphone to receive a 0–100% pronunciation score with instant feedback.</p></li>
 <li><h3>Mentor content</h3><p>Two cartoon mentors, Yassin and Khadija, and a bank of 1,000+ encouragement phrases.</p></li>
@@ -64,16 +66,12 @@
 <li>AI voice lab: speak into the mic and get a 0–100% pronunciation score with instant feedback.</li>
 <li>Gamification: daily streak flame, XP and achievement badges.</li>
 <li>Tracks from beginner to IELTS Band 7 and Business English, with CI on GitHub Actions and a Docker setup.</li></ul></section>
-      <section class="story-section" aria-labelledby="screens-title"><h2 id="screens-title">Project screenshots</h2>
-        <div class="story-screens"><figure><img src="../../img/shot-linkme.webp" width="1100" height="656" alt="Link Me — project interface screenshot" loading="lazy"><figcaption>A real screenshot from the project</figcaption></figure>
-        <figure class="story-mobile-shot"><img src="../../img/shotm-linkme.webp" width="300" height="649" alt="Link Me — mobile interface screenshot" loading="lazy"><figcaption>A real mobile interface screenshot</figcaption></figure></div>
-      </section>
       <section class="story-section" aria-labelledby="video-title"><h2 id="video-title">Recorded video preview</h2><p>Silent product footage. Play when you choose.</p><video controls preload="none" playsinline poster="../../img/cover-linkme.webp" width="800" height="500" aria-label="Link Me — Recorded video preview"><source src="../../vid/linkme.mp4" type="video/mp4"><track kind="captions" src="../../tours/linkme-ar.vtt" srclang="ar" label="العربية"><track kind="captions" src="../../tours/linkme-en.vtt" srclang="en" label="English" default>Your browser does not support video playback.</video><p>Link Me — a silent preview of the English-learning interface. Features are described in text; the clip is not a full demonstration.</p>
     <details class="story-script"><summary>Narration draft to record — about 30 seconds</summary>
       <p>A suggested draft for Walid, not a recording transcript. His authentic voice-over awaits his recording. The current clips are silent and 7–8 seconds long; this draft is not synchronized to them.</p>
       <p>I&#39;m Walid, and this is Link Me, an English-learning platform for Egyptians. I worked across the product, interface, APIs and database using React, TypeScript, tRPC and Drizzle. It brings guided tracks together with pronunciation practice, XP and daily streaks. You can try the live version and explore the engineering decisions in the case study.</p><a href="../../tours/project-scripts-EN.md" download>Download English recording scripts</a></details></section>
-      <nav class="story-footer-nav" aria-label="Page links"><a href="/">← Selected work</a><a href="/ar/projects/linkme/" lang="ar" hreflang="ar">العربية</a></nav>
+      <nav class="story-footer-nav" aria-label="Page links"><a href="/#project-linkme" data-gallery-return>← Back to project</a><a href="/ar/projects/linkme/" data-story-language="ar" lang="ar" hreflang="ar">العربية</a></nav>
     </main>
-    <footer class="story-footer"><a href="/"><img src="../../walid-logo.svg" width="30" height="30" alt=""> Walid Sayed</a><span>Alexandria, Egypt</span></footer>
+    <footer class="story-footer"><a href="/#project-linkme" data-gallery-return aria-label="Back to project"><img src="../../walid-logo.svg" width="30" height="30" alt=""> Walid Sayed</a><span>Alexandria, Egypt</span></footer>
   </body>
 </html>

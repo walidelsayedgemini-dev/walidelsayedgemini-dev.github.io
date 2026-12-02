@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#0b0e13">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="../../story.css">
+    <script defer src="/gallery-return.js"></script>
     <meta name="static-story-page" content="true">
     
     <title>The Last Thread — Case Study | Walid Sayed</title>
@@ -35,10 +36,10 @@
   <body class="story-page">
     <a class="story-skip" href="#story-main">Skip to content</a>
     <header class="story-header">
-      <a class="story-brand" href="/"><img src="../../walid-logo.svg" width="40" height="40" alt=""><span>Walid Sayed</span></a>
+      <a class="story-brand" href="/#project-lastthread" data-gallery-return aria-label="Back to project"><img src="../../walid-logo.svg" width="40" height="40" alt=""><span>Walid Sayed</span></a>
       <nav aria-label="Main navigation">
-        <a href="/">Back to the portfolio</a>
-        <a href="/ar/projects/lastthread/" lang="ar" hreflang="ar">العربية</a>
+        <a href="/#project-lastthread" data-gallery-return>Back to project</a>
+        <a href="/ar/projects/lastthread/" data-story-language="ar" lang="ar" hreflang="ar">العربية</a>
       </nav>
     </header>
     <main id="story-main" class="story-main" tabindex="-1">
@@ -57,6 +58,7 @@
 <li>Generated the soundscape in code—drone, wind and evidence cues—rather than using audio files.</li>
 <li>Kept story, saves and hints working without a server; packaged the game for Android with Capacitor and a GitHub Actions build.</li>
 <li>Added Vitest unit tests and a headless Playwright smoke test that plays through the game.</li></ol></section>
+      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">Design decisions</h2><div class="story-decision-grid"><figure class="story-decision-figure"><img src="../../img/shot-lastthread.webp" width="1100" height="656" alt="The Last Thread Arabic title screen showing the red-thread mystery, Abis/Alexandria case label and New investigation and statistics entries." loading="lazy"><figcaption>Real screenshot of The Last Thread’s Arabic title screen: the red-thread premise, the Abis/Alexandria case label and the New investigation and Statistics entries are visible.<a class="case-shot-link" href="../../img/shotm-lastthread.webp" target="_blank" rel="noreferrer">View the mobile screenshot</a></figcaption></figure><ol class="story-decision-list"><li><h3>Make one Arabic-first, self-contained investigation</h3><p><strong>Rationale:</strong> I kept the story, saves and hints in the browser so the investigation can run without a server. I packaged that same game for Android with Capacitor rather than writing a second version of the Arabic dialogue and clues.</p></li></ol></div></section>
       <section class="story-section story-outcome" aria-labelledby="outcome-title"><h2 id="outcome-title">Delivered outcome</h2><p>Delivered a browser-playable Arabic noir investigation and an Android APK; the story, saves and hints work without a server.</p></section>
       <section class="story-section" aria-labelledby="evidence-title"><h2 id="evidence-title">Verifiable project details</h2><ul class="story-evidence"><li><h3>Arabic-first investigation</h3><p>Fully Arabic RTL, Egyptian-dialect dialogue, an interactive map and travel between Abis and Alexandria.</p></li>
 <li><h3>Generated soundscape</h3><p>Drone, wind and evidence cues are generated in code; the project uses no audio files.</p></li>
@@ -65,16 +67,12 @@
 <li>The soundscape is generated in code (drone, wind, evidence cues) — no audio files.</li>
 <li>Story, saves and hints work without a server; packaged as an Android APK with Capacitor, built by GitHub Actions.</li>
 <li>Unit tests with Vitest and a full headless playthrough smoke test with Playwright.</li></ul></section>
-      <section class="story-section" aria-labelledby="screens-title"><h2 id="screens-title">Project screenshots</h2>
-        <div class="story-screens"><figure><img src="../../img/shot-lastthread.webp" width="1100" height="656" alt="The Last Thread — project interface screenshot" loading="lazy"><figcaption>A real screenshot from the project</figcaption></figure>
-        <figure class="story-mobile-shot"><img src="../../img/shotm-lastthread.webp" width="300" height="649" alt="The Last Thread — mobile interface screenshot" loading="lazy"><figcaption>A real mobile interface screenshot</figcaption></figure></div>
-      </section>
       <section class="story-section" aria-labelledby="video-title"><h2 id="video-title">Recorded video preview</h2><p>Silent product footage. Play when you choose.</p><video controls preload="none" playsinline poster="../../img/cover-lastthread.webp" width="800" height="500" aria-label="The Last Thread — Recorded video preview"><source src="../../vid/lastthread.mp4" type="video/mp4"><track kind="captions" src="../../tours/lastthread-ar.vtt" srclang="ar" label="العربية"><track kind="captions" src="../../tours/lastthread-en.vtt" srclang="en" label="English" default>Your browser does not support video playback.</video><p>The Last Thread — a silent preview of the Arabic detective game. Features are described in text; the clip is not a full demonstration.</p>
     <details class="story-script"><summary>Narration draft to record — about 30 seconds</summary>
       <p>A suggested draft for Walid, not a recording transcript. His authentic voice-over awaits his recording. The current clips are silent and 7–8 seconds long; this draft is not synchronized to them.</p>
       <p>I&#39;m Walid, and this is The Last Thread, an Arabic detective game set in Abis and Alexandria. My work covered the story, engine, sound and tests. It uses TypeScript, Egyptian dialogue and an interactive map. Story, saves and hints run without a server, and the soundscape is generated in code. It is playable in the browser and packaged for Android with Capacitor.</p><a href="../../tours/project-scripts-EN.md" download>Download English recording scripts</a></details></section>
-      <nav class="story-footer-nav" aria-label="Page links"><a href="/">← Selected work</a><a href="/ar/projects/lastthread/" lang="ar" hreflang="ar">العربية</a></nav>
+      <nav class="story-footer-nav" aria-label="Page links"><a href="/#project-lastthread" data-gallery-return>← Back to project</a><a href="/ar/projects/lastthread/" data-story-language="ar" lang="ar" hreflang="ar">العربية</a></nav>
     </main>
-    <footer class="story-footer"><a href="/"><img src="../../walid-logo.svg" width="30" height="30" alt=""> Walid Sayed</a><span>Alexandria, Egypt</span></footer>
+    <footer class="story-footer"><a href="/#project-lastthread" data-gallery-return aria-label="Back to project"><img src="../../walid-logo.svg" width="30" height="30" alt=""> Walid Sayed</a><span>Alexandria, Egypt</span></footer>
   </body>
 </html>

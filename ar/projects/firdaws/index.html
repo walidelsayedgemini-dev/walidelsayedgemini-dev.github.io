@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#0b0e13">
     <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
     <link rel="stylesheet" href="../../../story.css">
+    <script defer src="/gallery-return.js"></script>
     <meta name="static-story-page" content="true">
     
     <title>الفردوس — دراسة حالة | وليد سيد</title>
@@ -35,10 +36,10 @@
   <body class="story-page">
     <a class="story-skip" href="#story-main">انتقل إلى المحتوى</a>
     <header class="story-header">
-      <a class="story-brand" href="/ar/"><img src="../../../walid-logo.svg" width="40" height="40" alt=""><span>Walid Sayed</span></a>
+      <a class="story-brand" href="/ar/#project-firdaws" data-gallery-return aria-label="رجوع للمشروع"><img src="../../../walid-logo.svg" width="40" height="40" alt=""><span>Walid Sayed</span></a>
       <nav aria-label="التنقل الرئيسي">
-        <a href="/ar/">العودة إلى الصفحة الرئيسية</a>
-        <a href="/projects/firdaws/" lang="en" hreflang="en">English</a>
+        <a href="/ar/#project-firdaws" data-gallery-return>رجوع للمشروع</a>
+        <a href="/projects/firdaws/" data-story-language="en" lang="en" hreflang="en">English</a>
       </nav>
     </header>
     <main id="story-main" class="story-main" tabindex="-1">
@@ -56,6 +57,7 @@
       <section class="story-section" aria-labelledby="approach-title"><h2 id="approach-title">النهج والتنفيذ</h2><ol class="story-approach"><li>بُني التطبيق باستخدام Flutter وDart، مع خدمات Kotlin أصلية لتشغيل تنبيهات الأذان على أندرويد.</li>
 <li>نُظّمت التجربة حول ثماني شاشات أساسية، منها اليوم والقبلة والتقويم الهجري والسبحة وسجل الصلاة.</li>
 <li>أُضيفت أربع لوحات ألوان مستوحاة من الطبيعة بألوان نهارية وليلية منفصلة؛ ويُبنى إصدار Flutter Web عبر GitHub Actions ويُعرض على GitHub Pages.</li></ol></section>
+      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">قرارات التصميم</h2><div class="story-decision-grid"><figure class="story-decision-figure"><img src="../../../img/shot-firdaws.webp" width="1100" height="656" alt="شاشة اليوم العربية في الفردوس وتعرض العدّ التنازلي للصلاة التالية وخط مواقيت الصلاة وبطاقة آية قرآنية وقائمة جانبية." loading="lazy"><figcaption>لقطة شاشة حقيقية من شاشة اليوم العربية في الفردوس: يظهر العدّ التنازلي للصلاة التالية وخط المواقيت وبطاقة آية قرآنية والقائمة الجانبية.<a class="case-shot-link" href="../../../img/shotm-firdaws.webp" target="_blank" rel="noreferrer">افتح لقطة الموبايل</a></figcaption></figure><ol class="story-decision-list"><li><h3>إبقاء الشاشات المشتركة في Flutter وتنبيهات أندرويد في Kotlin</h3><p><strong>السبب:</strong> بنيت شاشات رفيق الصلاة بـFlutter وDart، وخلّيت تنبيهات الأذان على أندرويد في خدمات Kotlin أصلية. كده نفس الرفيق يشتغل على الويب، وتفضل وظيفة التنبيه الخاصة بأندرويد في طبقتها الأصلية.</p></li></ol></div></section>
       <section class="story-section story-outcome" aria-labelledby="outcome-title"><h2 id="outcome-title">ما تم تسليمه</h2><p>تم تسليم رفيق للصلاة على أندرويد والويب يضم أدوات لمواقيت الصلاة والعبادات ومكتبة للقرآن والأذكار وقاعة بها ٣٠ لعبة.</p></section>
       <section class="story-section" aria-labelledby="evidence-title"><h2 id="evidence-title">تفاصيل قابلة للتحقق</h2><ul class="story-evidence"><li><h3>ثماني شاشات أساسية</h3><p>اليوم، والقبلة، والتقويم الهجري، والسبحة، وسجل الصلاة، وجنّاتي، والدعم، والإعدادات.</p></li>
 <li><h3>مظاهر النهار والليل</h3><p>أربع لوحات مستوحاة من الطبيعة — زمرد وغابة وماء وغروب — بألوان نهارية وليلية مستقلة.</p></li>
@@ -64,16 +66,12 @@
 <li>أربع لوحات ألوان من الطبيعة (زمرد، غابة، ماء، غروب) بألوان نهارية وليلية مستقلة.</li>
 <li>تنبيهات الأذان تعمل بخدمات Kotlin أصلية على أندرويد.</li>
 <li>نسخة Flutter Web المُجمَّعة تُخدَّم على GitHub Pages وتُراجَع عبر workflow في GitHub Actions.</li></ul></section>
-      <section class="story-section" aria-labelledby="screens-title"><h2 id="screens-title">صور المشروع</h2>
-        <div class="story-screens"><figure><img src="../../../img/shot-firdaws.webp" width="1100" height="656" alt="الفردوس — لقطة من واجهة المشروع" loading="lazy"><figcaption>لقطة شاشة حقيقية من المشروع</figcaption></figure>
-        <figure class="story-mobile-shot"><img src="../../../img/shotm-firdaws.webp" width="300" height="649" alt="الفردوس — واجهة الموبايل" loading="lazy"><figcaption>لقطة حقيقية من واجهة الموبايل</figcaption></figure></div>
-      </section>
       <section class="story-section" aria-labelledby="video-title"><h2 id="video-title">معاينة فيديو مسجّلة</h2><p>معاينة صامتة من المنتج. التشغيل باختيارك.</p><video controls preload="none" playsinline poster="../../../img/cover-firdaws.webp" width="800" height="500" aria-label="الفردوس — معاينة فيديو مسجّلة"><source src="../../../vid/firdaws.mp4" type="video/mp4"><track kind="captions" src="../../../tours/firdaws-ar.vtt" srclang="ar" label="العربية" default><track kind="captions" src="../../../tours/firdaws-en.vtt" srclang="en" label="English">المتصفح لا يدعم تشغيل الفيديو.</video><p>الفردوس — معاينة صامتة لواجهة رفيق الصلاة العربي. المزايا موضّحة في النص؛ اللقطة ليست شرحًا كاملًا.</p>
     <details class="story-script"><summary>نص تعليق جاهز للتسجيل — نحو ٣٠ ثانية</summary>
       <p>مسوّدة مقترحة لوليد، وليست تفريغًا لتسجيل. إضافة صوته الحقيقي تنتظر تسجيلًا منه. العروض الحالية صامتة ومدتها ٧–٨ ثوانٍ، ولا تُعد المسوّدة متزامنة معها.</p>
       <p>أنا وليد، وده تطبيق الفردوس: رفيق عربي للصلاة والأذكار. بنيته باستخدام Flutter وDart، وربطت تنبيهات الأذان بخدمات Kotlin أصلية على أندرويد. اهتميت باتجاه الواجهة العربي والألوان النهارية والليلية، مع مواقيت الصلاة والقبلة والتقويم الهجري. فيه كمان نسخة ويب تقدر تجرّبها، ودراسة حالة توضّح اختيارات التنفيذ.</p><a href="../../../tours/project-scripts-AR.md" download>حمّل نصوص التسجيل العربية</a></details></section>
-      <nav class="story-footer-nav" aria-label="روابط الصفحة"><a href="/ar/">← كل الأعمال</a><a href="/projects/firdaws/" lang="en" hreflang="en">English</a></nav>
+      <nav class="story-footer-nav" aria-label="روابط الصفحة"><a href="/ar/#project-firdaws" data-gallery-return>← رجوع للمشروع</a><a href="/projects/firdaws/" data-story-language="en" lang="en" hreflang="en">English</a></nav>
     </main>
-    <footer class="story-footer"><a href="/ar/"><img src="../../../walid-logo.svg" width="30" height="30" alt=""> Walid Sayed</a><span>Alexandria, Egypt</span></footer>
+    <footer class="story-footer"><a href="/ar/#project-firdaws" data-gallery-return aria-label="رجوع للمشروع"><img src="../../../walid-logo.svg" width="30" height="30" alt=""> Walid Sayed</a><span>Alexandria, Egypt</span></footer>
   </body>
 </html>

@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#0b0e13">
     <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
     <link rel="stylesheet" href="../../../story.css">
+    <script defer src="/gallery-return.js"></script>
     <meta name="static-story-page" content="true">
     
     <title>الخيط الأخير — دراسة حالة | وليد سيد</title>
@@ -35,10 +36,10 @@
   <body class="story-page">
     <a class="story-skip" href="#story-main">انتقل إلى المحتوى</a>
     <header class="story-header">
-      <a class="story-brand" href="/ar/"><img src="../../../walid-logo.svg" width="40" height="40" alt=""><span>Walid Sayed</span></a>
+      <a class="story-brand" href="/ar/#project-lastthread" data-gallery-return aria-label="رجوع للمشروع"><img src="../../../walid-logo.svg" width="40" height="40" alt=""><span>Walid Sayed</span></a>
       <nav aria-label="التنقل الرئيسي">
-        <a href="/ar/">العودة إلى الصفحة الرئيسية</a>
-        <a href="/projects/lastthread/" lang="en" hreflang="en">English</a>
+        <a href="/ar/#project-lastthread" data-gallery-return>رجوع للمشروع</a>
+        <a href="/projects/lastthread/" data-story-language="en" lang="en" hreflang="en">English</a>
       </nav>
     </header>
     <main id="story-main" class="story-main" tabindex="-1">
@@ -57,6 +58,7 @@
 <li>وُلّد المشهد الصوتي برمجيًا — الدرون والرياح ومؤثرات الأدلة — بدلًا من استخدام ملفات صوتية.</li>
 <li>جُعلت القصة والحفظ والتلميحات تعمل دون خادم؛ وغُلّفت اللعبة لأندرويد عبر Capacitor مع بناء على GitHub Actions.</li>
 <li>أُضيفت اختبارات وحدات باستخدام Vitest واختبار smoke عبر Playwright في متصفح headless يلعب مراحل اللعبة.</li></ol></section>
+      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">قرارات التصميم</h2><div class="story-decision-grid"><figure class="story-decision-figure"><img src="../../../img/shot-lastthread.webp" width="1100" height="656" alt="شاشة العنوان العربية في الخيط الأخير وتعرض لغز الخيط الأحمر وبيان القضية أبيس/الإسكندرية وخياري تحقيق جديد والإحصاءات." loading="lazy"><figcaption>لقطة شاشة حقيقية من شاشة عنوان الخيط الأخير العربية: تظهر فكرة الخيط الأحمر وبيان قضية أبيس/الإسكندرية وخيارا تحقيق جديد والإحصاءات.<a class="case-shot-link" href="../../../img/shotm-lastthread.webp" target="_blank" rel="noreferrer">افتح لقطة الموبايل</a></figcaption></figure><ol class="story-decision-list"><li><h3>بناء تحقيق عربي أولًا ومكتفٍ بذاته</h3><p><strong>السبب:</strong> خلّيت القصة والحفظ والتلميحات جوّه المتصفّح علشان التحقيق يشتغل من غير خادم. وغلّفت نفس اللعبة لأندرويد بـCapacitor بدل ما أكتب نسخة تانية من الحوار العربي والأدلة.</p></li></ol></div></section>
       <section class="story-section story-outcome" aria-labelledby="outcome-title"><h2 id="outcome-title">ما تم تسليمه</h2><p>تم تسليم لعبة تحقيق نوار عربية تعمل في المتصفح ونسخة APK لأندرويد؛ وتعمل القصة والحفظ والتلميحات دون خادم.</p></section>
       <section class="story-section" aria-labelledby="evidence-title"><h2 id="evidence-title">تفاصيل قابلة للتحقق</h2><ul class="story-evidence"><li><h3>تحقيق عربي أولًا</h3><p>عربية كاملة باتجاه RTL، وحوار بالعامية المصرية، وخريطة تفاعلية وتنقّل بين أبيس والإسكندرية.</p></li>
 <li><h3>مشهد صوتي مولّد</h3><p>يُولّد الدرون والرياح ومؤثرات اكتشاف الأدلة برمجيًا؛ ولا يستخدم المشروع ملفات صوتية.</p></li>
@@ -65,16 +67,12 @@
 <li>الصوت يُولَّد برمجيًا (درون ورياح ومؤثرات اكتشاف الأدلة) دون ملفات صوتية.</li>
 <li>القصة والحفظ والتلميحات تعمل دون خادم؛ وتُغلَّف كتطبيق أندرويد APK عبر Capacitor ويبنيه GitHub Actions.</li>
 <li>اختبارات وحدات بـ Vitest واختبار لعب كامل في متصفح headless بـ Playwright.</li></ul></section>
-      <section class="story-section" aria-labelledby="screens-title"><h2 id="screens-title">صور المشروع</h2>
-        <div class="story-screens"><figure><img src="../../../img/shot-lastthread.webp" width="1100" height="656" alt="الخيط الأخير — لقطة من واجهة المشروع" loading="lazy"><figcaption>لقطة شاشة حقيقية من المشروع</figcaption></figure>
-        <figure class="story-mobile-shot"><img src="../../../img/shotm-lastthread.webp" width="300" height="649" alt="الخيط الأخير — واجهة الموبايل" loading="lazy"><figcaption>لقطة حقيقية من واجهة الموبايل</figcaption></figure></div>
-      </section>
       <section class="story-section" aria-labelledby="video-title"><h2 id="video-title">معاينة فيديو مسجّلة</h2><p>معاينة صامتة من المنتج. التشغيل باختيارك.</p><video controls preload="none" playsinline poster="../../../img/cover-lastthread.webp" width="800" height="500" aria-label="الخيط الأخير — معاينة فيديو مسجّلة"><source src="../../../vid/lastthread.mp4" type="video/mp4"><track kind="captions" src="../../../tours/lastthread-ar.vtt" srclang="ar" label="العربية" default><track kind="captions" src="../../../tours/lastthread-en.vtt" srclang="en" label="English">المتصفح لا يدعم تشغيل الفيديو.</video><p>الخيط الأخير — معاينة صامتة للعبة التحقيق العربية. المزايا موضّحة في النص؛ اللقطة ليست شرحًا كاملًا.</p>
     <details class="story-script"><summary>نص تعليق جاهز للتسجيل — نحو ٣٠ ثانية</summary>
       <p>مسوّدة مقترحة لوليد، وليست تفريغًا لتسجيل. إضافة صوته الحقيقي تنتظر تسجيلًا منه. العروض الحالية صامتة ومدتها ٧–٨ ثوانٍ، ولا تُعد المسوّدة متزامنة معها.</p>
       <p>أنا وليد، ودي الخيط الأخير: لعبة تحقيق بالعربي في أبيس والإسكندرية. اشتغلت على القصة والمحرّك والصوت والاختبارات. اللعبة بتستخدم TypeScript، وحوارها بالمصري، وفيها خريطة تفاعلية. القصة والحفظ والتلميحات بيشتغلوا من غير خادم، والصوت بيتولّد بالكود. تقدر تلعبها من المتصفح، وفيه تغليف لأندرويد باستخدام Capacitor.</p><a href="../../../tours/project-scripts-AR.md" download>حمّل نصوص التسجيل العربية</a></details></section>
-      <nav class="story-footer-nav" aria-label="روابط الصفحة"><a href="/ar/">← كل الأعمال</a><a href="/projects/lastthread/" lang="en" hreflang="en">English</a></nav>
+      <nav class="story-footer-nav" aria-label="روابط الصفحة"><a href="/ar/#project-lastthread" data-gallery-return>← رجوع للمشروع</a><a href="/projects/lastthread/" data-story-language="en" lang="en" hreflang="en">English</a></nav>
     </main>
-    <footer class="story-footer"><a href="/ar/"><img src="../../../walid-logo.svg" width="30" height="30" alt=""> Walid Sayed</a><span>Alexandria, Egypt</span></footer>
+    <footer class="story-footer"><a href="/ar/#project-lastthread" data-gallery-return aria-label="رجوع للمشروع"><img src="../../../walid-logo.svg" width="30" height="30" alt=""> Walid Sayed</a><span>Alexandria, Egypt</span></footer>
   </body>
 </html>
