@@ -9,15 +9,15 @@ let volatileMode: MotionMode | null = null;
 
 const isMotionMode = (value: unknown): value is MotionMode => value === "full" || value === "lite" || value === "off";
 
-/** Start lightweight; expensive decoration is an explicit, persistent visitor choice. */
+/** Preserve the animated portfolio by default; optimize rendering, not its identity. */
 export function getMotionMode(): MotionMode {
-  if (typeof window === "undefined") return "lite";
+  if (typeof window === "undefined") return "full";
   if (volatileMode) return volatileMode;
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    return isMotionMode(saved) ? saved : "lite";
+    return isMotionMode(saved) ? saved : "full";
   } catch {
-    return "lite";
+    return "full";
   }
 }
 

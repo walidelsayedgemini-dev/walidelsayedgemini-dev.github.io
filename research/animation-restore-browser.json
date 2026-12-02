@@ -1,0 +1,90 @@
+[
+  {
+    "name": "desktop-full",
+    "early": {
+      "mode": "full",
+      "ring": "spin",
+      "marquee": "marq",
+      "w": "mark-left",
+      "canvas": 0,
+      "name": "WALID\nSAYED"
+    },
+    "final": {
+      "mode": "full",
+      "canvases": 1,
+      "heroVisible": "1",
+      "cls": 0.004130234053497942,
+      "overflow": false,
+      "blocked": false,
+      "broken": [],
+      "dpr": 1
+    },
+    "errors": []
+  },
+  {
+    "name": "mobile-ar-full",
+    "early": {
+      "mode": "full",
+      "ring": "spin",
+      "marquee": "marq",
+      "w": "mark-left",
+      "canvas": 0,
+      "name": "وليد\nسيد"
+    },
+    "final": {
+      "mode": "full",
+      "canvases": 1,
+      "heroVisible": "1",
+      "cls": 0.0010104710021603175,
+      "overflow": false,
+      "blocked": false,
+      "broken": [],
+      "dpr": 1
+    },
+    "errors": []
+  },
+  {
+    "name": "saved-lite",
+    "early": {
+      "mode": "lite",
+      "ring": "none",
+      "marquee": "none",
+      "w": "none",
+      "canvas": 0,
+      "name": "WALID\nSAYED"
+    },
+    "final": {
+      "mode": "lite",
+      "canvases": 0,
+      "heroVisible": "1",
+      "cls": 0.0025878309227739837,
+      "overflow": false,
+      "blocked": false,
+      "broken": [],
+      "dpr": null
+    },
+    "errors": []
+  },
+  {
+    "name": "os-reduced",
+    "early": {
+      "mode": "off",
+      "ring": "none",
+      "marquee": "none",
+      "w": "none",
+      "canvas": 0,
+      "name": "WALID\nSAYED"
+    },
+    "final": {
+      "mode": "off",
+      "canvases": 0,
+      "heroVisible": "1",
+      "cls": 0.0025878309227739837,
+      "overflow": false,
+      "blocked": false,
+      "broken": [],
+      "dpr": null
+    },
+    "errors": []
+  }
+]
