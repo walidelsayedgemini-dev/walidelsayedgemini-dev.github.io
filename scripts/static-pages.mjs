@@ -300,9 +300,15 @@ export function renderStoryDocument(site, project, lang, study, data, assetPrefi
 }
 
 export function renderHomeDocument(template, site, lang, data, assetPrefix = "./", markup) {
-  const html = template
+  // Story styles belong to the static fallback/story pages, not to the complete
+  // React prerender. Loading them here caused an unnecessary late style pass.
+  const hasReactMarkup = typeof markup === "string" && markup.trim().length > 0;
+  const homeTemplate = !hasReactMarkup ? template : template
+    .replace(/\s*<link rel="stylesheet" href="\/story\.css" media="print" onload="this\.media='all'" \/>/, "")
+    .replace(/\s*<noscript><link rel="stylesheet" href="\/story\.css" \/><\/noscript>/, "");
+  const html = homeTemplate
     .replace(/<!--STATIC_SEO_HEAD_START-->[\s\S]*?<!--STATIC_SEO_HEAD_END-->/, homeHead(site, lang))
-    .replace("<!--STATIC_HOME_BODY-->", markup ?? homeBody(site, lang, data, assetPrefix))
+    .replace("<!--STATIC_HOME_BODY-->", hasReactMarkup ? markup : homeBody(site, lang, data, assetPrefix))
     .replace(/<html lang="[^"]*" dir="[^"]*">/, `<html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">`);
   if (html.includes("<!--STATIC_HOME_BODY-->") || html.includes("STATIC_SEO_HEAD_START")) {
     throw new Error("Home HTML template is missing its static SEO placeholders.");

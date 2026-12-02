@@ -1,0 +1,76 @@
+[
+  {
+    "scenario": "desktop-en",
+    "mode": "full",
+    "errors": [],
+    "broken": [],
+    "requests": [
+      "index-BSsW3k6e.js",
+      "rolldown-runtime-WkwZ5CU-.js",
+      "motion-DWQowmUK.js",
+      "index-HTfximJ7.css",
+      "inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+      "jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+      "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+      "readex-pro-arabic-wght-normal-DiwT_uOQ.woff2",
+      "Cosmos-D0L85IjJ.js",
+      "sky-nebula.webp",
+      "Palette-CbMP69Gy.js",
+      "lenis-CYImKCAN.js",
+      "sky-nebula.webp"
+    ]
+  },
+  {
+    "scenario": "mobile-ar",
+    "mode": "full",
+    "errors": [],
+    "broken": [],
+    "requests": [
+      "index-BSsW3k6e.js",
+      "rolldown-runtime-WkwZ5CU-.js",
+      "motion-DWQowmUK.js",
+      "index-HTfximJ7.css",
+      "inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+      "jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+      "readex-pro-arabic-wght-normal-DiwT_uOQ.woff2",
+      "Cosmos-D0L85IjJ.js",
+      "sky-nebula.webp"
+    ]
+  },
+  {
+    "scenario": "saved-lite",
+    "mode": "lite",
+    "errors": [],
+    "broken": [],
+    "requests": [
+      "index-BSsW3k6e.js",
+      "rolldown-runtime-WkwZ5CU-.js",
+      "motion-DWQowmUK.js",
+      "index-HTfximJ7.css",
+      "inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+      "jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+      "readex-pro-arabic-wght-normal-DiwT_uOQ.woff2",
+      "instrument-serif-latin-400-italic-DKMiL14s.woff2"
+    ]
+  },
+  {
+    "scenario": "os-reduce",
+    "mode": "off",
+    "errors": [],
+    "broken": [],
+    "requests": [
+      "index-BSsW3k6e.js",
+      "rolldown-runtime-WkwZ5CU-.js",
+      "motion-DWQowmUK.js",
+      "index-HTfximJ7.css",
+      "inter-latin-wght-normal-Dx4kXJAl.woff2",
+      "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+      "jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+      "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+      "readex-pro-arabic-wght-normal-DiwT_uOQ.woff2"
+    ]
+  }
+]

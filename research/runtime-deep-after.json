@@ -1,0 +1,383 @@
+[
+  {
+    "scenario": "desktop",
+    "load": {
+      "resources": [
+        {
+          "name": "index-BSsW3k6e.js",
+          "type": "script",
+          "bytes": 356560
+        },
+        {
+          "name": "rolldown-runtime-WkwZ5CU-.js",
+          "type": "other",
+          "bytes": 599
+        },
+        {
+          "name": "motion-DWQowmUK.js",
+          "type": "other",
+          "bytes": 181244
+        },
+        {
+          "name": "index-HTfximJ7.css",
+          "type": "link",
+          "bytes": 124381
+        },
+        {
+          "name": "walid.webp",
+          "type": "link",
+          "bytes": 27592
+        },
+        {
+          "name": "story.css",
+          "type": "link",
+          "bytes": 20014
+        },
+        {
+          "name": "inter-latin-wght-normal-Dx4kXJAl.woff2",
+          "type": "css",
+          "bytes": 48256
+        },
+        {
+          "name": "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+          "type": "css",
+          "bytes": 41344
+        },
+        {
+          "name": "jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+          "type": "css",
+          "bytes": 40404
+        },
+        {
+          "name": "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+          "type": "css",
+          "bytes": 22128
+        },
+        {
+          "name": "readex-pro-arabic-wght-normal-DiwT_uOQ.woff2",
+          "type": "css",
+          "bytes": 22864
+        },
+        {
+          "name": "favicon.png",
+          "type": "other",
+          "bytes": 14689
+        },
+        {
+          "name": "favicon.svg",
+          "type": "other",
+          "bytes": 1284
+        },
+        {
+          "name": "Cosmos-D0L85IjJ.js",
+          "type": "script",
+          "bytes": 13908
+        },
+        {
+          "name": "sky-nebula.webp",
+          "type": "img",
+          "bytes": 11972
+        },
+        {
+          "name": "walidelsayedgemini-dev",
+          "type": "fetch",
+          "bytes": 0
+        },
+        {
+          "name": "repos?sort=pushed&per_page=1",
+          "type": "fetch",
+          "bytes": 0
+        }
+      ],
+      "mode": "full",
+      "canvas": [
+        {
+          "width": 1264,
+          "height": 790
+        }
+      ],
+      "long": [
+        372,
+        82,
+        119,
+        136,
+        51
+      ],
+      "cls": 0.00429358255101166
+    },
+    "loadElapsed": 17237,
+    "idle": {
+      "TaskDuration": 0.7978380000000003,
+      "ScriptDuration": 0.523371,
+      "RecalcStyleDuration": 0.06117899999999998,
+      "LayoutDuration": 0,
+      "LayoutCount": 0,
+      "RecalcStyleCount": 92
+    },
+    "scroll": {
+      "TaskDuration": 1.7251259999999995,
+      "ScriptDuration": 0.6089979999999999,
+      "RecalcStyleDuration": 0.134179,
+      "LayoutDuration": 0.03551599999999999,
+      "LayoutCount": 51,
+      "RecalcStyleCount": 193
+    },
+    "skyDrawCallsPerSecond": 33334.2,
+    "frames": {
+      "median": 50,
+      "p95": 83.30000000000018,
+      "max": 133.29999999999927
+    },
+    "errors": []
+  },
+  {
+    "scenario": "mobile",
+    "load": {
+      "resources": [
+        {
+          "name": "index-BSsW3k6e.js",
+          "type": "script",
+          "bytes": 356560
+        },
+        {
+          "name": "rolldown-runtime-WkwZ5CU-.js",
+          "type": "other",
+          "bytes": 599
+        },
+        {
+          "name": "motion-DWQowmUK.js",
+          "type": "other",
+          "bytes": 181244
+        },
+        {
+          "name": "index-HTfximJ7.css",
+          "type": "link",
+          "bytes": 124381
+        },
+        {
+          "name": "walid.webp",
+          "type": "link",
+          "bytes": 27592
+        },
+        {
+          "name": "story.css",
+          "type": "link",
+          "bytes": 20014
+        },
+        {
+          "name": "inter-latin-wght-normal-Dx4kXJAl.woff2",
+          "type": "css",
+          "bytes": 48256
+        },
+        {
+          "name": "jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+          "type": "css",
+          "bytes": 40404
+        },
+        {
+          "name": "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+          "type": "css",
+          "bytes": 41344
+        },
+        {
+          "name": "readex-pro-arabic-wght-normal-DiwT_uOQ.woff2",
+          "type": "css",
+          "bytes": 22864
+        },
+        {
+          "name": "favicon.png",
+          "type": "other",
+          "bytes": 14689
+        },
+        {
+          "name": "favicon.svg",
+          "type": "other",
+          "bytes": 1284
+        },
+        {
+          "name": "Cosmos-D0L85IjJ.js",
+          "type": "script",
+          "bytes": 13908
+        },
+        {
+          "name": "sky-nebula.webp",
+          "type": "img",
+          "bytes": 11972
+        },
+        {
+          "name": "walidelsayedgemini-dev",
+          "type": "fetch",
+          "bytes": 0
+        },
+        {
+          "name": "repos?sort=pushed&per_page=1",
+          "type": "fetch",
+          "bytes": 0
+        }
+      ],
+      "mode": "full",
+      "canvas": [
+        {
+          "width": 390,
+          "height": 844
+        }
+      ],
+      "long": [
+        445,
+        597,
+        298,
+        339,
+        526,
+        220,
+        135,
+        74,
+        111,
+        55
+      ],
+      "cls": 0
+    },
+    "loadElapsed": 20277,
+    "idle": {
+      "TaskDuration": 2.299691000000001,
+      "ScriptDuration": 0.8844049999999999,
+      "RecalcStyleDuration": 0.24254299999999995,
+      "LayoutDuration": 0,
+      "LayoutCount": 0,
+      "RecalcStyleCount": 107
+    },
+    "scroll": {
+      "TaskDuration": 3.511436999999999,
+      "ScriptDuration": 1.1783679999999999,
+      "RecalcStyleDuration": 0.3035350000000001,
+      "LayoutDuration": 0.07657999999999987,
+      "LayoutCount": 32,
+      "RecalcStyleCount": 239
+    },
+    "skyDrawCallsPerSecond": 10016.6,
+    "frames": {
+      "median": 50,
+      "p95": 66.80000000000109,
+      "max": 100
+    },
+    "errors": []
+  },
+  {
+    "scenario": "desktop-no-sky",
+    "load": {
+      "resources": [
+        {
+          "name": "index-BSsW3k6e.js",
+          "type": "script",
+          "bytes": 356560
+        },
+        {
+          "name": "rolldown-runtime-WkwZ5CU-.js",
+          "type": "other",
+          "bytes": 599
+        },
+        {
+          "name": "motion-DWQowmUK.js",
+          "type": "other",
+          "bytes": 181244
+        },
+        {
+          "name": "index-HTfximJ7.css",
+          "type": "link",
+          "bytes": 124381
+        },
+        {
+          "name": "walid.webp",
+          "type": "link",
+          "bytes": 27592
+        },
+        {
+          "name": "story.css",
+          "type": "link",
+          "bytes": 20014
+        },
+        {
+          "name": "inter-latin-wght-normal-Dx4kXJAl.woff2",
+          "type": "css",
+          "bytes": 48256
+        },
+        {
+          "name": "bricolage-grotesque-latin-wght-normal-DLoelf7F.woff2",
+          "type": "css",
+          "bytes": 41344
+        },
+        {
+          "name": "jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+          "type": "css",
+          "bytes": 40404
+        },
+        {
+          "name": "instrument-serif-latin-400-italic-DKMiL14s.woff2",
+          "type": "css",
+          "bytes": 22128
+        },
+        {
+          "name": "readex-pro-arabic-wght-normal-DiwT_uOQ.woff2",
+          "type": "css",
+          "bytes": 22864
+        },
+        {
+          "name": "favicon.png",
+          "type": "other",
+          "bytes": 14689
+        },
+        {
+          "name": "favicon.svg",
+          "type": "other",
+          "bytes": 1284
+        },
+        {
+          "name": "Cosmos-D0L85IjJ.js",
+          "type": "script",
+          "bytes": 0
+        },
+        {
+          "name": "walidelsayedgemini-dev",
+          "type": "fetch",
+          "bytes": 0
+        },
+        {
+          "name": "repos?sort=pushed&per_page=1",
+          "type": "fetch",
+          "bytes": 0
+        }
+      ],
+      "mode": "full",
+      "canvas": [],
+      "long": [
+        127,
+        115,
+        147
+      ],
+      "cls": 0.004075477162637174
+    },
+    "loadElapsed": 15833,
+    "idle": {
+      "TaskDuration": 0.3081019999999999,
+      "ScriptDuration": 0.006769999999999998,
+      "RecalcStyleDuration": 0.06898799999999997,
+      "LayoutDuration": 0,
+      "LayoutCount": 0,
+      "RecalcStyleCount": 122
+    },
+    "scroll": {
+      "TaskDuration": 0.6554190000000002,
+      "ScriptDuration": 0.12122699999999997,
+      "RecalcStyleDuration": 0.10453300000000004,
+      "LayoutDuration": 0.035794999999999993,
+      "LayoutCount": 54,
+      "RecalcStyleCount": 109
+    },
+    "skyDrawCallsPerSecond": 0,
+    "frames": {
+      "median": 33.399999999999636,
+      "p95": 83.20000000000073,
+      "max": 166.70000000000073
+    },
+    "errors": []
+  }
+]
