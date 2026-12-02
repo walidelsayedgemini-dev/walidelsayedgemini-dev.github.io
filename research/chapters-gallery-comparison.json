@@ -1,0 +1,49 @@
+{
+  "baseline": "PR #6 · source f8de569 · built 7b62706",
+  "method": "Same local production-bundle Chromium harness, three 390×844 runs per revision, English, Full motion, 4× CPU slowdown. Medians, not field telemetry. Seven wheel inputs of 260px over a 1.4s recording, then Quick details and typing journal.",
+  "median": {
+    "projectClickToDialogMs": {
+      "before": 430,
+      "after": 246.9
+    },
+    "searchInputToCorrectResultsMs": {
+      "before": 173.5,
+      "after": 224.1
+    },
+    "scrollFrameCount": {
+      "before": 21,
+      "after": 46
+    },
+    "scrollMaxFrameGapMs": {
+      "before": 199.9,
+      "after": 200
+    },
+    "scrollLongTaskCount": {
+      "before": 5,
+      "after": 2
+    },
+    "scrollLongTaskTotalMs": {
+      "before": 354,
+      "after": 177
+    }
+  },
+  "successfulRuns": {
+    "before": 3,
+    "after": 3
+  },
+  "correctness": {
+    "dialogUsableAllRuns": true,
+    "searchCorrectAllRuns": true,
+    "noOverflowAllRuns": true,
+    "noHydrationFailuresAllRuns": true,
+    "noRuntimeErrorsAllRuns": true
+  },
+  "networkFailuresAcrossAfterRuns": 0,
+  "interpretation": "The dialog opened sooner and scroll produced fewer long tasks, with more recorded frames. The longest frame gap was essentially unchanged. Time from the first search input to the expected result was higher; individual mobile devices and field performance were not measured.",
+  "interactionChecks": [
+    "360px Arabic/light and 390px English/dark: 3 priority navigation links, first Link Me card, cold shared games link, same-card Back / native story return / translated return, no horizontal overflow.",
+    "Storage blocked in separate contexts: native Arabic story URL preserves category and search across tabs; English return targets #project-lastthread. Direct modal closes safely on Escape and survives reload with the same results.",
+    "Delayed Work bundle: first filter click, card body click, search input and command event replayed. Disabled JS and failed Work chunk retain native study links. Contact test did not send a message.",
+    "Full-motion hero sky: active → paused below the hero → active on return; dark desktop and light phone."
+  ]
+}

@@ -55,7 +55,7 @@ for (const route of routes) {
     assert.match(html, /<html lang="(?:en|ar)" dir="(?:ltr|rtl)">/i, `malformed lang/dir html element for ${route}`);
     assert.doesNotMatch(html, /<html\b[^>]*>\s*>/i, `extra closing bracket in html element for ${route}`);
     assert.match(html, /<div id="root" data-ssr-lang="(?:en|ar)"[^>]*>[\s\S]*?<h1\b/i, `home body is not inside #root for ${route}`);
-    assert.match(html, /id="work"[\s\S]*?id="stack"[\s\S]*?id="about"[\s\S]*?id="contact"/i, `home React sections missing for ${route}`);
+    assert.match(html, /id="work"[\s\S]*?id="project-linkme"[\s\S]*?id="experience"[\s\S]*?id="about"[\s\S]*?id="stack"[\s\S]*?id="stats"[\s\S]*?id="contact"/i, `home React sections missing for ${route}`);
     const storyPrefix = route === "/ar/" ? "/ar/projects/" : "/projects/";
     assert.ok(featuredIds.some((id) => html.includes(`href="${storyPrefix}${id}/"`)), `home story links missing for ${route}`);
   } else {
@@ -71,7 +71,13 @@ for (const route of routes) {
       await access(assetPath).catch(() => assert.fail(`missing local asset ${match[1]} referenced by ${route}`));
     }
     assert.ok(html.includes(`${origin}/img/cover-${route.split("/").filter(Boolean).at(-1)}.webp`), `project-specific OG cover missing for ${route}`);
-    assert.match(html, /href="\/"|href="\/ar\/"/, `home/back link missing for ${route}`);
+    const projectId = route.split("/").filter(Boolean).at(-1);
+    const back = `${route.startsWith("/ar/") ? "/ar/" : "/"}#project-${projectId}`;
+    assert(html.includes(`href="${back}" data-gallery-return`), `same-project return link missing for ${route}`);
+    assert.match(html, /<section[^>]+aria-labelledby="decisions-title"/, `missing editorial rationale for ${route}`);
+    assert.match(html, /<figure class="story-decision-figure">[\s\S]*?<figcaption>/, `real decision screenshot and caption missing for ${route}`);
+    assert.equal((html.match(/<script defer src="\/gallery-return\.js"><\/script>/g) ?? []).length, 1);
+    await access(path.join(dist, "gallery-return.js"));
     const other = route.startsWith("/ar/") ? route.replace("/ar/", "/") : `/ar${route}`;
     assert.match(html, new RegExp(`href="${other.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`), `cross-language story route missing for ${route}`);
   }

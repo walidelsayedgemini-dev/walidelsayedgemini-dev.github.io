@@ -1,6 +1,6 @@
 import { Mark } from "./Mark";
 import { extra, hasJourney } from "../data/extra";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, Search, Languages, Menu, X, Sun, Moon, Volume2, VolumeX, Download, Mail } from "lucide-react";
 import { useTheme, useSound } from "../lib/prefs";
@@ -9,20 +9,47 @@ import { useI18n, type Key } from "../i18n";
 import { asset, scrollToId, GithubIcon, usePrefersReduced, useMedia } from "../lib/util";
 import { gh } from "../data/github";
 import { SOFT_EASE } from "../lib/motion-profile";
+import "./chapter-nav.css";
 
+type NavItem = { id: string; key?: Key; label?: { en: string; ar: string } };
+
+/** Main chapter targets. The Experience target groups the legacy public anchors below it. */
 export const SECTIONS: { id: string; key: Key }[] = [
   { id: "work", key: "nav.work" },
-  { id: "services", key: "nav.services" },
-  { id: "stack", key: "nav.stack" },
-  { id: "about", key: "nav.about" },
-  ...(hasJourney ? [{ id: "journey", key: "nav.journey" as Key }] : []),
+  { id: "experience", key: "nav.journey" },
   { id: "contact", key: "nav.contact" },
 ];
+
+const EXPERIENCE_TARGETS = ["experience", "about", "services", "proof", "stack", "journey", "stats"];
+
+const MOBILE_PRIMARY: NavItem[] = [
+  { id: "work", key: "nav.work" },
+  { id: "experience", label: { en: "About me", ar: "عنّي" } },
+  { id: "contact", key: "nav.contact" },
+];
+
+const MOBILE_SECONDARY: NavItem[] = [
+  { id: "about", key: "nav.about" },
+  { id: "services", key: "nav.services" },
+  { id: "proof", key: "svc.proof" },
+  { id: "stack", key: "nav.stack" },
+  ...(hasJourney ? [{ id: "journey", key: "nav.journey" as Key }] : []),
+  { id: "stats", label: { en: "Stats", ar: "الأرقام" } },
+];
+
+const sectionLabel = (item: NavItem, t: (key: Key) => string, lang: "en" | "ar") => item.key ? t(item.key) : item.label?.[lang] ?? "";
+
+function navChapterFor(id: string) {
+  if (id === "work") return "work";
+  if (EXPERIENCE_TARGETS.includes(id)) return "experience";
+  if (id === "contact") return "contact";
+  return "";
+}
 
 function Logo() {
   const { effectiveMode } = useMotionPreference();
   return (
-    <a href="#top" className="logo" onClick={(e) => (e.preventDefault(), scrollToId("top"))} aria-label="Walid Sayed">
+    <a href="#work" className="logo" onClick={(e) => (e.preventDefault(), scrollToId("work"))} aria-label="Walid Sayed">
       <Mark size={32} animate={effectiveMode === "full"} id="nav" />
       <span>walid.sayed</span>
     </a>
@@ -70,17 +97,23 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
     };
   }, [menu]);
   const [active, setActive] = useState("");
+  const [activeTarget, setActiveTarget] = useState("");
 
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 40);
     on();
     window.addEventListener("scroll", on, { passive: true });
     const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id === "top" ? "" : e.target.id)),
+      (es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const target = e.target.id;
+        setActiveTarget(target);
+        setActive(navChapterFor(target));
+      }),
       { rootMargin: "-45% 0px -50% 0px" },
     );
     const observed = new Set<Element>();
-    const scan = () => ["top", ...SECTIONS.map(s => s.id)].forEach((id) => {
+    const scan = () => ["top", "work", ...EXPERIENCE_TARGETS.filter((id) => id !== "work"), "contact"].forEach((id) => {
       const el = document.getElementById(id);
       if (el && !observed.has(el)) { observed.add(el); io.observe(el); }
     });
@@ -100,68 +133,109 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
     };
   }, []);
 
+  const goTo = (id: string, close = false) => (event: MouseEvent<HTMLAnchorElement>) => {
+    if (close) setMenu(false);
+    // Keep the real hash as a no-JS/failed-materialisation fallback. Enhanced
+    // scrolling only takes over when the destination is present in the DOM.
+    if (!document.getElementById(id)) return;
+    event.preventDefault();
+    if (close) window.setTimeout(() => scrollToId(id), 60);
+    else scrollToId(id);
+  };
+
+  const languageLabel = lang === "en" ? "Switch to Arabic" : "التبديل إلى الإنجليزية";
+  const appearanceLabel = t("nav.theme");
+  const soundLabel = t("nav.sound");
+  const searchLabel = t("nav.search");
+
   return (
     <header className={`nav${solid ? " solid" : ""}`}>
       <Logo />
       <nav className="nav-links" aria-label={lang === "ar" ? "أقسام الموقع" : "Page sections"}>
         {SECTIONS.map((s) => (
-          <a key={s.id} href={`#${s.id}`} className={active === s.id ? "on" : ""} aria-current={active === s.id ? "location" : undefined} onClick={(e) => (e.preventDefault(), scrollToId(s.id))}>
+          <a key={s.id} href={`#${s.id}`} className={active === s.id ? "on" : ""} aria-current={active === s.id ? "location" : undefined} onClick={goTo(s.id)}>
             {t(s.key)}
           </a>
         ))}
       </nav>
       <div className="nav-tools">
-        <a className="chip-btn cv-btn" aria-label={lang === "ar" ? "تنزيل السيرة الذاتية" : "Download CV"} href={asset(extra.cvUrl[lang])} target="_blank" rel="noreferrer" download>
-          <Download size={14} />
-          <span>{t("nav.cv")}</span>
-        </a>
-        <button className="chip-btn" onClick={openPalette} aria-label={t("nav.search")}>
-          <Search size={14} />
-          <span className="lbl">{t("nav.search")}</span>
-          <kbd>Ctrl K</kbd>
-        </button>
-        <button className="chip-btn" onClick={() => setLang(lang === "en" ? "ar" : "en")} aria-label={lang === "en" ? "اقرأ بالعربية" : "Read in English"}>
+        <div className="nav-desktop-tools">
+          <a className="chip-btn cv-btn" aria-label={lang === "ar" ? "تنزيل السيرة الذاتية" : "Download CV"} href={asset(extra.cvUrl[lang])} target="_blank" rel="noreferrer" download>
+            <Download size={14} />
+            <span>{t("nav.cv")}</span>
+          </a>
+          <button className="chip-btn" onClick={openPalette} aria-label={searchLabel}>
+            <Search size={14} />
+            <span className="lbl">{searchLabel}</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button className="chip-btn icon" onClick={toggleSfx} aria-label={soundLabel} aria-pressed={sfx} title={soundLabel}>
+            {sfx ? <Volume2 size={15} /> : <VolumeX size={15} />}
+          </button>
+          <button className="chip-btn icon" onClick={toggleTheme} aria-label={appearanceLabel} title={appearanceLabel}>
+            {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
+        </div>
+        <button className="chip-btn nav-language" onClick={() => setLang(lang === "en" ? "ar" : "en")} aria-label={languageLabel} title={languageLabel}>
           <Languages size={14} />
           <span>{lang === "en" ? "عربي" : "EN"}</span>
-        </button>
-        <button className="chip-btn icon" onClick={toggleSfx} aria-label={t("nav.sound")} aria-pressed={sfx} title={t("nav.sound")}>
-          {sfx ? <Volume2 size={15} /> : <VolumeX size={15} />}
-        </button>
-        <button className="chip-btn icon" onClick={toggleTheme} aria-label={t("nav.theme")} title={t("nav.theme")}>
-          {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
         </button>
         <button ref={burger} className="chip-btn burger" onClick={() => setMenu((m) => !m)} aria-label={lang === "ar" ? "القائمة" : "Menu"} aria-expanded={menu} aria-controls="mobile-navigation">
           {menu ? <X size={16} /> : <Menu size={16} />}
         </button>
       </div>
-      <div ref={sheet} id="mobile-navigation" className={`sheet${menu ? " open" : ""}`} aria-hidden={!menu} inert={!menu}>
-        <nav aria-label={lang === "ar" ? "التنقل على الموبايل" : "Mobile navigation"}>
-          {SECTIONS.map((s, i) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              aria-current={active === s.id ? "location" : undefined}
-              style={{ transitionDelay: `${menu && !reduced ? 35 + i * 30 : 0}ms` }}
-              onClick={(e) => (e.preventDefault(), setMenu(false), setTimeout(() => scrollToId(s.id), 60))}
-            >
-              <small className="mono">0{i + 1}</small>
-              {t(s.key)}
-            </a>
-          ))}
-        </nav>
+      <div ref={sheet} id="mobile-navigation" className={`sheet${menu ? " open" : ""}`} role={menu ? "dialog" : undefined} aria-modal={menu || undefined} aria-label={lang === "ar" ? "التنقل على الموبايل" : "Mobile navigation"} aria-hidden={!menu} inert={!menu}>
+        <div className="sheet-scroll">
+          <nav className="sheet-primary" aria-label={lang === "ar" ? "التنقل الأساسي" : "Primary navigation"}>
+            {MOBILE_PRIMARY.map((item, i) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className={active === item.id ? "on" : ""}
+                aria-current={active === item.id ? "location" : undefined}
+                style={{ transitionDelay: `${menu && !reduced ? 35 + i * 30 : 0}ms` }}
+                onClick={goTo(item.id, true)}
+              >
+                <small className="mono">0{i + 1}</small>
+                {sectionLabel(item, t, lang)}
+              </a>
+            ))}
+          </nav>
+          <section className="sheet-secondary" aria-labelledby="mobile-secondary-title">
+            <h2 id="mobile-secondary-title">{lang === "ar" ? "أقسام أخرى" : "More chapters"}</h2>
+            <nav className="sheet-secondary-nav" aria-label={lang === "ar" ? "الأقسام الثانوية" : "Secondary sections"}>
+              {MOBILE_SECONDARY.map((item) => (
+                <a key={item.id} href={`#${item.id}`} aria-current={activeTarget === item.id ? "location" : undefined} onClick={goTo(item.id, true)}>
+                  {sectionLabel(item, t, lang)}
+                </a>
+              ))}
+            </nav>
+          </section>
+          <section className="sheet-preferences" aria-labelledby="mobile-preferences-title">
+            <h2 id="mobile-preferences-title">{lang === "ar" ? "التفضيلات" : "Preferences"}</h2>
+            <div className="sheet-preference-grid">
+              <button className="sheet-action" onClick={() => setLang(lang === "en" ? "ar" : "en")} aria-label={languageLabel}>
+                <Languages size={15} /> <span>{lang === "en" ? "عربي" : "EN"}</span>
+              </button>
+              <button className="sheet-action" onClick={toggleTheme} aria-label={appearanceLabel} aria-pressed={theme === "light"}>
+                {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />} <span>{appearanceLabel}</span>
+              </button>
+              <button className="sheet-action" onClick={toggleSfx} aria-label={soundLabel} aria-pressed={sfx}>
+                {sfx ? <Volume2 size={15} /> : <VolumeX size={15} />} <span>{soundLabel}</span>
+              </button>
+              <button className="sheet-action" onClick={() => (setMenu(false), openPalette())} aria-label={searchLabel}>
+                <Search size={15} /> <span>{searchLabel}</span>
+              </button>
+              <a className="sheet-action" aria-label={lang === "ar" ? "تنزيل السيرة الذاتية" : "Download CV"} href={asset(extra.cvUrl[lang])} target="_blank" rel="noreferrer" download>
+                <Download size={15} /> <span>{t("nav.cv")}</span>
+              </a>
+            </div>
+          </section>
+        </div>
         <div className="sheet-foot">
-          <a href={gh.profile.html_url} target="_blank" rel="noreferrer">
+          <a href={gh.profile.html_url} target="_blank" rel="noreferrer" aria-label={lang === "ar" ? "افتح حساب GitHub" : "Open GitHub profile"}>
             <GithubIcon /> GitHub
           </a>
-          <button onClick={toggleTheme}>
-            {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />} {t("nav.theme")}
-          </button>
-          <button onClick={toggleSfx} aria-pressed={sfx}>
-            {sfx ? <Volume2 size={14} /> : <VolumeX size={14} />} {t("nav.sound")}
-          </button>
-          <button onClick={() => (setMenu(false), openPalette())}>
-            <Search size={14} /> {t("nav.search")}
-          </button>
         </div>
       </div>
     </header>
