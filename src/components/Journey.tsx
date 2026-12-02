@@ -1,11 +1,8 @@
-import { motion } from "framer-motion";
 import { useI18n } from "../i18n";
 import { extra, hasJourney } from "../data/extra";
-import { useReveal } from "../lib/util";
 
 export function Journey() {
   const { t, pick } = useI18n();
-  const rise = useReveal(30, 0.7);
   if (!hasJourney) return null;
   const col = (title: string, list: typeof extra.education) =>
     list.length > 0 && (
@@ -13,12 +10,12 @@ export function Journey() {
         <h3>{title}</h3>
         <ol>
           {list.map((e, i) => (
-            <motion.li key={i} {...rise(i * 0.08)}>
+            <li key={i}>
               <span className="jr-period ltr">{pick(e.period)}</span>
               <b>{pick(e.title)}</b>
               <span>{pick(e.place)}</span>
               {e.note && <p>{pick(e.note)}</p>}
-            </motion.li>
+            </li>
           ))}
         </ol>
       </div>
@@ -26,12 +23,12 @@ export function Journey() {
   return (
     <section className="journey" id="journey">
       <div className="wrap">
-        <motion.div className="kicker" {...rise()}>
+        <div className="kicker">
           {t("journey.kicker")}
-        </motion.div>
-        <motion.h2 className="h2" {...rise(0.05)}>
+        </div>
+        <h2 className="h2">
           {t("journey.title")}
-        </motion.h2>
+        </h2>
         <div className="jr-grid">
           {col(t("journey.edu"), extra.education)}
           {col(t("journey.exp"), extra.experience)}
@@ -41,13 +38,13 @@ export function Journey() {
             <h3 className="jr-say">{t("journey.say")}</h3>
             <div className="jr-quotes">
               {extra.testimonials.map((q, i) => (
-                <motion.blockquote key={i} {...rise(i * 0.08)}>
+                <blockquote key={i}>
                   <p>{pick(q.text)}</p>
                   <footer>
                     <b>{pick(q.name)}</b>
                     {q.role && <span> · {pick(q.role)}</span>}
                   </footer>
-                </motion.blockquote>
+                </blockquote>
               ))}
             </div>
           </>

@@ -10,11 +10,15 @@ export function SideDots() {
   const ids = ["top", ...SECTIONS.map((s) => s.id)];
   useEffect(() => {
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: "-45% 0px -50% 0px" });
-    ids.forEach((id) => {
+    const observed = new Set<Element>();
+    const scan = () => ids.forEach((id) => {
       const el = document.getElementById(id);
-      if (el) io.observe(el);
+      if (el && !observed.has(el)) { observed.add(el); io.observe(el); }
     });
-    return () => io.disconnect();
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); };
   }, []); // eslint-disable-line
   return (
     <nav className="dots" aria-label={lang === "ar" ? "فهرس الأقسام" : "Section index"}>

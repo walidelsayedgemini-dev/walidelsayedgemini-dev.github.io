@@ -3,14 +3,13 @@ import { motion, useInView } from "framer-motion";
 import { useI18n } from "../i18n";
 import { gh, totalBytes, LANG_COLORS, fmtBytes } from "../data/github";
 import { techCloud, skillGroups } from "../data/projects";
-import { usePrefersReduced, useReveal } from "../lib/util";
+import { usePrefersReduced } from "../lib/util";
 const ALIAS: Record<string, string> = { "Node.js / Express": "Express" };
 const count = (name: string) => techCloud.find((t) => t.name === (ALIAS[name] ?? name))?.repos;
 /* ---------------------------------- SKILLS ---------------------------------- */
 export function Stack() {
   const { t, num, pick } = useI18n();
   const reduced = usePrefersReduced();
-  const rise = useReveal(30, 0.7, "0px 0px -8% 0px");
   const barRef = useRef<HTMLDivElement>(null);
   const barIn = useInView(barRef, { once: true, margin: "-10%" });
   const top = gh.languages.slice(0, 7);
@@ -24,10 +23,9 @@ export function Stack() {
         <p className="lead">{t("stack.sub")}</p>
         <div className="skills">
           {skillGroups.map((g, i) => (
-            <motion.div
+            <div
               className="skill-group"
               key={g.title.en}
-              {...rise((i % 3) * 0.08)}
             >
               <h3>
                 <span className="mono">0{i + 1}</span> {pick(g.title)}
@@ -43,7 +41,7 @@ export function Stack() {
                   );
                 })}
               </ul>
-            </motion.div>
+            </div>
           ))}
         </div>
         <div className="stack-distribution">

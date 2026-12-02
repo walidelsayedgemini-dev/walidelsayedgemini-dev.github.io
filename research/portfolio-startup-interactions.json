@@ -1,0 +1,57 @@
+[
+  {
+    "name": "early-button",
+    "errors": [],
+    "firstClickReplayed": true,
+    "originalSectionRetained": true
+  },
+  {
+    "name": "early-card-body",
+    "errors": [],
+    "cardBodyReplayed": true
+  },
+  {
+    "name": "early-search",
+    "errors": [],
+    "earlyQuery": "1 project found"
+  },
+  {
+    "name": "open-project-replay",
+    "errors": [],
+    "replayed": true,
+    "escaped": true
+  },
+  {
+    "name": "hash-deep-link",
+    "errors": [],
+    "deepLink": true
+  },
+  {
+    "name": "language-before-late-hydration",
+    "errors": [],
+    "arabicAllSections": true,
+    "navigationStable": true
+  },
+  {
+    "name": "failed-work-chunk",
+    "errors": [],
+    "opacity": "1",
+    "storyLinks": 3,
+    "cards": 6,
+    "scroll": true
+  },
+  {
+    "name": "javascript-disabled",
+    "errors": [],
+    "head": "وليدسيد",
+    "opacity": "1",
+    "links": 3
+  },
+  {
+    "name": "unconfigured-contact",
+    "errors": [],
+    "noThirdPartyBeforeConsent": true,
+    "noSendWithoutKey": true,
+    "mailFallback": true
+  }
+]

@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 export type Lang = "en" | "ar";
 export type Bi = { en: string; ar: string };
@@ -154,6 +154,10 @@ const DESC = {
 const I18n = createContext<Ctx>(null as unknown as Ctx);
 
 function initialLang(): Lang {
+  if (typeof document !== "undefined") {
+    const ssr = document.getElementById("root")?.dataset.ssrLang;
+    if (ssr === "ar" || ssr === "en") return ssr;
+  }
   try {
     const q = new URLSearchParams(location.search).get("lang");
     if (q === "ar" || q === "en") return q;
@@ -170,11 +174,31 @@ function initialLang(): Lang {
   return (navigator.language || "en").toLowerCase().startsWith("ar") ? "ar" : "en";
 }
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(initialLang);
+function preferredLang(): Lang {
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "ar" || q === "en") return q;
+    if (/^\/ar(?:\/|$)/.test(location.pathname)) return "ar";
+  } catch {
+    /* ignore */
+  }
+  try {
+    const s = localStorage.getItem("lang");
+    if (s === "ar" || s === "en") return s;
+  } catch {
+    /* ignore */
+  }
+  return (navigator.language || "en").toLowerCase().startsWith("ar") ? "ar" : "en";
+}
+
+export function I18nProvider({ children, initialLang: initial, syncDocument = true }: { children: ReactNode; initialLang?: Lang; syncDocument?: boolean }) {
+  const [lang, setLangState] = useState<Lang>(() => initial ?? initialLang());
+  // Capture before the metadata effect normalizes pathname/query parameters.
+  const preferred = useRef<Lang>(preferredLang());
   const dir = lang === "ar" ? "rtl" : "ltr";
 
   useEffect(() => {
+    if (!syncDocument) return;
     document.documentElement.lang = lang;
     document.documentElement.dir = dir;
     try {
@@ -198,10 +222,23 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       ['meta[name="twitter:title"]', title],
       ['meta[name="twitter:description"]', DESC[lang]],
     ]) document.querySelector(selector)?.setAttribute("content", value);
-  }, [lang, dir]);
+  }, [lang, dir, syncDocument]);
+
+  useEffect(() => {
+    if (syncDocument) {
+      if (preferred.current !== lang) setLang(preferred.current);
+      return;
+    }
+    const reconcile = () => setLangState(document.documentElement.lang.startsWith("ar") ? "ar" : "en");
+    reconcile();
+    window.addEventListener("languagechange", reconcile);
+    return () => window.removeEventListener("languagechange", reconcile);
+  }, [syncDocument]);
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
     try {
       const url = new URL(location.href);
       url.pathname = l === "ar" ? "/ar/" : "/";
@@ -213,6 +250,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     } catch {
       /* ignore */
     }
+    window.dispatchEvent(new Event("languagechange"));
   }, []);
 
   const value = useMemo<Ctx>(

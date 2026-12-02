@@ -35,6 +35,12 @@ export function getInitialEffectiveMotionMode(): MotionMode {
   return getEffectiveMotionMode(getMotionMode());
 }
 
+/** Switch from the deterministic SSR snapshot to persisted browser preferences. */
+export function commitInitialMotionPreference(): void {
+  snapshot = undefined;
+  window.dispatchEvent(new Event(MOTION_PREFERENCE_EVENT));
+}
+
 export function setMotionMode(mode: MotionMode): void {
   if (!isMotionMode(mode)) return;
   try {
@@ -47,6 +53,7 @@ export function setMotionMode(mode: MotionMode): void {
 }
 
 interface MotionSnapshot { mode: MotionMode; effectiveMode: MotionMode }
+const serverSnapshot: MotionSnapshot = { mode: "full", effectiveMode: "full" };
 let snapshot: MotionSnapshot | undefined;
 function readSnapshot(): MotionSnapshot {
   const mode = getMotionMode();
@@ -85,6 +92,6 @@ function subscribe(listener: () => void) {
 }
 
 export function useMotionPreference() {
-  const value = useSyncExternalStore(subscribe, readSnapshot, readSnapshot);
+  const value = useSyncExternalStore(subscribe, readSnapshot, () => serverSnapshot);
   return { ...value, setMode: setMotionMode };
 }

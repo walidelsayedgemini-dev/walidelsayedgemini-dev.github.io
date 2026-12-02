@@ -8,18 +8,17 @@ import { Mark } from "./Mark";
 import { MotionControls } from "./MotionControls";
 import { ProjectBrief } from "./ProjectBrief";
 import { CvDownloads } from "./CvDownloads";
-import { asset, GithubIcon, FacebookIcon, scrollToId, useReveal, useSoftTilt } from "../lib/util";
+import { asset, GithubIcon, FacebookIcon, scrollToId, stableCurrentYear, useSoftTilt } from "../lib/util";
 import { copyText } from "../lib/clipboard";
 
 export function About() {
   const { t } = useI18n();
-  const rise = useReveal(36, 0.8);
   const tilt = useSoftTilt<HTMLDivElement>(5);
   const p = gh.profile;
   return (
     <section className="about" id="about">
       <div className="wrap about-grid">
-        <motion.div className="about-photo" ref={tilt.ref} {...rise()} onPointerMove={tilt.move} onPointerLeave={tilt.reset}>
+        <div className="about-photo" ref={tilt.ref} onPointerMove={tilt.move} onPointerLeave={tilt.reset}>
           <motion.div className="pic" style={tilt.style}>
             <img src={asset("img/walid.webp")} alt={p.name} loading="lazy" width={460} height={460} />
             <div className="coords ltr">WALID SAYED · ALEXANDRIA, EGYPT</div>
@@ -42,24 +41,24 @@ export function About() {
               <span>{t("about.buildsV")}</span>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         <div className="about-text">
-          <motion.div className="kicker" {...rise()}>
+          <div className="kicker">
             {t("about.kicker")}
-          </motion.div>
-          <motion.h2 className="h2" {...rise(0.05)}>
+          </div>
+          <h2 className="h2">
             {t("about.title")}
-          </motion.h2>
-          <motion.p {...rise(0.1)}>{t("about.p1")}</motion.p>
-          <motion.p {...rise(0.15)}>{t("about.p2")}</motion.p>
+          </h2>
+          <p>{t("about.p1")}</p>
+          <p>{t("about.p2")}</p>
           <div className="pillars">
             {(["c1", "c2", "c3"] as const).map((k, i) => (
-              <motion.div className="pillar" key={k} {...rise(0.1 * i)}>
+              <div className="pillar" key={k}>
                 <div className="no">0{i + 1}</div>
                 <h3>{t(`about.${k}` as "about.c1")}</h3>
                 <p>{t(`about.${k}d` as "about.c1d")}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -70,7 +69,6 @@ export function About() {
 
 export function Contact({ onCopied }: { onCopied: () => void }) {
   const { t, lang } = useI18n();
-  const rise = useReveal(36, 0.8);
   const [done, setDone] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
   const copy = async () => {
@@ -86,10 +84,10 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
       <div className="wrap">
         <div className="contact-grid">
           <div className="contact-direct">
-            <motion.div className="kicker" {...rise()}>
+            <div className="kicker">
               {t("contact.kicker")}
-            </motion.div>
-            <motion.h2 className="big" {...rise(0.05)}>
+            </div>
+            <h2 className="big">
               {lang === "en" ? (
                 <>
                   Have a role in mind? <span className="serif">Let's talk.</span>
@@ -99,11 +97,11 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
                   عندك فرصة مناسبة؟ <span className="serif">لنتحدث.</span>
                 </>
               )}
-            </motion.h2>
-            <motion.p className="lead" {...rise(0.1)}>
+            </h2>
+            <p className="lead">
               {t("contact.sub")}
-            </motion.p>
-            <motion.div className="mail-row" {...rise(0.15)}>
+            </p>
+            <div className="mail-row">
               <a className="mail-big ltr" dir="ltr" href={`mailto:${EMAIL}`} data-hot>
                 {EMAIL}
               </a>
@@ -113,9 +111,9 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
               <a className="btn primary" href={`mailto:${EMAIL}`}>
                 <Mail /> {t("contact.mail")} <ArrowUpRight className="arr" />
               </a>
-            </motion.div>
+            </div>
             {copyFailed && <p role="alert">{lang === "ar" ? "تعذّر النسخ. يمكنك تحديد البريد ونسخه يدويًا أو الضغط على كتابة بريد." : "Copy failed. Select and copy the email manually, or use Write an email."}</p>}
-            <motion.div className="socials" {...rise(0.2)}>
+            <div className="socials">
               <a className="social" href={gh.profile.html_url} target="_blank" rel="noreferrer">
                 <GithubIcon />
                 <span>
@@ -141,7 +139,7 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
                   </span>
                 </a>
               )}
-            </motion.div>
+            </div>
           </div>
           <div className="contact-resources">
             <CvDownloads />
@@ -155,7 +153,7 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
         <footer className="footer">
           <span className="foot-id">
             <Mark size={24} id="foot" />
-            <bdi className="ltr">© {new Date().getFullYear()} Walid Sayed</bdi> · {t("foot.built")}
+            <bdi className="ltr">© {stableCurrentYear()} Walid Sayed</bdi> · {t("foot.built")}
           </span>
           <button onClick={() => scrollToId("top")}>{t("foot.top")}</button>
         </footer>

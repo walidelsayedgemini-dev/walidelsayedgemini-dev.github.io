@@ -1,19 +1,34 @@
 import { useCallback, useEffect, useState } from "react";
 /* ---------- Theme (dark / light) ---------- */
 export type Theme = "dark" | "light";
+let bootSnapshot = true;
 const apply = (t: Theme) => {
   document.documentElement.dataset.theme = t;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", t === "light" ? "#f6f2e9" : "#0B0E13");
 };
+function initialTheme(): Theme {
+  const ssr = typeof document !== "undefined" ? document.getElementById("root")?.dataset.ssrTheme : undefined;
+  if (ssr === "light" || ssr === "dark") return ssr;
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme === "light" ? "light" : "dark"));
-  useEffect(() => apply(theme), [theme]);
+  const [theme, setTheme] = useState<Theme>(initialTheme);
+  useEffect(() => {
+    let saved: Theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    try {
+      const stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") saved = stored;
+    } catch {}
+    apply(saved);
+    setTheme(saved);
+  }, []);
   const toggle = useCallback(() => {
     setTheme((t) => {
       const n = t === "dark" ? "light" : "dark";
       try {
         localStorage.setItem("theme", n);
       } catch {}
+      apply(n);
       return n;
     });
   }, []);
@@ -22,12 +37,17 @@ export function useTheme() {
 /* ---------- Soft UI sounds (off by default) ---------- */
 let ctx: AudioContext | null = null;
 export const soundOn = () => {
+  const ssr = typeof document !== "undefined" ? document.getElementById("root")?.dataset.ssrSfx : undefined;
+  if (bootSnapshot && ssr === "0") return false;
   try {
     return localStorage.getItem("sfx") === "1";
   } catch {
     return false;
   }
 };
+export function commitInitialPreferenceSnapshot(): void {
+  bootSnapshot = false;
+}
 export function tick(freq = 880, dur = 0.07, vol = 0.04) {
   if (!soundOn()) return;
   try {
@@ -47,7 +67,16 @@ export function tick(freq = 880, dur = 0.07, vol = 0.04) {
   } catch {}
 }
 export function useSound() {
-  const [on, setOn] = useState(soundOn);
+  const [on, setOn] = useState(() => {
+    const ssr = typeof document !== "undefined" ? document.getElementById("root")?.dataset.ssrSfx : undefined;
+    return ssr === "1" ? true : false;
+  });
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("sfx") === "1";
+      if (saved !== on) setOn(saved);
+    } catch {}
+  }, []);
   useEffect(() => {
     if (!on) return;
     const h = (e: Event) => {

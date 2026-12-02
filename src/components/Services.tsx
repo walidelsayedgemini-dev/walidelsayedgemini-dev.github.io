@@ -1,9 +1,8 @@
-import { motion } from "framer-motion";
 import { ArrowUpRight, Code2, Server, Smartphone, Languages, Sparkles, ShieldCheck, Briefcase } from "lucide-react";
 import { useI18n, type Key } from "../i18n";
 import { projects } from "../data/projects";
 import { EMAIL } from "../data/github";
-import { scrollToId, useReveal } from "../lib/util";
+import { scrollToId } from "../lib/util";
 const ITEMS = [
   { n: 1, Icon: Code2, ids: ["linkme", "cheese", "fit"] },
   { n: 2, Icon: Server, ids: ["linkme", "ludo"] },
@@ -14,8 +13,6 @@ const ITEMS = [
 ] as const;
 export function Services() {
   const { t, pick, lang } = useI18n();
-  const rise = useReveal(36, 0.8, "0px 0px -8% 0px");
-  const ctaRise = useReveal(24, 0.8);
   const open = (id: string) => {
     scrollToId("work", () => window.dispatchEvent(new CustomEvent("open-project", { detail: id })));
   };
@@ -37,11 +34,10 @@ export function Services() {
         <h2 className="h2">{t("svc.title")}</h2>
         <p className="lead">{t("svc.sub")}</p>
         <div className="svc-grid six">
-          {ITEMS.map(({ n, Icon, ids }, i) => (
-            <motion.article
+          {ITEMS.map(({ n, Icon, ids }) => (
+            <article
               key={n}
               className="svc"
-              {...rise((i % 3) * 0.09)}
             >
               <div className="svc-top">
                 <span className="svc-ic">
@@ -62,10 +58,10 @@ export function Services() {
                   );
                 })}
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
-        <motion.div className="svc-cta" {...ctaRise()}>
+        <div className="svc-cta">
           <span>{t("svc.cta")}</span>
           <div className="svc-cta-btns">
             <a className="btn primary" href={role}>
@@ -75,7 +71,7 @@ export function Services() {
               {t("svc.cta.free")}
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
