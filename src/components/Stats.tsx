@@ -40,6 +40,7 @@ function useLive(): Live | null {
           fetch(`https://api.github.com/users/${LOGIN}`, { signal: ctl.signal }).then((x) => (x.ok ? x.json() : Promise.reject())),
           fetch(`https://api.github.com/users/${LOGIN}/repos?sort=pushed&per_page=1`, { signal: ctl.signal }).then((x) => (x.ok ? x.json() : Promise.reject())),
         ]);
+        if (ctl.signal.aborted || !Number.isInteger(u?.public_repos) || u.public_repos < 0 || !Array.isArray(r)) return;
         setLive({ publicRepos: u.public_repos, pushedAt: r[0]?.pushed_at ?? gh.generatedAt });
       } catch {
         /* offline / rate-limited: keep the baked snapshot */

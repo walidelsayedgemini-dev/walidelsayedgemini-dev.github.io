@@ -10,7 +10,7 @@
   "avatar_url": "https://avatars.githubusercontent.com/u/306793223?v=4",
   "html_url": "https://github.com/walidelsayedgemini-dev",
   "created_at": "2026-07-19T13:50:47Z",
-  "public_repos": 4,
+  "public_repos": 3,
   "followers": 0
  },
  "social": [
@@ -88,7 +88,7 @@
   },
   {
    "name": "LinkMe",
-   "private": false,
+   "private": true,
    "url": "https://github.com/walidelsayedgemini-dev/LinkMe",
    "homepage": "https://link-me-alpha.vercel.app",
    "createdAt": "2026-11-17T10:57:24Z",
@@ -381,7 +381,7 @@
   },
   {
    "name": "ysn-crime-files",
-   "private": false,
+   "private": true,
    "url": "https://github.com/walidelsayedgemini-dev/ysn-crime-files",
    "homepage": null,
    "createdAt": "2026-11-24T21:22:41Z",
@@ -604,21 +604,6 @@
  ],
  "feed": [
   {
-   "repo": "LinkMe",
-   "date": "2026-11-25T15:30:05Z",
-   "msg": "Merge pull request #7 from walidelsayedgemini-dev/walidelsayedgemini-dev-patch-1"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-25T15:26:54Z",
-   "msg": "Fix contact details in terms (remove unmonitored email, Alexandria courts)"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-25T15:26:28Z",
-   "msg": "Fix contact details in privacy policy (remove unmonitored email, Alexandria)"
-  },
-  {
    "repo": "the-last-thread",
    "date": "2026-11-25T15:24:41Z",
    "msg": "build: add Android APK packaging"
@@ -644,11 +629,6 @@
    "msg": "feat: make main menu cinematic and mysterious"
   },
   {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-25T13:20:29Z",
-   "msg": "perf: pass-11 speed — screen-level code splitting, subset fonts, cached grain tiles, leaf clock, image warming [Manus]"
-  },
-  {
    "repo": "the-last-thread",
    "date": "2026-11-25T12:04:47Z",
    "msg": "Lighting pass, review fixes (finale gate, tombstones, storage, dossiers), smoke test, sharing metadata, README"
@@ -659,234 +639,9 @@
    "msg": "Playable vertical slice: 3D Abis + Alexandria, noir atmosphere, case-file UI, dialogue, camera, HUD"
   },
   {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-25T11:44:56Z",
-   "msg": "fix: pass-10 dead/disabled buttons — live settings tests, wizard close, guided indictment/warrant, locked-card feedback, bar auto-clearance "
-  },
-  {
    "repo": "the-last-thread",
    "date": "2026-11-25T11:21:36Z",
    "msg": "Case data, core logic and services (WIP): case01, dialogues, clock/gates, profiles, events DB, AR, hints"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-25T10:30:22Z",
-   "msg": "feat: pass-9 howto manual, creator wizard, night veil, abstain ballot, rolecard/achievements rework [Manus]"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-25T09:31:09Z",
-   "msg": "fix: two-row settings intro card for RTL breathing room [Manus]"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-25T09:27:48Z",
-   "msg": "feat: pass-8 settings rebuild, verdict/debrief fixes, fix duplicate-key DOM leak [Manus]"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-25T09:19:30Z",
-   "msg": "feat(ui): polish course cards, competitions podium, glass header, back-to-top button, podcast audio player, roleplay bubbles, and detail pag"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-25T05:25:56Z",
-   "msg": "feat: pass-7 interrogation transcript, suspects prime bar, case shelf, profile records [Manus]"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-25T03:26:36Z",
-   "msg": "feat: pass-6 dossier, mini-game, indictment, role-card and hub polish [Manus]"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-25T02:54:22Z",
-   "msg": "feat: pass-5 header rework, dev QA hooks, level-up copy [Manus]"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-25T02:46:50Z",
-   "msg": "feat: pass-5 focused session polish (phase ring, chips, drag board, night scope) [Manus]"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-24T22:01:34Z",
-   "msg": "New YSN emblem: brass case seal, inked fingerprint whorl, magnifier zoom; animated mark, crime-tape wordmark, regenerated app/maskable/apple"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-24T21:55:47Z",
-   "msg": "Visual & UX pass 4: spotlight splash with light sweep, flashlight crime-scene search, forensic evidence markers, unseen-clue pulse, first-la"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-24T21:50:51Z",
-   "msg": "Visual & UX pass 3: mugshot verdict, killer reveal, event toasts, indictment review sheet, swipe tabs, unexamined-clue badge, shimmer loadin"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-24T21:39:09Z",
-   "msg": "Visual & UX pass 2: night eyelids+candle, flip-card voting, mode posters, desk lobby, storyboard debrief, player corkboard strings, interrog"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-24T21:19:30Z",
-   "msg": "UX polish: case trailer, Ken Burns, folder UI, coach tips, evidence toast, progress ring, sticky indictment bar, stars and share card"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T20:44:39Z",
-   "msg": "feat: add mistake bank, study heatmap, shareable story card, grammar micro-labs, word stress phonetics, skeletons, reading progress bar, and"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-24T20:29:55Z",
-   "msg": "Add role portraits"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-24T20:28:02Z",
-   "msg": "Add real noir photography for case 3, backgrounds and modes"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-24T20:24:29Z",
-   "msg": "YSN Crime Files: full noir PWA game with 3 modes, 8 roles, 3 cases, cinematics, offline sync"
-  },
-  {
-   "repo": "ysn-crime-files",
-   "date": "2026-11-24T19:31:32Z",
-   "msg": "Initial project scaffold"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T16:42:23Z",
-   "msg": "feat(ui): elevate visual experience with 3D flashcards, quick launchpad, tactile micro-interactions, and ambient aurora gradients"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T16:19:43Z",
-   "msg": "feat: add tone transformer, tongue twisters drill, hands-free commute mode, collocations speed quiz, and BPO call noise filter"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T15:35:31Z",
-   "msg": "feat: add animated sound waves, floating XP particles, Apple-style progress rings, mobile glassmorphism, and empty state doodles"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T15:10:26Z",
-   "msg": "feat: add interactive sentence builder challenge and IELTS readiness calculator"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T14:44:57Z",
-   "msg": "feat: add universal dictionary command search, irregular verbs speed mode, call center simulation, and study reminder alarm"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T14:19:03Z",
-   "msg": "feat: add Egyptian False Friends scanner, speaking audio diary, and weekly milestone story card"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T14:05:09Z",
-   "msg": "feat: add WordOfTheDayCard and phonetics bank to Dashboard"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T13:55:09Z",
-   "msg": "feat: add daily quests tracker, custom flashcards, audio speed controller, and competitions podium"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T13:35:12Z",
-   "msg": "feat: add printable cheatsheets, story card sharing, level test lab recommendations, command palette shortcuts, and student profile fluency "
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T13:21:31Z",
-   "msg": "feat: add speaking lounge, ai fluency radar, web streak notifications, and egyptian payment checkout banner"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T12:35:21Z",
-   "msg": "feat: add egyptian idioms lab, call center interview coach, xp rewards store, and printable study schedule"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T11:36:00Z",
-   "msg": "fix(scripts): make start scripts portable and auto-use production dist build"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T11:19:56Z",
-   "msg": "docs & legal: complete privacy and terms policies, update env example, and document recent milestones"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T11:04:22Z",
-   "msg": "feat: add listening & dictation lab, flashcards SRS spaced repetition, LinkedIn certification buttons, and real password reset emails"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T10:36:36Z",
-   "msg": "Merge pull request #6 from walidelsayedgemini-dev/feat-legal-and-account-deletion"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T10:36:24Z",
-   "msg": "Merge pull request #5 from walidelsayedgemini-dev/fix-promo-codes"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T10:36:11Z",
-   "msg": "Merge pull request #4 from walidelsayedgemini-dev/fix-cookie-and-failfast"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T10:06:10Z",
-   "msg": "Merge pull request #3 from walidelsayedgemini-dev/fix-security-headers"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T10:05:58Z",
-   "msg": "Merge pull request #2 from walidelsayedgemini-dev/fix-rate-limits"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T10:05:54Z",
-   "msg": "Merge pull request #1 from walidelsayedgemini-dev/fix-secrets-and-docs"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T09:59:50Z",
-   "msg": "Add privacy policy and terms pages (Arabic) and self-service account deletion"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T09:56:24Z",
-   "msg": "Keep promo codes server-side only: remove built-in code list from client and server"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T09:55:15Z",
-   "msg": "Require JWT_SECRET in production and use SameSite=Lax session cookies"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T09:53:35Z",
-   "msg": "Add frame and CSP baseline headers and a same-origin check for state-changing API calls"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T09:52:42Z",
-   "msg": "Harden rate limiting: trusted client IP, per-account login limit, AI call limits, smaller body limits, promo validation limit"
-  },
-  {
-   "repo": "LinkMe",
-   "date": "2026-11-24T09:51:07Z",
-   "msg": "Remove published default credentials, secrets and payment info from docs, compose and env example"
   },
   {
    "repo": "islamic_prayer_app",
@@ -903,5 +658,6 @@
    "date": "2026-11-23T21:06:45Z",
    "msg": "Optimize bundled images before Android and PR web builds"
   }
- ]
+ ],
+ "visibilityCheckedAt": "2026-12-02"
 }

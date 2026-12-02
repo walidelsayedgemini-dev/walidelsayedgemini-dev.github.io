@@ -402,7 +402,7 @@ export default function Cosmos() {
     const coarse = window.matchMedia("(pointer: coarse)").matches;
     const small = Math.min(window.innerWidth, window.innerHeight) < 700;
     const lowEnd = small || coarse || (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4 || !!nav.connection?.saveData;
-    let dpr = Math.min(window.devicePixelRatio || 1, mode === "full" ? (lowEnd ? 1.5 : 2) : 1);
+    let dpr = Math.min(window.devicePixelRatio || 1, mode === "full" ? (lowEnd ? 1 : 1.5) : 1);
     let nebScale = mode === "full" ? (lowEnd ? 0.36 : 0.5) : mode === "lite" ? 0.27 : 0.22;
     renderer.setPixelRatio(dpr);
     renderer.setClearColor(0x05070b, 1);
@@ -419,8 +419,8 @@ export default function Cosmos() {
     renderer.domElement.addEventListener("webglcontextlost", onContextLost);
 
     const bandN = new THREE.Vector3(0.62, 0.78, 0.12).normalize();
-    const fieldCount = mode === "full" ? (lowEnd ? 4200 : 8200) : mode === "lite" ? 1800 : 1400;
-    const bandCount = mode === "full" ? (lowEnd ? 2600 : 6000) : mode === "lite" ? 1050 : 800;
+    const fieldCount = mode === "full" ? (lowEnd ? 2800 : 5600) : mode === "lite" ? 1800 : 1400;
+    const bandCount = mode === "full" ? (lowEnd ? 1700 : 3600) : mode === "lite" ? 1050 : 800;
     const sky = buildSky(fieldCount, bandCount, bandN);
 
     // nebula pass
@@ -526,6 +526,12 @@ export default function Cosmos() {
     let H = 1;
     let heroH = window.innerHeight;
     let light = document.documentElement.dataset.theme === "light";
+    const frameInterval = fullMotion ? (lowEnd ? 1000 / 30 : 1000 / 45) : mode === "lite" ? 1000 / 24 : 0;
+    const nebulaInterval = fullMotion ? (lowEnd ? 1000 / 8 : 1000 / 12) : mode === "lite" ? 1000 / 8 : 1000 / 6;
+    let nebulaDirty = true;
+    let lastNebulaAt = -Infinity;
+    let hasNebulaOrientation = false;
+    const lastNebulaOrientation = new THREE.Quaternion();
     let drawFrame: ((now: number, force?: boolean) => void) | undefined;
     const updateStage = () => {
       if (!light) {
@@ -555,6 +561,7 @@ export default function Cosmos() {
       const tan = Math.tan(((fov / 2) * Math.PI) / 180);
       nebMat.uniforms.uTan.value = tan;
       rt.setSize(Math.max(2, Math.round(W * nebScale)), Math.max(2, Math.round(H * nebScale)));
+      nebulaDirty = true;
       nebMat.uniforms.uRes.value.set(W, H);
       compMat.uniforms.uRes.value.set(W * dpr, H * dpr);
       lineMat.uniforms.uRes.value.set(W * dpr * 0.5, H * dpr * 0.5);
@@ -563,7 +570,11 @@ export default function Cosmos() {
       dustMat.uniforms.uPx.value = dpr;
       heroH = document.getElementById("top")?.offsetHeight ?? window.innerHeight;
       updateStage();
-      if (mode === "off" && drawFrame && !document.hidden) drawFrame(performance.now(), true);
+      if (mode !== "off") {
+        if (light && heroH - window.scrollY <= 0) stopLoop();
+        else startLoop();
+      }
+      if (mode === "off" && drawFrame && !document.hidden && (!light || heroH - window.scrollY > 0)) drawFrame(performance.now(), true);
     };
     const ro = new ResizeObserver(resize);
     ro.observe(el);
@@ -584,7 +595,13 @@ export default function Cosmos() {
     const mo = new MutationObserver(() => {
       light = document.documentElement.dataset.theme === "light";
       updateStage();
-      if (mode === "off" && drawFrame && !document.hidden) drawFrame(performance.now(), true);
+      if (mode === "off") {
+        if (!document.hidden && (!light || heroH - window.scrollY > 0)) drawFrame?.(performance.now(), true);
+      } else if (light && heroH - window.scrollY <= 0) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
@@ -654,16 +671,19 @@ export default function Cosmos() {
       last = now;
       const dt = Math.min(dtRaw, 0.05);
       const t = (now - start) / 1000;
+      const intentionalFrameSec = frameInterval / 1000;
+      const adaptiveDtRaw = intentionalFrameSec > 1 / 60 ? Math.max(0, dtRaw - intentionalFrameSec) : dtRaw;
 
       // light theme: the sky only lives inside the dark hero "stage"
       updateStage();
       if (light && heroH - window.scrollY <= 0) return;
 
       if (fullMotion && !force && t > settleUntil && dtRaw < 0.25) {
-        acc += dtRaw;
+        acc += adaptiveDtRaw;
         frames++;
         if (frames >= 90) {
-          if (acc / frames > 0.024 && level < 3) degrade(t);
+          const slowFrameThreshold = intentionalFrameSec > 1 / 60 ? 0.018 : 0.024;
+          if (acc / frames > slowFrameThreshold && level < 3) degrade(t);
           acc = 0;
           frames = 0;
         }
@@ -696,6 +716,10 @@ export default function Cosmos() {
       group.quaternion.copy(qz).multiply(qy).multiply(qx);
       m4.makeRotationFromQuaternion(group.quaternion);
       inv.setFromMatrix4(m4).transpose();
+      const orientationDelta = hasNebulaOrientation
+        ? 2 * Math.acos(Math.min(1, Math.abs(lastNebulaOrientation.dot(group.quaternion))))
+        : Infinity;
+      if (orientationDelta > 0.02) nebulaDirty = true;
 
       nebMat.uniforms.uTime.value = tt + 40;
       compMat.uniforms.uTime.value = tt + 40;
@@ -735,8 +759,15 @@ export default function Cosmos() {
       }
 
       try {
-        renderer.setRenderTarget(rt);
-        renderer.render(nebScene, ortho);
+        const renderNebula = force || nebulaDirty || now - lastNebulaAt >= nebulaInterval;
+        if (renderNebula) {
+          renderer.setRenderTarget(rt);
+          renderer.render(nebScene, ortho);
+          lastNebulaAt = now;
+          nebulaDirty = false;
+          hasNebulaOrientation = true;
+          lastNebulaOrientation.copy(group.quaternion);
+        }
         renderer.setRenderTarget(null);
         renderer.render(scene, camera);
       } catch {
@@ -751,28 +782,41 @@ export default function Cosmos() {
     };
     drawFrame = frame;
     const loop = (now: number) => {
-      if (failed || document.hidden || !animated) return;
-      if (mode !== "lite" || now - lastRenderAt >= 1000 / 24) {
+      raf = 0;
+      if (failed || document.hidden || !animated || (light && heroH - window.scrollY <= 0)) return;
+      if (!frameInterval || now - lastRenderAt >= frameInterval) {
         lastRenderAt = now;
         frame(now);
       }
+      if (!failed) raf = requestAnimationFrame(loop);
+    };
+    const stopLoop = () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+    };
+    const startLoop = () => {
+      if (failed || document.hidden || !animated || (light && heroH - window.scrollY <= 0) || raf) return;
+      last = performance.now();
+      lastRenderAt = 0;
       raf = requestAnimationFrame(loop);
     };
     const onVis = () => {
-      cancelAnimationFrame(raf);
+      stopLoop();
       if (document.hidden || failed) return;
       if (mode === "off") {
-        drawFrame?.(performance.now(), true);
+        if (!light || heroH - window.scrollY > 0) drawFrame?.(performance.now(), true);
       } else {
-        last = performance.now();
-        lastRenderAt = last;
-        raf = requestAnimationFrame(loop);
+        startLoop();
       }
     };
     const onScroll = () => {
+      updateStage();
       if (mode === "off") {
-        updateStage();
-        if (light && !shown && !document.hidden && el.style.visibility !== "hidden") drawFrame?.(performance.now(), true);
+        if ((!light || heroH - window.scrollY > 0) && !document.hidden) drawFrame?.(performance.now(), true);
+      } else if (light && heroH - window.scrollY <= 0) {
+        stopLoop();
+      } else {
+        startLoop();
       }
     };
     const onWindowResize = () => resize();
@@ -780,10 +824,10 @@ export default function Cosmos() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onWindowResize, { passive: true });
     resize();
-    if (animated && !document.hidden) raf = requestAnimationFrame(loop);
+    if (animated && !document.hidden) startLoop();
 
     return () => {
-      cancelAnimationFrame(raf);
+      stopLoop();
       ro.disconnect();
       mo.disconnect();
       document.removeEventListener("visibilitychange", onVis);

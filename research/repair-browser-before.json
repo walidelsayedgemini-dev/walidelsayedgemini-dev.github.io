@@ -1,0 +1,240 @@
+[
+  {
+    "name": "desktop-en",
+    "initial": {
+      "motion": "full",
+      "canvases": 1,
+      "boot": true,
+      "bootRemovedAt": 3113,
+      "js": [
+        {
+          "url": "index-BK3cuSwp.js",
+          "bytes": 379118
+        },
+        {
+          "url": "rolldown-runtime-WkwZ5CU-.js",
+          "bytes": 599
+        },
+        {
+          "url": "motion-DWQowmUK.js",
+          "bytes": 181244
+        },
+        {
+          "url": "Cosmos-Omky3BR2.js",
+          "bytes": 19759
+        },
+        {
+          "url": "three-B8Z-5DhD.js",
+          "bytes": 527055
+        }
+      ],
+      "h1": "WALID\nSAYED",
+      "overflow": false,
+      "lang": "en",
+      "longTasks": [
+        68,
+        140,
+        260,
+        54,
+        81,
+        560,
+        202,
+        206,
+        165,
+        165,
+        207,
+        214
+      ],
+      "cls": 0.07864555453076774,
+      "jsBytes": 1107775
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "mobile-ar",
+    "initial": {
+      "motion": "full",
+      "canvases": 1,
+      "boot": true,
+      "bootRemovedAt": 2721.1999999999534,
+      "js": [
+        {
+          "url": "index-BK3cuSwp.js",
+          "bytes": 379118
+        },
+        {
+          "url": "rolldown-runtime-WkwZ5CU-.js",
+          "bytes": 599
+        },
+        {
+          "url": "motion-DWQowmUK.js",
+          "bytes": 181244
+        },
+        {
+          "url": "Cosmos-Omky3BR2.js",
+          "bytes": 19759
+        },
+        {
+          "url": "three-B8Z-5DhD.js",
+          "bytes": 527055
+        }
+      ],
+      "h1": "وليد\nسيد",
+      "overflow": false,
+      "lang": "ar",
+      "longTasks": [
+        67,
+        117,
+        173,
+        54,
+        75,
+        318,
+        69
+      ],
+      "cls": 0.01578936171867036,
+      "jsBytes": 1107775
+    },
+    "errors": [],
+    "failed": [
+      {
+        "url": "/ar/img/walid.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/cv/Walid-Sayed-CV-AR.pdf",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/walid.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/cover-linkme.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/shot-linkme.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/shotm-linkme.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/cover-firdaws.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/shot-firdaws.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/shotm-firdaws.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/cover-lastthread.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/shot-lastthread.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/shotm-lastthread.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/cover-cheese.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/cover-arcade.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/cover-ludo.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/cover-crime.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/cover-fit.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/img/cover-journal.webp",
+        "status": 404
+      },
+      {
+        "url": "/ar/cv/Walid-Sayed-CV-EN.pdf",
+        "status": 404
+      },
+      {
+        "url": "/ar/cv/Walid-Sayed-CV-Mobile-EN.pdf",
+        "status": 404
+      },
+      {
+        "url": "/ar/cv/Walid-Sayed-CV-Mobile-AR.pdf",
+        "status": 404
+      },
+      {
+        "url": "/ar/cv/Walid-Sayed-CV-Frontend-EN.pdf",
+        "status": 404
+      },
+      {
+        "url": "/ar/cv/Walid-Sayed-CV-Frontend-AR.pdf",
+        "status": 404
+      }
+    ]
+  },
+  {
+    "name": "mobile-en",
+    "initial": {
+      "motion": "full",
+      "canvases": 1,
+      "boot": true,
+      "bootRemovedAt": 2534.5,
+      "js": [
+        {
+          "url": "rolldown-runtime-WkwZ5CU-.js",
+          "bytes": 599
+        },
+        {
+          "url": "index-BK3cuSwp.js",
+          "bytes": 379118
+        },
+        {
+          "url": "motion-DWQowmUK.js",
+          "bytes": 181244
+        },
+        {
+          "url": "Cosmos-Omky3BR2.js",
+          "bytes": 19759
+        },
+        {
+          "url": "three-B8Z-5DhD.js",
+          "bytes": 527055
+        }
+      ],
+      "h1": "WALID\nSAYED",
+      "overflow": false,
+      "lang": "en",
+      "longTasks": [
+        134,
+        135,
+        70,
+        75,
+        279,
+        57
+      ],
+      "cls": 0.2769130876692301,
+      "jsBytes": 1107775
+    },
+    "errors": [],
+    "failed": []
+  }
+]

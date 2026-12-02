@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createSourceServer } from "./source-server.mjs";
 import { featuredIds, homeRoutes, projectPath, renderHomeDocument, renderStoryDocument, renderStoryShell, sitemapXml } from "./static-pages.mjs";
+import { renderReactHome } from "./render-home.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -71,7 +72,9 @@ try {
     let localizedTemplate = template;
     const assetPrefix = relativeBaseFor(route);
     if (assetPrefix) localizedTemplate = localizedTemplate.replaceAll('href="./', `href="${assetPrefix}`).replaceAll('src="./assets/', `src="${assetPrefix}assets/`);
-    const html = renderHomeDocument(localizedTemplate, site, lang, data, assetPrefix || "./");
+    const markup = await renderReactHome(server, lang);
+    const html = renderHomeDocument(localizedTemplate, site, lang, data, assetPrefix || "./", markup)
+      .replace('<div id="root">', `<div id="root" data-ssr-lang="${lang}">`);
     const output = routeOutput(route);
     await mkdir(path.dirname(output), { recursive: true });
     await writeFile(output, html);

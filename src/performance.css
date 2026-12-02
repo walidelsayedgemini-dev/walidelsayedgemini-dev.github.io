@@ -1,0 +1,14 @@
+/* Preserve the original surfaces and stars without costly viewport repainting. */
+html[data-motion="lite"] :is(.grain, .cursor-dot, .cursor-ring) { display: none; }
+html[data-motion="lite"] :is(.hero-fade, .dot-live, .mk, .mk::before, .mk::after, .boot-halo) { animation: none !important; }
+html[data-motion="lite"] :is(.nav, .nav::before) { backdrop-filter: none; }
+html[data-motion="lite"] .nav.solid { background-color: rgba(8, 11, 17, 0.97); }
+html[data-motion="lite"][data-theme="light"] .nav.solid { background-color: rgba(246, 242, 233, 0.97); }
+html[data-motion="lite"] .name .row.outline { filter: none; }
+html[data-motion="lite"] .card .card-media > img.cv { filter: none; }
+html[data-page-hidden] *, html[data-page-hidden] *::before, html[data-page-hidden] *::after { animation-play-state: paused !important; }
+
+.module-failure-backdrop { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 1rem; background: rgba(0, 0, 0, 0.8); }
+.module-failure { max-width: 32rem; padding: 2rem; border: 1px solid var(--gold-line); border-radius: 1rem; color: var(--ink, #eee); background: var(--bg, #0b0e13); }
+.module-failure p { margin-block: 1rem; line-height: 1.7; }
+.module-failure .btn { margin-inline-end: 0.5rem; margin-block-start: 0.5rem; }

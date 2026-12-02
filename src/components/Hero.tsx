@@ -143,6 +143,9 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
           <button onClick={toggleTheme}>
             {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />} {t("nav.theme")}
           </button>
+          <button onClick={toggleSfx} aria-pressed={sfx}>
+            {sfx ? <Volume2 size={14} /> : <VolumeX size={14} />} {t("nav.sound")}
+          </button>
           <button onClick={() => (setMenu(false), openPalette())}>
             <Search size={14} /> {t("nav.search")}
           </button>

@@ -3,7 +3,9 @@ import { useInView, useMotionValue, useSpring, animate, type MotionProps } from 
 import { getEffectiveMotionMode, useMotionPreference } from "./motion";
 import { SOFT_EASE, easeOutCubic, sectionScrollDuration } from "./motion-profile";
 
-export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`;
+// This repository is a GitHub user site at the origin root. A relative ./ URL
+// breaks when React renders on /ar/ or history changes without a page reload.
+export const asset = (p: string) => `/${p.replace(/^\/+/, "")}`;
 
 export function usePrefersReduced() {
   const { effectiveMode } = useMotionPreference();
@@ -74,7 +76,7 @@ export function useCountUp(to: number, duration = 1.8) {
     const c = animate(mv, to, { duration, ease: [0.22, 1, 0.36, 1] });
     return () => c.stop();
   }, [inView, to, duration, mv, reduced]);
-  return { ref, val };
+  return { ref, val: reduced ? to : val };
 }
 
 export function timeAgo(iso: string, lang: "en" | "ar") {

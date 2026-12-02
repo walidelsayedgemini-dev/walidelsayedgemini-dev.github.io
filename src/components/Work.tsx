@@ -7,9 +7,9 @@ import { highlights } from "../data/highlights";
 import { caseStudyPath } from "../data/case-studies";
 const ProjectModal = lazy(() => import("./ProjectModal").then((m) => ({ default: m.ProjectModal })));
 import { asset, usePrefersReduced, useSoftTilt, GithubIcon } from "../lib/util";
+import { ModuleBoundary } from "./ModuleBoundary";
 import { SOFT_EASE } from "../lib/motion-profile";
 import "./work-controls.css";
-
 type WorkFilter = "all" | "live" | "web" | "mobile" | "games";
 type DiscoveryCategory = Exclude<WorkFilter, "all">;
 
@@ -330,7 +330,7 @@ export function Work() {
       id = window.setTimeout(() => {
         document.getElementById("work")?.scrollIntoView();
         setOpenId(m[1]);
-      }, sessionStorage.getItem("booted") === "1" ? 400 : 1900);
+      }, 0);
     }
     return () => {
       window.removeEventListener("open-project", h);
@@ -433,9 +433,11 @@ export function Work() {
         </>
       )}
       <AnimatePresence>{openProject && (
+        <ModuleBoundary key={openProject.id} onClose={() => setOpenId(null)}>
           <Suspense fallback={null}>
             <ProjectModal p={openProject} onClose={() => setOpenId(null)} />
           </Suspense>
+        </ModuleBoundary>
         )}</AnimatePresence>
     </section>
   );

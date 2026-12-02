@@ -1,0 +1,109 @@
+[
+  {
+    "name": "desktop-en",
+    "initial": {
+      "motion": "lite",
+      "canvases": 0,
+      "boot": false,
+      "bootRemovedAt": 0,
+      "js": [
+        {
+          "url": "index-bmXEVI5F.js",
+          "bytes": 354872
+        },
+        {
+          "url": "rolldown-runtime-WkwZ5CU-.js",
+          "bytes": 599
+        },
+        {
+          "url": "motion-DWQowmUK.js",
+          "bytes": 181244
+        }
+      ],
+      "h1": "WALID\nSAYED",
+      "overflow": false,
+      "lang": "en",
+      "longTasks": [
+        158,
+        103
+      ],
+      "cls": 0.0062307516718107,
+      "jsBytes": 536715
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "mobile-ar",
+    "initial": {
+      "motion": "lite",
+      "canvases": 0,
+      "boot": false,
+      "bootRemovedAt": 0,
+      "js": [
+        {
+          "url": "index-bmXEVI5F.js",
+          "bytes": 354872
+        },
+        {
+          "url": "rolldown-runtime-WkwZ5CU-.js",
+          "bytes": 599
+        },
+        {
+          "url": "motion-DWQowmUK.js",
+          "bytes": 181244
+        }
+      ],
+      "h1": "وليد\nسيد",
+      "overflow": false,
+      "lang": "ar",
+      "longTasks": [
+        153,
+        75,
+        96,
+        51
+      ],
+      "cls": 0.0014082751175043297,
+      "jsBytes": 536715
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "mobile-en",
+    "initial": {
+      "motion": "lite",
+      "canvases": 0,
+      "boot": false,
+      "bootRemovedAt": 0,
+      "js": [
+        {
+          "url": "index-bmXEVI5F.js",
+          "bytes": 354872
+        },
+        {
+          "url": "rolldown-runtime-WkwZ5CU-.js",
+          "bytes": 599
+        },
+        {
+          "url": "motion-DWQowmUK.js",
+          "bytes": 181244
+        }
+      ],
+      "h1": "WALID\nSAYED",
+      "overflow": false,
+      "lang": "en",
+      "longTasks": [
+        127,
+        127
+      ],
+      "cls": 0.0025878309227739837,
+      "jsBytes": 536715
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "regressions": "PASS saved AR URL, system reduced motion, offline lazy panel recovery"
+  }
+]
