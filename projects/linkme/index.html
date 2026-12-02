@@ -6,6 +6,9 @@
     <meta name="theme-color" content="#0b0e13">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="../../story.css">
+    <link rel="stylesheet" href="../../case-reading.css">
+    <link rel="stylesheet" href="../../image-viewer.css">
+    <script defer src="../../image-viewer.js"></script>
     <script defer src="/gallery-return.js"></script>
     <meta name="static-story-page" content="true">
     
@@ -46,18 +49,29 @@
       <section class="story-hero" aria-labelledby="story-title">
         <div class="story-heading"><p class="story-eyebrow">English-learning platform · Case study</p>
           <h1 id="story-title">Link Me</h1>
-          <p class="story-lead">Teaches English to Egyptians in Egyptian Arabic: two cartoon mentors, an AI pronunciation lab with a 0–100% score, daily streaks, IELTS and Business English tracks, mistake bank and study heatmap.</p>
+          <div class="study-overview" aria-label="Project in brief"><p class="reading-label">Project in brief</p><dl><div><dt>What I built</dt><dd>I built an English-learning platform with lessons in Egyptian Arabic and a pronunciation lab.</dd></div><div><dt>Why this approach</dt><dd>The welcome screen puts the four learning paths side by side, so a learner can pick a starting point without a separate introduction.</dd></div><div><dt>Try it yourself</dt><dd><a class="study-action" href="https://link-me-alpha.vercel.app" target="_blank" rel="noreferrer">Explore the learning paths <span aria-hidden="true">↗</span></a></dd></div></dl></div>
           <p class="story-role"><strong>My role:</strong> Solo full-stack: product, UI, API, database, CI and deployment</p>
-          <div class="story-actions"><a class="story-button" href="https://link-me-alpha.vercel.app" target="_blank" rel="noopener noreferrer">Open the live project <span aria-hidden="true">↗</span></a></div>
+          
           <ul class="story-tags" aria-label="Technologies used"><li>React 19</li><li>TypeScript</li><li>tRPC</li><li>Drizzle</li><li>Express</li><li>Docker</li><li>Vercel</li></ul>
         </div>
         <figure class="story-cover"><img src="../../img/cover-linkme.webp" width="1280" height="800" alt="Link Me — project cover" fetchpriority="high"></figure>
       </section>
+      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">Design decisions</h2><div class="story-decision-grid"><figure class="image-viewer story-product-screen" data-image-viewer data-image-title="Link Me" data-image-desktop="../../img/shot-linkme.webp" data-image-mobile="../../img/shotm-linkme.webp" data-image-alt="Link Me’s learning home screen welcomes the learner in Egyptian Arabic." data-image-mobile-alt="Link Me’s learning home screen welcomes the learner in Egyptian Arabic." data-image-caption="The welcome screen introduces the platform before the learner chooses a next step." data-image-mobile-caption="The welcome screen introduces the platform before the learner chooses a next step." data-image-zoom-label="Enlarge screenshot" data-image-close-label="Close image" data-image-zoom-in-label="Zoom in" data-image-zoom-out-label="Zoom out" data-image-reset-label="Reset zoom" data-image-mode-label="Screenshot view">
+  <picture>
+    <source media="(max-width: 760px)" srcset="../../img/shotm-linkme.webp" width="300" height="649">
+    <img class="image-viewer__image" src="../../img/shot-linkme.webp" width="1100" height="656" alt="Link Me’s learning home screen welcomes the learner in Egyptian Arabic." loading="lazy" decoding="async">
+  </picture>
+  <div class="image-viewer__modes" role="group" aria-label="Screenshot view"><button type="button" data-image-mode="desktop" aria-pressed="true">Desktop</button><button type="button" data-image-mode="mobile" aria-pressed="false">Mobile</button></div>
+  <figcaption class="image-viewer__caption">The welcome screen introduces the platform before the learner chooses a next step.</figcaption>
+  <nav class="image-viewer__native-links" aria-label="Enlarge screenshot">
+    <a href="../../img/shot-linkme.webp" target="_blank" rel="noreferrer">Open desktop screenshot</a>
+    <a href="../../img/shotm-linkme.webp" target="_blank" rel="noreferrer">Open mobile screenshot</a>
+  </nav>
+</figure><ol class="story-decision-list"><li><h3>Put the learning loop on one welcoming home screen</h3><p><strong>Rationale:</strong> I placed the Egyptian Arabic welcome next to the four study paths so a learner can choose where to start without reading a separate introduction. Pronunciation practice is part of the same platform, not a second product.</p></li></ol></div></section>
       <section class="story-section" aria-labelledby="challenge-title"><h2 id="challenge-title">The challenge</h2><p>Design an English-learning web product for Egyptians that brings guided learning, pronunciation practice and continued study into one coherent experience.</p></section>
       <section class="story-section" aria-labelledby="approach-title"><h2 id="approach-title">Approach &amp; implementation</h2><ol class="story-approach"><li>Built the platform with React 19 and TypeScript, using tRPC, Drizzle and Express across its application stack.</li>
 <li>Combined two cartoon mentors with an AI pronunciation lab that returns a 0–100% score and instant feedback, alongside streaks, XP and badges.</li>
 <li>Included learning tracks from beginner through IELTS Band 7 and Business English, with GitHub Actions CI and a Docker setup.</li></ol></section>
-      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">Design decisions</h2><div class="story-decision-grid"><figure class="story-decision-figure"><img src="../../img/shot-linkme.webp" width="1100" height="656" alt="Link Me landing screen showing an Egyptian Arabic learning message beside Grammar, Speaking, Business and IELTS track cards." loading="lazy"><figcaption>Real screenshot of Link Me’s landing screen: the Egyptian Arabic headline sits beside Grammar, Speaking, Business and IELTS track cards.<a class="case-shot-link" href="../../img/shotm-linkme.webp" target="_blank" rel="noreferrer">View the mobile screenshot</a></figcaption></figure><ol class="story-decision-list"><li><h3>Put the learning loop on one welcoming home screen</h3><p><strong>Rationale:</strong> I placed the Egyptian Arabic welcome next to the four study paths so a learner can choose where to start without reading a separate introduction. Pronunciation practice is part of the same platform, not a second product.</p></li></ol></div></section>
       <section class="story-section story-outcome" aria-labelledby="outcome-title"><h2 id="outcome-title">Delivered outcome</h2><p>Delivered a live English-learning web platform with guided tracks, pronunciation practice and study-continuity features; the project is deployed on Vercel.</p></section>
       <section class="story-section" aria-labelledby="evidence-title"><h2 id="evidence-title">Verifiable project details</h2><ul class="story-evidence"><li><h3>Pronunciation lab</h3><p>Speak into the microphone to receive a 0–100% pronunciation score with instant feedback.</p></li>
 <li><h3>Mentor content</h3><p>Two cartoon mentors, Yassin and Khadija, and a bank of 1,000+ encouragement phrases.</p></li>
@@ -70,7 +84,7 @@
     <details class="story-script"><summary>Narration draft to record — about 30 seconds</summary>
       <p>A suggested draft for Walid, not a recording transcript. His authentic voice-over awaits his recording. The current clips are silent and 7–8 seconds long; this draft is not synchronized to them.</p>
       <p>I&#39;m Walid, and this is Link Me, an English-learning platform for Egyptians. I worked across the product, interface, APIs and database using React, TypeScript, tRPC and Drizzle. It brings guided tracks together with pronunciation practice, XP and daily streaks. You can try the live version and explore the engineering decisions in the case study.</p><a href="../../tours/project-scripts-EN.md" download>Download English recording scripts</a></details></section>
-      <nav class="story-footer-nav" aria-label="Page links"><a href="/#project-linkme" data-gallery-return>← Back to project</a><a href="/ar/projects/linkme/" data-story-language="ar" lang="ar" hreflang="ar">العربية</a></nav>
+      <nav class="study-next" aria-label="After the case study"><p class="reading-label">Next step</p><div class="study-next-actions"><a class="study-action" href="/?brief=linkme#project-brief" data-study-contact="linkme">Discuss a similar platform <span aria-hidden="true">→</span></a><a class="study-back" href="/#project-linkme" data-gallery-return="">Back to this project card</a></div></nav>
     </main>
     <footer class="story-footer"><a href="/#project-linkme" data-gallery-return aria-label="Back to project"><img src="../../walid-logo.svg" width="30" height="30" alt=""> Walid Sayed</a><span>Alexandria, Egypt</span></footer>
   </body>

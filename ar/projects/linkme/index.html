@@ -6,6 +6,9 @@
     <meta name="theme-color" content="#0b0e13">
     <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
     <link rel="stylesheet" href="../../../story.css">
+    <link rel="stylesheet" href="../../../case-reading.css">
+    <link rel="stylesheet" href="../../../image-viewer.css">
+    <script defer src="../../../image-viewer.js"></script>
     <script defer src="/gallery-return.js"></script>
     <meta name="static-story-page" content="true">
     
@@ -46,18 +49,29 @@
       <section class="story-hero" aria-labelledby="story-title">
         <div class="story-heading"><p class="story-eyebrow">منصة تعلّم الإنجليزية · دراسة حالة</p>
           <h1 id="story-title">Link Me</h1>
-          <p class="story-lead">منصة لتعلّم الإنجليزية باللهجة المصرية: مرشدان كرتونيان، ومعمل نطق بالذكاء الاصطناعي بنسبة من ٠ إلى ١٠٠٪، وشعلة التزام يومية، ومسارات IELTS وإنجليزي الأعمال، وبنك أخطاء وخريطة نشاط.</p>
+          <div class="study-overview" aria-label="خلاصة المشروع"><p class="reading-label">خلاصة المشروع</p><dl><div><dt>بنيت إيه؟</dt><dd>بنيت منصة لتعلّم الإنجليزي بشرح بالمصري ومعمل لتدريب النطق.</dd></div><div><dt>ليه الاختيار ده؟</dt><dd>حطّيت مسارات التعلّم الأربعة جنب بعض في شاشة الترحيب، علشان المتعلّم يختار منين يبدأ من غير مقدّمة طويلة.</dd></div><div><dt>جرّب بنفسك</dt><dd><a class="study-action" href="https://link-me-alpha.vercel.app" target="_blank" rel="noreferrer">استكشف مسارات التعلّم <span aria-hidden="true">↗</span></a></dd></div></dl></div>
           <p class="story-role"><strong>الدور:</strong> مطوّر Full-stack منفرد: المنتج والواجهة وAPI وقاعدة البيانات وCI والنشر</p>
-          <div class="story-actions"><a class="story-button" href="https://link-me-alpha.vercel.app" target="_blank" rel="noopener noreferrer">فتح التجربة الحية <span aria-hidden="true">↗</span></a></div>
+          
           <ul class="story-tags" aria-label="التقنيات المستخدمة"><li>React 19</li><li>TypeScript</li><li>tRPC</li><li>Drizzle</li><li>Express</li><li>Docker</li><li>Vercel</li></ul>
         </div>
         <figure class="story-cover"><img src="../../../img/cover-linkme.webp" width="1280" height="800" alt="Link Me — غلاف المشروع" fetchpriority="high"></figure>
       </section>
+      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">قرارات التصميم</h2><div class="story-decision-grid"><figure class="image-viewer story-product-screen" data-image-viewer data-image-title="Link Me" data-image-desktop="../../../img/shot-linkme.webp" data-image-mobile="../../../img/shotm-linkme.webp" data-image-alt="شاشة البداية في Link Me بترحيب بالمصري يقدّم تجربة تعلّم الإنجليزي." data-image-mobile-alt="شاشة البداية في Link Me بترحيب بالمصري يقدّم تجربة تعلّم الإنجليزي." data-image-caption="شاشة الترحيب بتعرّف المتعلّم على المنصة قبل ما يختار خطوته الجاية." data-image-mobile-caption="شاشة الترحيب بتعرّف المتعلّم على المنصة قبل ما يختار خطوته الجاية." data-image-zoom-label="كبّر اللقطة" data-image-close-label="اقفل الصورة" data-image-zoom-in-label="تكبير" data-image-zoom-out-label="تصغير" data-image-reset-label="الحجم الأصلي" data-image-mode-label="منظور الصورة">
+  <picture>
+    <source media="(max-width: 760px)" srcset="../../../img/shotm-linkme.webp" width="300" height="649">
+    <img class="image-viewer__image" src="../../../img/shot-linkme.webp" width="1100" height="656" alt="شاشة البداية في Link Me بترحيب بالمصري يقدّم تجربة تعلّم الإنجليزي." loading="lazy" decoding="async">
+  </picture>
+  <div class="image-viewer__modes" role="group" aria-label="منظور الصورة"><button type="button" data-image-mode="desktop" aria-pressed="true">كمبيوتر</button><button type="button" data-image-mode="mobile" aria-pressed="false">موبايل</button></div>
+  <figcaption class="image-viewer__caption">شاشة الترحيب بتعرّف المتعلّم على المنصة قبل ما يختار خطوته الجاية.</figcaption>
+  <nav class="image-viewer__native-links" aria-label="كبّر اللقطة">
+    <a href="../../../img/shot-linkme.webp" target="_blank" rel="noreferrer">افتح لقطة الكمبيوتر</a>
+    <a href="../../../img/shotm-linkme.webp" target="_blank" rel="noreferrer">افتح لقطة الموبايل</a>
+  </nav>
+</figure><ol class="story-decision-list"><li><h3>جمع دورة التعلّم في شاشة بداية ترحّب بالمستخدم</h3><p><strong>السبب:</strong> حطّيت الترحيب بالمصري جنب مسارات التعلّم الأربعة، علشان المتعلّم يختار منين يبدأ من غير ما يقرأ مقدّمة منفصلة. وخلّيت تدريب النطق جوّه نفس المنصة بدل ما يبقى منتج تاني.</p></li></ol></div></section>
       <section class="story-section" aria-labelledby="challenge-title"><h2 id="challenge-title">التحدي</h2><p>تصميم منتج ويب لتعلّم الإنجليزية للمصريين يجمع التعلّم الموجّه وممارسة النطق والاستمرار في الدراسة ضمن تجربة واحدة متماسكة.</p></section>
       <section class="story-section" aria-labelledby="approach-title"><h2 id="approach-title">النهج والتنفيذ</h2><ol class="story-approach"><li>بُنيت المنصة باستخدام React 19 وTypeScript، مع tRPC وDrizzle وExpress ضمن بنية التطبيق.</li>
 <li>تجمع المنصة مرشدين كرتونيين مع معمل نطق بالذكاء الاصطناعي يعرض درجة من ٠ إلى ١٠٠٪ وملاحظات فورية، إلى جانب سلاسل الالتزام ونقاط الخبرة والأوسمة.</li>
 <li>تضمّن العمل مسارات من مستوى المبتدئ حتى IELTS Band 7 وإنجليزي الأعمال، مع CI عبر GitHub Actions وإعداد Docker.</li></ol></section>
-      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">قرارات التصميم</h2><div class="story-decision-grid"><figure class="story-decision-figure"><img src="../../../img/shot-linkme.webp" width="1100" height="656" alt="شاشة البداية في Link Me وتعرض رسالة تعليمية بالمصرية إلى جانب بطاقات مسارات Grammar وSpeaking وBusiness وIELTS." loading="lazy"><figcaption>لقطة شاشة حقيقية من شاشة بداية Link Me: يظهر العنوان باللهجة المصرية بجوار بطاقات مسارات Grammar وSpeaking وBusiness وIELTS.<a class="case-shot-link" href="../../../img/shotm-linkme.webp" target="_blank" rel="noreferrer">افتح لقطة الموبايل</a></figcaption></figure><ol class="story-decision-list"><li><h3>جمع دورة التعلّم في شاشة بداية ترحّب بالمستخدم</h3><p><strong>السبب:</strong> حطّيت الترحيب بالمصري جنب مسارات التعلّم الأربعة، علشان المتعلّم يختار منين يبدأ من غير ما يقرأ مقدّمة منفصلة. وخلّيت تدريب النطق جوّه نفس المنصة بدل ما يبقى منتج تاني.</p></li></ol></div></section>
       <section class="story-section story-outcome" aria-labelledby="outcome-title"><h2 id="outcome-title">ما تم تسليمه</h2><p>تم تسليم منصة ويب حيّة لتعلّم الإنجليزية تضم مسارات موجّهة وممارسة للنطق وميزات تساعد على مواصلة الدراسة؛ والمشروع منشور على Vercel.</p></section>
       <section class="story-section" aria-labelledby="evidence-title"><h2 id="evidence-title">تفاصيل قابلة للتحقق</h2><ul class="story-evidence"><li><h3>معمل النطق</h3><p>التحدث عبر الميكروفون للحصول على درجة لدقة النطق من ٠ إلى ١٠٠٪ مع ملاحظات فورية.</p></li>
 <li><h3>محتوى المرشدين</h3><p>مرشدان كرتونيان، ياسين وخديجة، وبنك يضم أكثر من ١٠٠٠ عبارة تشجيعية.</p></li>
@@ -70,7 +84,7 @@
     <details class="story-script"><summary>نص تعليق جاهز للتسجيل — نحو ٣٠ ثانية</summary>
       <p>مسوّدة مقترحة لوليد، وليست تفريغًا لتسجيل. إضافة صوته الحقيقي تنتظر تسجيلًا منه. العروض الحالية صامتة ومدتها ٧–٨ ثوانٍ، ولا تُعد المسوّدة متزامنة معها.</p>
       <p>أنا وليد، وده Link Me: منصة لتعلّم الإنجليزي للمصريين. اشتغلت فيها على المنتج والواجهة وواجهات API وقاعدة البيانات، باستخدام React وTypeScript وtRPC وDrizzle. المنصة بتجمع مسارات تعليمية مع معمل لممارسة النطق ونقاط خبرة وشعلة التزام يومية. تقدر تجرّب النسخة الحية وتشوف تفاصيل التنفيذ في دراسة الحالة.</p><a href="../../../tours/project-scripts-AR.md" download>حمّل نصوص التسجيل العربية</a></details></section>
-      <nav class="story-footer-nav" aria-label="روابط الصفحة"><a href="/ar/#project-linkme" data-gallery-return>← رجوع للمشروع</a><a href="/projects/linkme/" data-story-language="en" lang="en" hreflang="en">English</a></nav>
+      <nav class="study-next" aria-label="بعد الدراسة"><p class="reading-label">الخطوة الجاية</p><div class="study-next-actions"><a class="study-action" href="/ar/?brief=linkme#project-brief" data-study-contact="linkme">نتكلم عن منصة مشابهة <span aria-hidden="true">←</span></a><a class="study-back" href="/ar/#project-linkme" data-gallery-return="">ارجع لنفس الكارت</a></div></nav>
     </main>
     <footer class="story-footer"><a href="/ar/#project-linkme" data-gallery-return aria-label="رجوع للمشروع"><img src="../../../walid-logo.svg" width="30" height="30" alt=""> Walid Sayed</a><span>Alexandria, Egypt</span></footer>
   </body>

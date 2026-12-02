@@ -62,6 +62,15 @@
       const href = galleryReturn(link.getAttribute("data-gallery-return"), projectId);
       if (href) link.setAttribute("href", href);
     });
+    const context = storyContext();
+    document.querySelectorAll("a[data-study-contact]").forEach((link) => {
+      if (link.dataset.studyContact !== projectId) return;
+      const url = new URL(match[1] ? "/ar/" : "/", location.origin);
+      url.searchParams.set("brief", projectId);
+      if (context.filter !== "all") url.searchParams.set("work", context.filter);
+      if (context.query) url.searchParams.set("q", context.query);
+      link.setAttribute("href", `${url.pathname}${url.search}#project-brief`);
+    });
     document.querySelectorAll("a[data-story-language]").forEach((link) => {
       const href = storyLanguage(link.getAttribute("data-story-language"), projectId);
       if (href) link.setAttribute("href", href);

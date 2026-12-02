@@ -6,6 +6,9 @@
     <meta name="theme-color" content="#0b0e13">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="../../story.css">
+    <link rel="stylesheet" href="../../case-reading.css">
+    <link rel="stylesheet" href="../../image-viewer.css">
+    <script defer src="../../image-viewer.js"></script>
     <script defer src="/gallery-return.js"></script>
     <meta name="static-story-page" content="true">
     
@@ -46,18 +49,29 @@
       <section class="story-hero" aria-labelledby="story-title">
         <div class="story-heading"><p class="story-eyebrow">Prayer companion · Flutter · Case study</p>
           <h1 id="story-title">Firdaws</h1>
-          <p class="story-lead">A calm Arabic RTL app: prayer times, Qibla, Hijri calendar, tasbih, Quran and azkar library, plus a 30-game hall. Native Kotlin services drive the adhan alarms on Android; the web build ships on GitHub Pages.</p>
+          <div class="study-overview" aria-label="Project in brief"><p class="reading-label">Project in brief</p><dl><div><dt>What I built</dt><dd>I built a prayer companion for Android and the web that brings prayer times, Qibla and daily readings together.</dd></div><div><dt>Why this approach</dt><dd>I shared the screens in Flutter but kept the adhan alarms in native Kotlin: the web gets the same interface, while Android handles its own alerts.</dd></div><div><dt>Try it yourself</dt><dd><a class="study-action" href="https://walidelsayedgemini-dev.github.io/islamic_prayer_app/" target="_blank" rel="noreferrer">See the next prayer in the web app <span aria-hidden="true">↗</span></a></dd></div></dl></div>
           <p class="story-role"><strong>My role:</strong> Solo mobile developer: Flutter UI, native Kotlin services, CI/CD</p>
-          <div class="story-actions"><a class="story-button" href="https://walidelsayedgemini-dev.github.io/islamic_prayer_app/" target="_blank" rel="noopener noreferrer">Open the live project <span aria-hidden="true">↗</span></a><a class="story-button story-button-quiet" href="https://github.com/walidelsayedgemini-dev/islamic_prayer_app" target="_blank" rel="noopener noreferrer">Source repository <span aria-hidden="true">↗</span></a></div>
+          <div class="story-actions"><a class="story-button story-button-quiet" href="https://github.com/walidelsayedgemini-dev/islamic_prayer_app" target="_blank" rel="noopener noreferrer">Source repository <span aria-hidden="true">↗</span></a></div>
           <ul class="story-tags" aria-label="Technologies used"><li>Flutter</li><li>Dart</li><li>Kotlin</li><li>GitHub Actions</li><li>GitHub Pages</li></ul>
         </div>
         <figure class="story-cover"><img src="../../img/cover-firdaws.webp" width="1280" height="800" alt="Firdaws — project cover" fetchpriority="high"></figure>
       </section>
+      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">Design decisions</h2><div class="story-decision-grid"><figure class="image-viewer story-product-screen" data-image-viewer data-image-title="Firdaws" data-image-desktop="../../img/shot-firdaws.webp" data-image-mobile="../../img/shotm-firdaws.webp" data-image-alt="Firdaws Today screen showing the time until the next prayer above the daily prayer schedule." data-image-mobile-alt="Firdaws Today screen showing the time until the next prayer above the daily prayer schedule." data-image-caption="The countdown sits above the daily schedule, putting the next prayer first." data-image-mobile-caption="The countdown sits above the daily schedule, putting the next prayer first." data-image-zoom-label="Enlarge screenshot" data-image-close-label="Close image" data-image-zoom-in-label="Zoom in" data-image-zoom-out-label="Zoom out" data-image-reset-label="Reset zoom" data-image-mode-label="Screenshot view">
+  <picture>
+    <source media="(max-width: 760px)" srcset="../../img/shotm-firdaws.webp" width="300" height="649">
+    <img class="image-viewer__image" src="../../img/shot-firdaws.webp" width="1100" height="656" alt="Firdaws Today screen showing the time until the next prayer above the daily prayer schedule." loading="lazy" decoding="async">
+  </picture>
+  <div class="image-viewer__modes" role="group" aria-label="Screenshot view"><button type="button" data-image-mode="desktop" aria-pressed="true">Desktop</button><button type="button" data-image-mode="mobile" aria-pressed="false">Mobile</button></div>
+  <figcaption class="image-viewer__caption">The countdown sits above the daily schedule, putting the next prayer first.</figcaption>
+  <nav class="image-viewer__native-links" aria-label="Enlarge screenshot">
+    <a href="../../img/shot-firdaws.webp" target="_blank" rel="noreferrer">Open desktop screenshot</a>
+    <a href="../../img/shotm-firdaws.webp" target="_blank" rel="noreferrer">Open mobile screenshot</a>
+  </nav>
+</figure><ol class="story-decision-list"><li><h3>Keep shared screens in Flutter and Android alarms in Kotlin</h3><p><strong>Rationale:</strong> I built the prayer screens with Flutter and Dart, then kept Android adhan alarms in native Kotlin services. That lets the same companion ship to the web while the Android-specific alarm work stays in its native layer.</p></li></ol></div></section>
       <section class="story-section" aria-labelledby="challenge-title"><h2 id="challenge-title">The challenge</h2><p>Shape daily prayer and devotional tools into a calm Arabic RTL companion that spans native Android alarms and a web release.</p></section>
       <section class="story-section" aria-labelledby="approach-title"><h2 id="approach-title">Approach &amp; implementation</h2><ol class="story-approach"><li>Built the application in Flutter and Dart, with native Kotlin services driving Android adhan alarms.</li>
 <li>Organized the experience around eight principal screens, including Today, Qibla, Hijri calendar, Tasbih and Prayer log.</li>
 <li>Added four nature-inspired palettes with separate day and night colors; the Flutter Web release is built through GitHub Actions and served on GitHub Pages.</li></ol></section>
-      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">Design decisions</h2><div class="story-decision-grid"><figure class="story-decision-figure"><img src="../../img/shot-firdaws.webp" width="1100" height="656" alt="Firdaws Arabic Today screen showing a next-prayer countdown, prayer-time timeline, Quran verse card and side navigation." loading="lazy"><figcaption>Real screenshot of Firdaws’s Arabic Today screen: the next-prayer countdown, prayer-time timeline, Quran verse card and side navigation are visible.<a class="case-shot-link" href="../../img/shotm-firdaws.webp" target="_blank" rel="noreferrer">View the mobile screenshot</a></figcaption></figure><ol class="story-decision-list"><li><h3>Keep shared screens in Flutter and Android alarms in Kotlin</h3><p><strong>Rationale:</strong> I built the prayer screens with Flutter and Dart, then kept Android adhan alarms in native Kotlin services. That lets the same companion ship to the web while the Android-specific alarm work stays in its native layer.</p></li></ol></div></section>
       <section class="story-section story-outcome" aria-labelledby="outcome-title"><h2 id="outcome-title">Delivered outcome</h2><p>Delivered an Android and web prayer companion with prayer-time and devotional tools, a Quran and azkar library, and a 30-game hall.</p></section>
       <section class="story-section" aria-labelledby="evidence-title"><h2 id="evidence-title">Verifiable project details</h2><ul class="story-evidence"><li><h3>Eight principal screens</h3><p>Today, Qibla, Hijri calendar, Tasbih, Prayer log, Jannati, Support and Settings.</p></li>
 <li><h3>Day and night themes</h3><p>Four nature palettes—emerald, forest, water and sunset—with separate day and night colors.</p></li>
@@ -70,7 +84,7 @@
     <details class="story-script"><summary>Narration draft to record — about 30 seconds</summary>
       <p>A suggested draft for Walid, not a recording transcript. His authentic voice-over awaits his recording. The current clips are silent and 7–8 seconds long; this draft is not synchronized to them.</p>
       <p>I&#39;m Walid, and this is Firdaws, an Arabic prayer companion. I built it with Flutter and Dart, using native Kotlin services for Android adhan alarms. The interface supports Arabic RTL and separate day and night palettes, with prayer times, Qibla and a Hijri calendar. A web version is available to try, with a case study explaining the implementation.</p><a href="../../tours/project-scripts-EN.md" download>Download English recording scripts</a></details></section>
-      <nav class="story-footer-nav" aria-label="Page links"><a href="/#project-firdaws" data-gallery-return>← Back to project</a><a href="/ar/projects/firdaws/" data-story-language="ar" lang="ar" hreflang="ar">العربية</a></nav>
+      <nav class="study-next" aria-label="After the case study"><p class="reading-label">Next step</p><div class="study-next-actions"><a class="study-action" href="/?brief=firdaws#project-brief" data-study-contact="firdaws">Discuss a similar app <span aria-hidden="true">→</span></a><a class="study-back" href="/#project-firdaws" data-gallery-return="">Back to this project card</a></div></nav>
     </main>
     <footer class="story-footer"><a href="/#project-firdaws" data-gallery-return aria-label="Back to project"><img src="../../walid-logo.svg" width="30" height="30" alt=""> Walid Sayed</a><span>Alexandria, Egypt</span></footer>
   </body>

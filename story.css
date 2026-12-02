@@ -514,3 +514,6 @@ html[data-theme="light"] { --line: rgba(126, 92, 31, 0.15); }
 @media(max-width:760px){.story-decision-grid{grid-template-columns:1fr}.story-decision-figure{order:2}.story-decision-list{order:1}}
 
 .case-shot-link { display: block; width: fit-content; margin-block-start: .45rem; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+
+.story-decision-grid > .story-product-screen { min-width: 0; margin: 0; }
+@media (max-width: 760px) { .story-decision-grid > .story-product-screen { order: 0; } }

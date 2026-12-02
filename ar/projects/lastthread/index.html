@@ -6,6 +6,9 @@
     <meta name="theme-color" content="#0b0e13">
     <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
     <link rel="stylesheet" href="../../../story.css">
+    <link rel="stylesheet" href="../../../case-reading.css">
+    <link rel="stylesheet" href="../../../image-viewer.css">
+    <script defer src="../../../image-viewer.js"></script>
     <script defer src="/gallery-return.js"></script>
     <meta name="static-story-page" content="true">
     
@@ -46,19 +49,30 @@
       <section class="story-hero" aria-labelledby="story-title">
         <div class="story-heading"><p class="story-eyebrow">لعبة تحقيق نوار · دراسة حالة</p>
           <h1 id="story-title">الخيط الأخير</h1>
-          <p class="story-lead">لعبة تحقيق نوار بأسلوب النقر والاستكشاف في أبيس والإسكندرية: خالك اختفى وترك خيطًا أحمر على الباب. بالعربية الكاملة وبالعامية المصرية، وخريطة تفاعلية — تعمل في المتصفح وكتطبيق أندرويد APK عبر Capacitor.</p>
+          <div class="study-overview" aria-label="خلاصة المشروع"><p class="reading-label">خلاصة المشروع</p><dl><div><dt>بنيت إيه؟</dt><dd>كتبت وطوّرت لعبة تحقيق بالمصري بتتنقّل بين أبيس وإسكندرية.</dd></div><div><dt>ليه الاختيار ده؟</dt><dd>خلّيت القصة والحفظ والتلميحات يشتغلوا في المتصفّح من غير خادم، وغلّفت نفس التحقيق لأندرويد بـCapacitor بدل ما أعمل لعبتين.</dd></div><div><dt>جرّب بنفسك</dt><dd><a class="study-action" href="https://walidelsayedgemini-dev.github.io/the-last-thread/" target="_blank" rel="noreferrer">ابدأ تحقيق جديد <span aria-hidden="true">↗</span></a></dd></div></dl></div>
           <p class="story-role"><strong>الدور:</strong> مطوّر ألعاب منفرد: القصة والمحرّك والصوت والاختبار والتغليف</p>
-          <div class="story-actions"><a class="story-button" href="https://walidelsayedgemini-dev.github.io/the-last-thread/" target="_blank" rel="noopener noreferrer">فتح التجربة الحية <span aria-hidden="true">↗</span></a><a class="story-button story-button-quiet" href="https://github.com/walidelsayedgemini-dev/the-last-thread" target="_blank" rel="noopener noreferrer">مستودع المصدر <span aria-hidden="true">↗</span></a></div>
+          <div class="story-actions"><a class="story-button story-button-quiet" href="https://github.com/walidelsayedgemini-dev/the-last-thread" target="_blank" rel="noopener noreferrer">مستودع المصدر <span aria-hidden="true">↗</span></a></div>
           <ul class="story-tags" aria-label="التقنيات المستخدمة"><li>TypeScript</li><li>Vite</li><li>Three.js</li><li>Capacitor</li><li>Vitest</li><li>Playwright</li></ul>
         </div>
         <figure class="story-cover"><img src="../../../img/cover-lastthread.webp" width="1280" height="800" alt="الخيط الأخير — غلاف المشروع" fetchpriority="high"></figure>
       </section>
+      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">قرارات التصميم</h2><div class="story-decision-grid"><figure class="image-viewer story-product-screen" data-image-viewer data-image-title="الخيط الأخير" data-image-desktop="../../../img/shot-lastthread.webp" data-image-mobile="../../../img/shotm-lastthread.webp" data-image-alt="شاشة العنوان العربية في الخيط الأخير، تعرض بداية القضية وزر تحقيق جديد." data-image-mobile-alt="شاشة العنوان العربية في الخيط الأخير، تعرض بداية القضية وزر تحقيق جديد." data-image-caption="من شاشة البداية تعرف إن خالك اختفى، ومنها تبدأ التحقيق بنفسك." data-image-mobile-caption="من شاشة البداية تعرف إن خالك اختفى، ومنها تبدأ التحقيق بنفسك." data-image-zoom-label="كبّر اللقطة" data-image-close-label="اقفل الصورة" data-image-zoom-in-label="تكبير" data-image-zoom-out-label="تصغير" data-image-reset-label="الحجم الأصلي" data-image-mode-label="منظور الصورة">
+  <picture>
+    <source media="(max-width: 760px)" srcset="../../../img/shotm-lastthread.webp" width="300" height="649">
+    <img class="image-viewer__image" src="../../../img/shot-lastthread.webp" width="1100" height="656" alt="شاشة العنوان العربية في الخيط الأخير، تعرض بداية القضية وزر تحقيق جديد." loading="lazy" decoding="async">
+  </picture>
+  <div class="image-viewer__modes" role="group" aria-label="منظور الصورة"><button type="button" data-image-mode="desktop" aria-pressed="true">كمبيوتر</button><button type="button" data-image-mode="mobile" aria-pressed="false">موبايل</button></div>
+  <figcaption class="image-viewer__caption">من شاشة البداية تعرف إن خالك اختفى، ومنها تبدأ التحقيق بنفسك.</figcaption>
+  <nav class="image-viewer__native-links" aria-label="كبّر اللقطة">
+    <a href="../../../img/shot-lastthread.webp" target="_blank" rel="noreferrer">افتح لقطة الكمبيوتر</a>
+    <a href="../../../img/shotm-lastthread.webp" target="_blank" rel="noreferrer">افتح لقطة الموبايل</a>
+  </nav>
+</figure><ol class="story-decision-list"><li><h3>بناء تحقيق عربي أولًا ومكتفٍ بذاته</h3><p><strong>السبب:</strong> خلّيت القصة والحفظ والتلميحات جوّه المتصفّح علشان التحقيق يشتغل من غير خادم. وغلّفت نفس اللعبة لأندرويد بـCapacitor بدل ما أكتب نسخة تانية من الحوار العربي والأدلة.</p></li></ol></div></section>
       <section class="story-section" aria-labelledby="challenge-title"><h2 id="challenge-title">التحدي</h2><p>إنشاء تحقيق نوار عربي أولًا يستكشف فيه اللاعبون المواقع والأدلة عبر المتصفح، مع إمكانية تغليفه لأندرويد.</p></section>
       <section class="story-section" aria-labelledby="approach-title"><h2 id="approach-title">النهج والتنفيذ</h2><ol class="story-approach"><li>بُنيت التجربة بالعربية بالكامل واتجاه RTL، مع حوار بالعامية المصرية وخريطة تفاعلية وميكروباص ينقل التحقيق بين أبيس والإسكندرية.</li>
 <li>وُلّد المشهد الصوتي برمجيًا — الدرون والرياح ومؤثرات الأدلة — بدلًا من استخدام ملفات صوتية.</li>
 <li>جُعلت القصة والحفظ والتلميحات تعمل دون خادم؛ وغُلّفت اللعبة لأندرويد عبر Capacitor مع بناء على GitHub Actions.</li>
 <li>أُضيفت اختبارات وحدات باستخدام Vitest واختبار smoke عبر Playwright في متصفح headless يلعب مراحل اللعبة.</li></ol></section>
-      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">قرارات التصميم</h2><div class="story-decision-grid"><figure class="story-decision-figure"><img src="../../../img/shot-lastthread.webp" width="1100" height="656" alt="شاشة العنوان العربية في الخيط الأخير وتعرض لغز الخيط الأحمر وبيان القضية أبيس/الإسكندرية وخياري تحقيق جديد والإحصاءات." loading="lazy"><figcaption>لقطة شاشة حقيقية من شاشة عنوان الخيط الأخير العربية: تظهر فكرة الخيط الأحمر وبيان قضية أبيس/الإسكندرية وخيارا تحقيق جديد والإحصاءات.<a class="case-shot-link" href="../../../img/shotm-lastthread.webp" target="_blank" rel="noreferrer">افتح لقطة الموبايل</a></figcaption></figure><ol class="story-decision-list"><li><h3>بناء تحقيق عربي أولًا ومكتفٍ بذاته</h3><p><strong>السبب:</strong> خلّيت القصة والحفظ والتلميحات جوّه المتصفّح علشان التحقيق يشتغل من غير خادم. وغلّفت نفس اللعبة لأندرويد بـCapacitor بدل ما أكتب نسخة تانية من الحوار العربي والأدلة.</p></li></ol></div></section>
       <section class="story-section story-outcome" aria-labelledby="outcome-title"><h2 id="outcome-title">ما تم تسليمه</h2><p>تم تسليم لعبة تحقيق نوار عربية تعمل في المتصفح ونسخة APK لأندرويد؛ وتعمل القصة والحفظ والتلميحات دون خادم.</p></section>
       <section class="story-section" aria-labelledby="evidence-title"><h2 id="evidence-title">تفاصيل قابلة للتحقق</h2><ul class="story-evidence"><li><h3>تحقيق عربي أولًا</h3><p>عربية كاملة باتجاه RTL، وحوار بالعامية المصرية، وخريطة تفاعلية وتنقّل بين أبيس والإسكندرية.</p></li>
 <li><h3>مشهد صوتي مولّد</h3><p>يُولّد الدرون والرياح ومؤثرات اكتشاف الأدلة برمجيًا؛ ولا يستخدم المشروع ملفات صوتية.</p></li>
@@ -71,7 +85,7 @@
     <details class="story-script"><summary>نص تعليق جاهز للتسجيل — نحو ٣٠ ثانية</summary>
       <p>مسوّدة مقترحة لوليد، وليست تفريغًا لتسجيل. إضافة صوته الحقيقي تنتظر تسجيلًا منه. العروض الحالية صامتة ومدتها ٧–٨ ثوانٍ، ولا تُعد المسوّدة متزامنة معها.</p>
       <p>أنا وليد، ودي الخيط الأخير: لعبة تحقيق بالعربي في أبيس والإسكندرية. اشتغلت على القصة والمحرّك والصوت والاختبارات. اللعبة بتستخدم TypeScript، وحوارها بالمصري، وفيها خريطة تفاعلية. القصة والحفظ والتلميحات بيشتغلوا من غير خادم، والصوت بيتولّد بالكود. تقدر تلعبها من المتصفح، وفيه تغليف لأندرويد باستخدام Capacitor.</p><a href="../../../tours/project-scripts-AR.md" download>حمّل نصوص التسجيل العربية</a></details></section>
-      <nav class="story-footer-nav" aria-label="روابط الصفحة"><a href="/ar/#project-lastthread" data-gallery-return>← رجوع للمشروع</a><a href="/projects/lastthread/" data-story-language="en" lang="en" hreflang="en">English</a></nav>
+      <nav class="study-next" aria-label="بعد الدراسة"><p class="reading-label">الخطوة الجاية</p><div class="study-next-actions"><a class="study-action" href="/ar/?brief=lastthread#project-brief" data-study-contact="lastthread">نتكلم عن لعبة مشابهة <span aria-hidden="true">←</span></a><a class="study-back" href="/ar/#project-lastthread" data-gallery-return="">ارجع لنفس الكارت</a></div></nav>
     </main>
     <footer class="story-footer"><a href="/ar/#project-lastthread" data-gallery-return aria-label="رجوع للمشروع"><img src="../../../walid-logo.svg" width="30" height="30" alt=""> Walid Sayed</a><span>Alexandria, Egypt</span></footer>
   </body>

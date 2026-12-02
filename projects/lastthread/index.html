@@ -6,6 +6,9 @@
     <meta name="theme-color" content="#0b0e13">
     <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
     <link rel="stylesheet" href="../../story.css">
+    <link rel="stylesheet" href="../../case-reading.css">
+    <link rel="stylesheet" href="../../image-viewer.css">
+    <script defer src="../../image-viewer.js"></script>
     <script defer src="/gallery-return.js"></script>
     <meta name="static-story-page" content="true">
     
@@ -46,19 +49,30 @@
       <section class="story-hero" aria-labelledby="story-title">
         <div class="story-heading"><p class="story-eyebrow">Noir detective game · Case study</p>
           <h1 id="story-title">The Last Thread</h1>
-          <p class="story-lead">A click-and-explore noir game set in Abis and Alexandria: your uncle vanished and left a red thread on the door. Fully Arabic, Egyptian dialogue, interactive map — playable in the browser and packaged as an Android APK with Capacitor.</p>
+          <div class="study-overview" aria-label="Project in brief"><p class="reading-label">Project in brief</p><dl><div><dt>What I built</dt><dd>I wrote and built a detective game in Egyptian Arabic, set between Abis and Alexandria.</dd></div><div><dt>Why this approach</dt><dd>The story, saves and hints run in the browser without a server. I used Capacitor to bring that same investigation to Android instead of maintaining two games.</dd></div><div><dt>Try it yourself</dt><dd><a class="study-action" href="https://walidelsayedgemini-dev.github.io/the-last-thread/" target="_blank" rel="noreferrer">Start a new investigation <span aria-hidden="true">↗</span></a></dd></div></dl></div>
           <p class="story-role"><strong>My role:</strong> Solo game developer: story, engine, audio, testing, packaging</p>
-          <div class="story-actions"><a class="story-button" href="https://walidelsayedgemini-dev.github.io/the-last-thread/" target="_blank" rel="noopener noreferrer">Open the live project <span aria-hidden="true">↗</span></a><a class="story-button story-button-quiet" href="https://github.com/walidelsayedgemini-dev/the-last-thread" target="_blank" rel="noopener noreferrer">Source repository <span aria-hidden="true">↗</span></a></div>
+          <div class="story-actions"><a class="story-button story-button-quiet" href="https://github.com/walidelsayedgemini-dev/the-last-thread" target="_blank" rel="noopener noreferrer">Source repository <span aria-hidden="true">↗</span></a></div>
           <ul class="story-tags" aria-label="Technologies used"><li>TypeScript</li><li>Vite</li><li>Three.js</li><li>Capacitor</li><li>Vitest</li><li>Playwright</li></ul>
         </div>
         <figure class="story-cover"><img src="../../img/cover-lastthread.webp" width="1280" height="800" alt="The Last Thread — project cover" fetchpriority="high"></figure>
       </section>
+      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">Design decisions</h2><div class="story-decision-grid"><figure class="image-viewer story-product-screen" data-image-viewer data-image-title="The Last Thread" data-image-desktop="../../img/shot-lastthread.webp" data-image-mobile="../../img/shotm-lastthread.webp" data-image-alt="The Last Thread’s Arabic title screen introduces the case and offers a new investigation." data-image-mobile-alt="The Last Thread’s Arabic title screen introduces the case and offers a new investigation." data-image-caption="The title screen introduces your uncle’s disappearance and lets you start the investigation." data-image-mobile-caption="The title screen introduces your uncle’s disappearance and lets you start the investigation." data-image-zoom-label="Enlarge screenshot" data-image-close-label="Close image" data-image-zoom-in-label="Zoom in" data-image-zoom-out-label="Zoom out" data-image-reset-label="Reset zoom" data-image-mode-label="Screenshot view">
+  <picture>
+    <source media="(max-width: 760px)" srcset="../../img/shotm-lastthread.webp" width="300" height="649">
+    <img class="image-viewer__image" src="../../img/shot-lastthread.webp" width="1100" height="656" alt="The Last Thread’s Arabic title screen introduces the case and offers a new investigation." loading="lazy" decoding="async">
+  </picture>
+  <div class="image-viewer__modes" role="group" aria-label="Screenshot view"><button type="button" data-image-mode="desktop" aria-pressed="true">Desktop</button><button type="button" data-image-mode="mobile" aria-pressed="false">Mobile</button></div>
+  <figcaption class="image-viewer__caption">The title screen introduces your uncle’s disappearance and lets you start the investigation.</figcaption>
+  <nav class="image-viewer__native-links" aria-label="Enlarge screenshot">
+    <a href="../../img/shot-lastthread.webp" target="_blank" rel="noreferrer">Open desktop screenshot</a>
+    <a href="../../img/shotm-lastthread.webp" target="_blank" rel="noreferrer">Open mobile screenshot</a>
+  </nav>
+</figure><ol class="story-decision-list"><li><h3>Make one Arabic-first, self-contained investigation</h3><p><strong>Rationale:</strong> I kept the story, saves and hints in the browser so the investigation can run without a server. I packaged that same game for Android with Capacitor rather than writing a second version of the Arabic dialogue and clues.</p></li></ol></div></section>
       <section class="story-section" aria-labelledby="challenge-title"><h2 id="challenge-title">The challenge</h2><p>Create an Arabic-first noir investigation that players can explore through locations and clues in a browser, with a path to Android packaging.</p></section>
       <section class="story-section" aria-labelledby="approach-title"><h2 id="approach-title">Approach &amp; implementation</h2><ol class="story-approach"><li>Built a fully Arabic RTL experience with Egyptian-dialect dialogue, an interactive map and a microbus that moves the case between Abis and Alexandria.</li>
 <li>Generated the soundscape in code—drone, wind and evidence cues—rather than using audio files.</li>
 <li>Kept story, saves and hints working without a server; packaged the game for Android with Capacitor and a GitHub Actions build.</li>
 <li>Added Vitest unit tests and a headless Playwright smoke test that plays through the game.</li></ol></section>
-      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">Design decisions</h2><div class="story-decision-grid"><figure class="story-decision-figure"><img src="../../img/shot-lastthread.webp" width="1100" height="656" alt="The Last Thread Arabic title screen showing the red-thread mystery, Abis/Alexandria case label and New investigation and statistics entries." loading="lazy"><figcaption>Real screenshot of The Last Thread’s Arabic title screen: the red-thread premise, the Abis/Alexandria case label and the New investigation and Statistics entries are visible.<a class="case-shot-link" href="../../img/shotm-lastthread.webp" target="_blank" rel="noreferrer">View the mobile screenshot</a></figcaption></figure><ol class="story-decision-list"><li><h3>Make one Arabic-first, self-contained investigation</h3><p><strong>Rationale:</strong> I kept the story, saves and hints in the browser so the investigation can run without a server. I packaged that same game for Android with Capacitor rather than writing a second version of the Arabic dialogue and clues.</p></li></ol></div></section>
       <section class="story-section story-outcome" aria-labelledby="outcome-title"><h2 id="outcome-title">Delivered outcome</h2><p>Delivered a browser-playable Arabic noir investigation and an Android APK; the story, saves and hints work without a server.</p></section>
       <section class="story-section" aria-labelledby="evidence-title"><h2 id="evidence-title">Verifiable project details</h2><ul class="story-evidence"><li><h3>Arabic-first investigation</h3><p>Fully Arabic RTL, Egyptian-dialect dialogue, an interactive map and travel between Abis and Alexandria.</p></li>
 <li><h3>Generated soundscape</h3><p>Drone, wind and evidence cues are generated in code; the project uses no audio files.</p></li>
@@ -71,7 +85,7 @@
     <details class="story-script"><summary>Narration draft to record — about 30 seconds</summary>
       <p>A suggested draft for Walid, not a recording transcript. His authentic voice-over awaits his recording. The current clips are silent and 7–8 seconds long; this draft is not synchronized to them.</p>
       <p>I&#39;m Walid, and this is The Last Thread, an Arabic detective game set in Abis and Alexandria. My work covered the story, engine, sound and tests. It uses TypeScript, Egyptian dialogue and an interactive map. Story, saves and hints run without a server, and the soundscape is generated in code. It is playable in the browser and packaged for Android with Capacitor.</p><a href="../../tours/project-scripts-EN.md" download>Download English recording scripts</a></details></section>
-      <nav class="story-footer-nav" aria-label="Page links"><a href="/#project-lastthread" data-gallery-return>← Back to project</a><a href="/ar/projects/lastthread/" data-story-language="ar" lang="ar" hreflang="ar">العربية</a></nav>
+      <nav class="study-next" aria-label="After the case study"><p class="reading-label">Next step</p><div class="study-next-actions"><a class="study-action" href="/?brief=lastthread#project-brief" data-study-contact="lastthread">Discuss a similar game <span aria-hidden="true">→</span></a><a class="study-back" href="/#project-lastthread" data-gallery-return="">Back to this project card</a></div></nav>
     </main>
     <footer class="story-footer"><a href="/#project-lastthread" data-gallery-return aria-label="Back to project"><img src="../../walid-logo.svg" width="30" height="30" alt=""> Walid Sayed</a><span>Alexandria, Egypt</span></footer>
   </body>
