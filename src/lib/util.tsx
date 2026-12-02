@@ -48,7 +48,9 @@ export function useSoftTilt<T extends HTMLElement>(angle = 4) {
 }
 
 export function useMedia(q: string) {
-  const [v, setV] = useState(() => window.matchMedia(q).matches);
+  // SSR and the first hydration render intentionally use the conservative
+  // mobile snapshot; the real viewport is applied in the effect below.
+  const [v, setV] = useState(false);
   useEffect(() => {
     const m = window.matchMedia(q);
     const f = () => setV(m.matches);
@@ -59,12 +61,19 @@ export function useMedia(q: string) {
   return v;
 }
 
+export function stableCurrentYear() {
+  const ssr = typeof document !== "undefined" ? document.getElementById("root")?.dataset.ssrYear : undefined;
+  return ssr && /^\d{4}$/.test(ssr) ? ssr : String(new Date().getUTCFullYear());
+}
+
 /** Counts from 0 to `to` when the element scrolls into view. */
 export function useCountUp(to: number, duration = 1.8) {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
   const mv = useMotionValue(0);
-  const [val, setVal] = useState(0);
+  // Complete static HTML shows the actual fact, including when a chunk fails;
+  // the visible count-up still starts through the motion effect below.
+  const [val, setVal] = useState(to);
   const reduced = usePrefersReduced();
   useEffect(() => mv.on("change", (v) => setVal(Math.round(v))), [mv]);
   useEffect(() => {

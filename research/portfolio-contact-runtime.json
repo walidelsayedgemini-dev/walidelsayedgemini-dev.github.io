@@ -1,0 +1,14 @@
+{
+  "mockedOnly": true,
+  "realProviderMessagesSent": 0,
+  "providerAttemptsIntercepted": 3,
+  "consentLazy": true,
+  "pendingDoubleClickLocked": true,
+  "errorThenAccepted": true,
+  "captchaReset": true,
+  "acceptedABADedupe": true,
+  "timestampOnlyStorage": {
+    "walidfolio.contact.acceptedAt": "1796212605675"
+  },
+  "errors": []
+}

@@ -39,7 +39,7 @@ try {
     removeEventListener() {},
     matchMedia: (query) => ({ matches: query.includes("prefers-reduced-motion") && osReduced }),
   };
-  globalThis.document = { documentElement: { dataset: { theme: "dark" } } };
+  globalThis.document = { documentElement: { dataset: { theme: "dark" } }, getElementById: () => null };
   globalThis.localStorage = storage;
 
   for (const lang of ["en", "ar"]) {

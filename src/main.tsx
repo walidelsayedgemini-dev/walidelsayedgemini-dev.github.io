@@ -8,8 +8,10 @@ import "./stellar.css";
 import "./enhancements.css";
 import "./logo-motion.css";
 import "./performance.css";
+import "./deferred-islands.css";
+import "./components/work-controls.css";
+import "./components/proof.css";
 import App from "./App";
-import { getInitialEffectiveMotionMode } from "./lib/motion";
 
 const syncVisibility = () => { document.documentElement.toggleAttribute("data-page-hidden", document.hidden); };
 document.addEventListener("visibilitychange", syncVisibility);
@@ -17,11 +19,7 @@ syncVisibility();
 
 const root = document.getElementById("root")!;
 const app = <StrictMode><App /></StrictMode>;
-let savedLang: string | null = null;
-let sound = false;
-try { savedLang = localStorage.getItem("lang"); sound = localStorage.getItem("sfx") === "1"; } catch { /* Optional preferences. */ }
-const queryLang = new URLSearchParams(location.search).get("lang");
-const initialLang = queryLang === "ar" || queryLang === "en" ? queryLang : /^\/ar(?:\/|$)/.test(location.pathname) ? "ar" : savedLang === "ar" || savedLang === "en" ? savedLang : navigator.language.toLowerCase().startsWith("ar") ? "ar" : "en";
-const canHydrate = root.dataset.ssrLang === initialLang && getInitialEffectiveMotionMode() === "lite" && document.documentElement.dataset.theme !== "light" && !sound;
-if (canHydrate) hydrateRoot(root, app);
+// React reads deterministic server snapshots; the prepaint CSS preferences on
+// <html> must never be reset, especially OS reduced motion and a saved light theme.
+if (root.dataset.ssrLang && root.hasChildNodes()) hydrateRoot(root, app);
 else createRoot(root).render(app);

@@ -92,7 +92,7 @@ export function Stats() {
                 </>
               ) : (
                 <span>
-                  {t("live.synced")}: {new Date(gh.generatedAt).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-US", { dateStyle: "medium" })}
+                  {t("live.synced")}: {new Date(gh.generatedAt).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-US", { dateStyle: "medium", timeZone: "UTC" })}
                 </span>
               )}
             </div>

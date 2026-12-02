@@ -79,13 +79,18 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
       (es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    SECTIONS.forEach((s) => {
+    const observed = new Set<Element>();
+    const scan = () => SECTIONS.forEach((s) => {
       const el = document.getElementById(s.id);
-      if (el) io.observe(el);
+      if (el && !observed.has(el)) { observed.add(el); io.observe(el); }
     });
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
     return () => {
       window.removeEventListener("scroll", on);
       io.disconnect();
+      mo.disconnect();
     };
   }, []);
 

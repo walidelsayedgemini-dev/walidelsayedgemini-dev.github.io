@@ -54,7 +54,7 @@ for (const route of routes) {
   if (route === "/" || route === "/ar/") {
     assert.match(html, /<html lang="(?:en|ar)" dir="(?:ltr|rtl)">/i, `malformed lang/dir html element for ${route}`);
     assert.doesNotMatch(html, /<html\b[^>]*>\s*>/i, `extra closing bracket in html element for ${route}`);
-    assert.match(html, /<div id="root" data-ssr-lang="(?:en|ar)">[\s\S]*?<h1\b/i, `home body is not inside #root for ${route}`);
+    assert.match(html, /<div id="root" data-ssr-lang="(?:en|ar)"[^>]*>[\s\S]*?<h1\b/i, `home body is not inside #root for ${route}`);
     assert.match(html, /id="work"[\s\S]*?id="stack"[\s\S]*?id="about"[\s\S]*?id="contact"/i, `home React sections missing for ${route}`);
     const storyPrefix = route === "/ar/" ? "/ar/projects/" : "/projects/";
     assert.ok(featuredIds.some((id) => html.includes(`href="${storyPrefix}${id}/"`)), `home story links missing for ${route}`);

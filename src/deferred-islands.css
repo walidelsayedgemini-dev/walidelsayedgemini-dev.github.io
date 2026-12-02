@@ -1,0 +1,10 @@
+/* Stable shells retain natural heights and native hash targets before JS. */
+[data-deferred-island] > section[id] { scroll-margin-top: 7rem; }
+/* A failed/delayed optional chunk must not leave inline Motion start states
+   hiding the actual projects, text, covers and native case-study/demo links. */
+[data-deferred-island]:not([data-island-state="hydrated"]) :is(.card, .case, .stat, .langbar),
+[data-deferred-island]:not([data-island-state="hydrated"]) .card :is(.shot, .shotm, .card-kind, h3, p, .tags span) {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+}

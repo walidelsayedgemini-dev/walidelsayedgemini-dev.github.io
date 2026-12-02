@@ -74,7 +74,7 @@ try {
     if (assetPrefix) localizedTemplate = localizedTemplate.replaceAll('href="./', `href="${assetPrefix}`).replaceAll('src="./assets/', `src="${assetPrefix}assets/`);
     const markup = await renderReactHome(server, lang);
     const html = renderHomeDocument(localizedTemplate, site, lang, data, assetPrefix || "./", markup)
-      .replace('<div id="root">', `<div id="root" data-ssr-lang="${lang}">`);
+      .replace('<div id="root">', `<div id="root" data-ssr-lang="${lang}" data-ssr-motion="full" data-ssr-theme="dark" data-ssr-sfx="0" data-ssr-year="${new Date().getUTCFullYear()}">`);
     const output = routeOutput(route);
     await mkdir(path.dirname(output), { recursive: true });
     await writeFile(output, html);

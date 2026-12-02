@@ -1,24 +1,22 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import type Lenis from "lenis";
 import { I18nProvider, useI18n } from "./i18n";
 import { Cursor, ScrollProgress } from "./components/Chrome";
 import { Hero, Nav } from "./components/Hero";
-import { Stats } from "./components/Stats";
-import { Services } from "./components/Services";
-import { Work } from "./components/Work";
-import { Stack } from "./components/Sections";
 import { About, Contact } from "./components/AboutContact";
-import { Journey } from "./components/Journey";
-import { Proof } from "./components/Proof";
 import { withModuleFallback } from "./lib/optional-module";
 const Cosmos = lazy(() => withModuleFallback<ComponentType>(() => import("./components/Cosmos"), () => null));
 const Palette = lazy(() => import("./components/Palette").then((m) => ({ default: m.Palette })));
 import { ModuleBoundary } from "./components/ModuleBoundary";
 import { SideDots, useFx } from "./components/Extras";
 import { usePrefersReduced } from "./lib/util";
-import { useMotionPreference } from "./lib/motion";
+import { commitInitialMotionPreference, getEffectiveMotionMode, useMotionPreference } from "./lib/motion";
+import { commitInitialPreferenceSnapshot } from "./lib/prefs";
 import { SOFT_EASE, easeOutCubic } from "./lib/motion-profile";
+import { DeferredIsland, type IslandName } from "./lib/deferred-island";
+
+type ServerIslands = Partial<Record<IslandName, ReactNode>>;
 
 function DeferredCosmos() {
   const { effectiveMode } = useMotionPreference();
@@ -52,7 +50,7 @@ function DeferredCosmos() {
   );
 }
 
-function Shell() {
+function Shell({ islands }: { islands?: ServerIslands }) {
   const { t, lang } = useI18n();
   const reduced = usePrefersReduced();
   const { effectiveMode } = useMotionPreference();
@@ -69,7 +67,7 @@ function Shell() {
   useEffect(() => () => clearTimeout(toastTimer.current), []);
 
   useEffect(() => {
-    document.documentElement.dataset.motion = effectiveMode;
+    document.documentElement.dataset.motion = getEffectiveMotionMode();
   }, [effectiveMode]);
 
   useEffect(() => {
@@ -176,13 +174,13 @@ function Shell() {
       <Nav openPalette={() => setPalette(true)} />
       <main id="main-content" tabIndex={-1}>
         <Hero ready />
-        <Stats />
-        <Work />
-        <Services />
-        <Proof />
-        <Stack />
+        <DeferredIsland name="stats">{islands?.stats}</DeferredIsland>
+        <DeferredIsland name="work">{islands?.work}</DeferredIsland>
+        <DeferredIsland name="services">{islands?.services}</DeferredIsland>
+        <DeferredIsland name="proof">{islands?.proof}</DeferredIsland>
+        <DeferredIsland name="stack">{islands?.stack}</DeferredIsland>
         <About />
-        <Journey />
+        <DeferredIsland name="journey">{islands?.journey}</DeferredIsland>
         <Contact onCopied={flash} />
       </main>
       <AnimatePresence>{palette && (
@@ -203,6 +201,14 @@ function Shell() {
   );
 }
 
-export default function App() {
-  return <I18nProvider><Shell /></I18nProvider>;
+function CommitInitialPreferences() {
+  useEffect(() => {
+    commitInitialMotionPreference();
+    commitInitialPreferenceSnapshot();
+  }, []);
+  return null;
+}
+
+export default function App({ islands }: { islands?: ServerIslands }) {
+  return <I18nProvider><CommitInitialPreferences /><Shell islands={islands} /></I18nProvider>;
 }

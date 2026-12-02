@@ -1,16 +1,13 @@
-import { motion } from "framer-motion";
 import { ArrowUpRight, Code2, Layers, Play } from "lucide-react";
 import { useI18n } from "../i18n";
 import { gh } from "../data/github";
 import { featured, projects, projectData } from "../data/projects";
 import { caseStudies } from "../data/case-studies";
-import { useReveal } from "../lib/util";
 import "./proof.css";
 
 export function Proof() {
   const { lang, pick } = useI18n();
   const ar = lang === "ar";
-  const rise = useReveal(24, 0.65);
   const publicProjects = projects.filter((project) => !projectData(project).private);
   const platforms = featured.filter((project) => project.id === "firdaws" || project.id === "lastthread");
   const storyPath = (id: string) => `${ar ? "/ar" : ""}/projects/${id}/`;
@@ -31,7 +28,7 @@ export function Proof() {
           ))}
         </div>
         <div className="proof-grid">
-          <motion.article className="proof-item" {...rise()}>
+          <article className="proof-item">
             <Play className="proof-icon" size={22} aria-hidden="true" />
             <h3>{ar ? "جرّب المنتج" : "Try the product"}</h3>
             <p>{ar ? "افتح النسخ المنشورة للمشاريع الأساسية وشوف التجربة بنفسك." : "Open the public versions of the selected projects and explore the experience."}</p>
@@ -40,8 +37,8 @@ export function Proof() {
                 <li key={project.id}><a href={project.live} target="_blank" rel="noreferrer">{pick(project.name)}<span className="proof-link-label">{ar ? "تجربة مباشرة" : "Live demo"} <ArrowUpRight size={14} aria-hidden="true" /></span></a></li>
               ))}
             </ul>
-          </motion.article>
-          <motion.article className="proof-item" {...rise(0.06)}>
+          </article>
+          <article className="proof-item">
             <Code2 className="proof-icon" size={22} aria-hidden="true" />
             <h3>{ar ? "راجع الكود المتاح" : "Inspect the open code"}</h3>
             <p>{ar ? "روابط للمستودعات العامة فقط. المشاريع الخاصة تفضل خاصة، ويمكن مناقشة تنفيذها عند التواصل." : "Only public repositories are linked. Private projects stay private; their implementation can be discussed directly."}</p>
@@ -50,8 +47,8 @@ export function Proof() {
                 <li key={project.id}><a href={projectData(project).url} target="_blank" rel="noreferrer">{pick(project.name)}<span className="proof-link-label">GitHub <ArrowUpRight size={14} aria-hidden="true" /></span></a></li>
               ))}
             </ul>
-          </motion.article>
-          <motion.article className="proof-item" {...rise(0.12)}>
+          </article>
+          <article className="proof-item">
             <Layers className="proof-icon" size={22} aria-hidden="true" />
             <h3>{ar ? "شوف قرارات التنفيذ" : "Follow the engineering"}</h3>
             <p>{ar ? "من Flutter وخدمات Kotlin إلى لعبة متصفح وتغليف أندرويد: كل اختيار له سياق واضح في دراسة الحالة." : "From Flutter and native Kotlin services to browser gameplay and Android packaging: see the context behind each choice."}</p>
@@ -60,7 +57,7 @@ export function Proof() {
                 <li key={project.id}><a href={storyPath(project.id)}><span>{pick(project.name)}<small>{project.platform && pick(project.platform)}</small></span><ArrowUpRight size={15} aria-hidden="true" /></a></li>
               ))}
             </ul>
-          </motion.article>
+          </article>
         </div>
         <p className="proof-source">{ar ? "بيانات المستودعات من النسخة المحفوظة بتاريخ " : "Repository facts from the saved snapshot dated "}<time dateTime={gh.generatedAt}>{new Date(gh.generatedAt).toLocaleDateString(ar ? "ar-EG" : "en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })}</time>. {ar ? "الروابط تتيح لك فحص المصدر والتجربة؛ ليست شهادات عملاء أو قياسات أثر تجاري." : "Links let you inspect the source and experience; they are not customer endorsements or business-impact measurements."}</p>
       </div>

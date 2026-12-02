@@ -1,0 +1,66 @@
+[
+  {
+    "scenario": "desktop-full",
+    "sameH1": false,
+    "h1At": 38.200000000186265,
+    "cls": 0.004075477162637174,
+    "lang": "en",
+    "mode": "full",
+    "theme": "dark",
+    "islands": [],
+    "resources": [
+      {
+        "name": "index-tHdZivuj.js",
+        "bytes": 356560
+      },
+      {
+        "name": "rolldown-runtime-WkwZ5CU-.js",
+        "bytes": 599
+      },
+      {
+        "name": "motion-DWQowmUK.js",
+        "bytes": 181244
+      },
+      {
+        "name": "Cosmos-CPz7wXPk.js",
+        "bytes": 13893
+      }
+    ],
+    "overflow": false,
+    "canvas": true,
+    "errors": [],
+    "consoleErrors": []
+  },
+  {
+    "scenario": "mobile-ar",
+    "sameH1": false,
+    "h1At": 161.3999999994412,
+    "cls": 0.0003978041153440122,
+    "lang": "ar",
+    "mode": "full",
+    "theme": "dark",
+    "islands": [],
+    "resources": [
+      {
+        "name": "index-tHdZivuj.js",
+        "bytes": 356560
+      },
+      {
+        "name": "rolldown-runtime-WkwZ5CU-.js",
+        "bytes": 599
+      },
+      {
+        "name": "motion-DWQowmUK.js",
+        "bytes": 181244
+      },
+      {
+        "name": "Cosmos-CPz7wXPk.js",
+        "bytes": 13893
+      }
+    ],
+    "overflow": false,
+    "canvas": false,
+    "errors": [],
+    "consoleErrors": []
+  }
+]

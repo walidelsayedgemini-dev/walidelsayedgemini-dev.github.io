@@ -23,6 +23,9 @@
   line-height: 1.7;
 }
 .project-brief__required-note { margin: 0 0 1rem; color: var(--mute); font-size: 0.82rem; }
+.project-brief__fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.project-brief__fieldset:disabled { opacity: 0.76; }
+.project-brief__fieldset:disabled .project-brief__control { cursor: wait; }
 .project-brief__required-mark { color: var(--amber); font-weight: 700; }
 .project-brief__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .project-brief__field { min-width: 0; display: flex; flex-direction: column; gap: 0.42rem; }
@@ -103,6 +106,37 @@
   user-select: text;
 }
 .project-brief__copy-failure { margin: 0.8rem 0 0; color: var(--amber); font-weight: 600; line-height: 1.6; }
+.project-brief__direct {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+.project-brief__direct-title { margin: 0; font-size: 1rem; }
+.project-brief__direct-intro, .project-brief__quota, .project-brief__captcha-label {
+  margin: 0.55rem 0 0;
+  color: var(--mute);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+.project-brief__direct-intro a { color: var(--ink); text-underline-offset: 0.16em; }
+.project-brief__quota { color: var(--amber); }
+.project-brief__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.95rem;
+  color: var(--ink);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  cursor: pointer;
+}
+.project-brief__consent input { flex: 0 0 auto; width: 1.05rem; height: 1.05rem; margin: 0.15rem 0 0; accent-color: var(--amber); }
+.project-brief__captcha { min-height: 78px; margin-top: 0.75rem; }
+.project-brief__captcha-label { margin-top: 0.8rem; }
+.project-brief__send { margin-top: 0.85rem; }
+.project-brief__button:disabled { cursor: not-allowed; opacity: 0.5; }
+.project-brief__send-error { margin: 0.75rem 0 0; color: var(--amber); font-size: 0.82rem; font-weight: 600; line-height: 1.6; }
+.project-brief__honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
 @media (max-width: 640px) {
   .project-brief { border-radius: 15px; }

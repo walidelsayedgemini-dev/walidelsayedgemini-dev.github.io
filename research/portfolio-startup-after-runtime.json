@@ -1,0 +1,522 @@
+[
+  {
+    "scenario": "desktop-full",
+    "sameH1": true,
+    "sameHero": true,
+    "sameNav": true,
+    "h1At": 51.299999999813735,
+    "cls": 0.0015827734716635181,
+    "lang": "en",
+    "mode": "full",
+    "theme": "dark",
+    "islands": [
+      {
+        "name": "stats",
+        "state": "hydrated"
+      },
+      {
+        "name": "work",
+        "state": "ssr"
+      },
+      {
+        "name": "services",
+        "state": "ssr"
+      },
+      {
+        "name": "proof",
+        "state": "ssr"
+      },
+      {
+        "name": "stack",
+        "state": "ssr"
+      },
+      {
+        "name": "journey",
+        "state": "ssr"
+      }
+    ],
+    "resources": [
+      {
+        "name": "index-BHy1mC0i.js",
+        "bytes": 324480
+      },
+      {
+        "name": "rolldown-runtime-WkwZ5CU-.js",
+        "bytes": 599
+      },
+      {
+        "name": "motion-DWQowmUK.js",
+        "bytes": 181244
+      },
+      {
+        "name": "Stats-ExpjxgZr.js",
+        "bytes": 2751
+      },
+      {
+        "name": "projects-un6bmw-p.js",
+        "bytes": 10159
+      },
+      {
+        "name": "Cosmos-hQd3wtND.js",
+        "bytes": 13893
+      }
+    ],
+    "overflow": false,
+    "canvas": true,
+    "errors": [],
+    "consoleErrors": []
+  },
+  {
+    "scenario": "mobile-ar",
+    "sameH1": true,
+    "sameHero": true,
+    "sameNav": true,
+    "h1At": 436.59999999962747,
+    "cls": 0,
+    "lang": "ar",
+    "mode": "full",
+    "theme": "dark",
+    "islands": [
+      {
+        "name": "stats",
+        "state": "hydrated"
+      },
+      {
+        "name": "work",
+        "state": "ssr"
+      },
+      {
+        "name": "services",
+        "state": "ssr"
+      },
+      {
+        "name": "proof",
+        "state": "ssr"
+      },
+      {
+        "name": "stack",
+        "state": "ssr"
+      },
+      {
+        "name": "journey",
+        "state": "ssr"
+      }
+    ],
+    "resources": [
+      {
+        "name": "index-BHy1mC0i.js",
+        "bytes": 324480
+      },
+      {
+        "name": "rolldown-runtime-WkwZ5CU-.js",
+        "bytes": 599
+      },
+      {
+        "name": "motion-DWQowmUK.js",
+        "bytes": 181244
+      },
+      {
+        "name": "Stats-ExpjxgZr.js",
+        "bytes": 2751
+      },
+      {
+        "name": "projects-un6bmw-p.js",
+        "bytes": 10159
+      },
+      {
+        "name": "Cosmos-hQd3wtND.js",
+        "bytes": 13893
+      }
+    ],
+    "overflow": false,
+    "canvas": true,
+    "errors": [],
+    "consoleErrors": []
+  },
+  {
+    "scenario": "light-sound",
+    "sameH1": true,
+    "sameHero": true,
+    "sameNav": true,
+    "h1At": 38.700000000186265,
+    "cls": 0.0015827734716635181,
+    "lang": "en",
+    "mode": "full",
+    "theme": "light",
+    "islands": [
+      {
+        "name": "stats",
+        "state": "hydrated"
+      },
+      {
+        "name": "work",
+        "state": "ssr"
+      },
+      {
+        "name": "services",
+        "state": "ssr"
+      },
+      {
+        "name": "proof",
+        "state": "ssr"
+      },
+      {
+        "name": "stack",
+        "state": "ssr"
+      },
+      {
+        "name": "journey",
+        "state": "ssr"
+      }
+    ],
+    "resources": [
+      {
+        "name": "index-BHy1mC0i.js",
+        "bytes": 324480
+      },
+      {
+        "name": "rolldown-runtime-WkwZ5CU-.js",
+        "bytes": 599
+      },
+      {
+        "name": "motion-DWQowmUK.js",
+        "bytes": 181244
+      },
+      {
+        "name": "Stats-ExpjxgZr.js",
+        "bytes": 2751
+      },
+      {
+        "name": "projects-un6bmw-p.js",
+        "bytes": 10159
+      },
+      {
+        "name": "Cosmos-hQd3wtND.js",
+        "bytes": 13893
+      }
+    ],
+    "overflow": false,
+    "canvas": true,
+    "errors": [],
+    "consoleErrors": []
+  },
+  {
+    "scenario": "saved-lite",
+    "sameH1": true,
+    "sameHero": true,
+    "sameNav": true,
+    "h1At": 45.5,
+    "cls": 0.0015827734716635181,
+    "lang": "en",
+    "mode": "lite",
+    "theme": "dark",
+    "islands": [
+      {
+        "name": "stats",
+        "state": "hydrated"
+      },
+      {
+        "name": "work",
+        "state": "ssr"
+      },
+      {
+        "name": "services",
+        "state": "ssr"
+      },
+      {
+        "name": "proof",
+        "state": "ssr"
+      },
+      {
+        "name": "stack",
+        "state": "ssr"
+      },
+      {
+        "name": "journey",
+        "state": "ssr"
+      }
+    ],
+    "resources": [
+      {
+        "name": "index-BHy1mC0i.js",
+        "bytes": 324480
+      },
+      {
+        "name": "rolldown-runtime-WkwZ5CU-.js",
+        "bytes": 599
+      },
+      {
+        "name": "motion-DWQowmUK.js",
+        "bytes": 181244
+      },
+      {
+        "name": "Stats-ExpjxgZr.js",
+        "bytes": 2751
+      },
+      {
+        "name": "projects-un6bmw-p.js",
+        "bytes": 10159
+      }
+    ],
+    "overflow": false,
+    "canvas": false,
+    "errors": [],
+    "consoleErrors": []
+  },
+  {
+    "scenario": "os-reduced",
+    "sameH1": true,
+    "sameHero": true,
+    "sameNav": true,
+    "h1At": 32.80000000074506,
+    "cls": 0.0015827734716635181,
+    "lang": "en",
+    "mode": "off",
+    "theme": "dark",
+    "islands": [
+      {
+        "name": "stats",
+        "state": "hydrated"
+      },
+      {
+        "name": "work",
+        "state": "ssr"
+      },
+      {
+        "name": "services",
+        "state": "ssr"
+      },
+      {
+        "name": "proof",
+        "state": "ssr"
+      },
+      {
+        "name": "stack",
+        "state": "ssr"
+      },
+      {
+        "name": "journey",
+        "state": "ssr"
+      }
+    ],
+    "resources": [
+      {
+        "name": "index-BHy1mC0i.js",
+        "bytes": 324480
+      },
+      {
+        "name": "rolldown-runtime-WkwZ5CU-.js",
+        "bytes": 599
+      },
+      {
+        "name": "motion-DWQowmUK.js",
+        "bytes": 181244
+      },
+      {
+        "name": "Stats-ExpjxgZr.js",
+        "bytes": 2751
+      },
+      {
+        "name": "projects-un6bmw-p.js",
+        "bytes": 10159
+      }
+    ],
+    "overflow": false,
+    "canvas": false,
+    "errors": [],
+    "consoleErrors": []
+  },
+  {
+    "scenario": "query-ar",
+    "sameH1": false,
+    "sameHero": true,
+    "sameNav": true,
+    "h1At": 31.799999999813735,
+    "cls": 0.006962178041774713,
+    "lang": "ar",
+    "mode": "full",
+    "theme": "dark",
+    "islands": [
+      {
+        "name": "stats",
+        "state": "hydrated"
+      },
+      {
+        "name": "work",
+        "state": "hydrated"
+      },
+      {
+        "name": "services",
+        "state": "hydrated"
+      },
+      {
+        "name": "proof",
+        "state": "hydrated"
+      },
+      {
+        "name": "stack",
+        "state": "hydrated"
+      },
+      {
+        "name": "journey",
+        "state": "hydrated"
+      }
+    ],
+    "resources": [
+      {
+        "name": "index-BHy1mC0i.js",
+        "bytes": 324480
+      },
+      {
+        "name": "rolldown-runtime-WkwZ5CU-.js",
+        "bytes": 599
+      },
+      {
+        "name": "motion-DWQowmUK.js",
+        "bytes": 181244
+      },
+      {
+        "name": "Stats-ExpjxgZr.js",
+        "bytes": 2751
+      },
+      {
+        "name": "projects-un6bmw-p.js",
+        "bytes": 10159
+      },
+      {
+        "name": "Work-DeDrUirz.js",
+        "bytes": 21396
+      },
+      {
+        "name": "case-studies-Dp5hddTa.js",
+        "bytes": 8493
+      },
+      {
+        "name": "Services-ij0_eQoQ.js",
+        "bytes": 4348
+      },
+      {
+        "name": "code-xml-BB42JNHC.js",
+        "bytes": 256
+      },
+      {
+        "name": "Proof-C9aQ9qxy.js",
+        "bytes": 5083
+      },
+      {
+        "name": "Sections-bR3N-8XQ.js",
+        "bytes": 2374
+      },
+      {
+        "name": "Journey-R9nfCUFc.js",
+        "bytes": 1309
+      },
+      {
+        "name": "Cosmos-hQd3wtND.js",
+        "bytes": 13893
+      }
+    ],
+    "overflow": false,
+    "canvas": true,
+    "errors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "scenario": "saved-ar",
+    "sameH1": false,
+    "sameHero": true,
+    "sameNav": true,
+    "h1At": 34.19999999925494,
+    "cls": 0.006962178041774713,
+    "lang": "ar",
+    "mode": "full",
+    "theme": "dark",
+    "islands": [
+      {
+        "name": "stats",
+        "state": "hydrated"
+      },
+      {
+        "name": "work",
+        "state": "hydrated"
+      },
+      {
+        "name": "services",
+        "state": "hydrated"
+      },
+      {
+        "name": "proof",
+        "state": "hydrated"
+      },
+      {
+        "name": "stack",
+        "state": "hydrated"
+      },
+      {
+        "name": "journey",
+        "state": "hydrated"
+      }
+    ],
+    "resources": [
+      {
+        "name": "index-BHy1mC0i.js",
+        "bytes": 324480
+      },
+      {
+        "name": "rolldown-runtime-WkwZ5CU-.js",
+        "bytes": 599
+      },
+      {
+        "name": "motion-DWQowmUK.js",
+        "bytes": 181244
+      },
+      {
+        "name": "Stats-ExpjxgZr.js",
+        "bytes": 2751
+      },
+      {
+        "name": "projects-un6bmw-p.js",
+        "bytes": 10159
+      },
+      {
+        "name": "Work-DeDrUirz.js",
+        "bytes": 21396
+      },
+      {
+        "name": "case-studies-Dp5hddTa.js",
+        "bytes": 8493
+      },
+      {
+        "name": "Services-ij0_eQoQ.js",
+        "bytes": 4348
+      },
+      {
+        "name": "code-xml-BB42JNHC.js",
+        "bytes": 256
+      },
+      {
+        "name": "Proof-C9aQ9qxy.js",
+        "bytes": 5083
+      },
+      {
+        "name": "Sections-bR3N-8XQ.js",
+        "bytes": 2374
+      },
+      {
+        "name": "Journey-R9nfCUFc.js",
+        "bytes": 1309
+      },
+      {
+        "name": "Cosmos-hQd3wtND.js",
+        "bytes": 13893
+      }
+    ],
+    "overflow": false,
+    "canvas": true,
+    "errors": [],
+    "consoleErrors": []
+  }
+]
