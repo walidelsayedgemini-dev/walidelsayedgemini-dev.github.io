@@ -66,6 +66,7 @@
   outline: 3px solid color-mix(in srgb, var(--amber) 65%, transparent);
   outline-offset: -3px;
 }
+.contact-brief[data-brief-intent] .contact-brief__summary { border-bottom: 1px solid var(--gold-line, var(--line)); }
 
 .contact-brief__eyebrow,
 .contact-brief__title { display: block; }
@@ -105,6 +106,13 @@
   font-size: 0.84rem;
   line-height: 1.7;
 }
+.contact-brief__intent-status {
+  margin: 0;
+  padding: 0.8rem 1.15rem 0;
+  color: var(--amber);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
 .contact-brief > div:not([hidden]) > .project-brief,
 .contact-brief > .project-brief { margin: 0; }
 
@@ -124,3 +132,5 @@ html[data-theme="light"] .contact .mail-row.contact-mail-row .contact-mail-prima
   .contact .mail-row.contact-mail-row .contact-mail-primary { flex-basis: 100%; }
   .contact .mail-row .contact-copy { flex: 1 1 100%; }
 }
+
+#project-brief, .contact-brief__summary { scroll-margin-block-start: 6.5rem; }

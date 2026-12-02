@@ -42,11 +42,16 @@ assert.deepEqual(parse("/ar/?work=games&q=%20Alexandria%20#project-lastthread"),
 });
 assert.equal(parse("/?work=redirect#p/not-a-project").filter, "all");
 assert.equal(parse("/?work=games#p/lastthread").modalId, "lastthread");
+assert.deepEqual(parse("/?work=games&q=Alexandria#p/LASTTHREAD"), {
+  lang: "en", filter: "games", query: "Alexandria", modalId: "lastthread", anchorId: null, hash: "#p/LASTTHREAD",
+});
 assert.equal(parse("/?work=games#p/evil").modalId, null);
 assert.equal(build({ lang: "ar", filter: "games", query: "private phrase" }), "/ar/?work=games#work");
 assert.equal(build({ lang: "ar", filter: "games", query: "private phrase", includeQuery: true }), "/ar/?work=games&q=private+phrase#work");
+assert.equal(build({ lang: "en", filter: "games", query: "Alexandria", includeQuery: true, modalId: "lastthread" }), "/?work=games&q=Alexandria#p/lastthread");
 assert.equal(build({ lang: "en", filter: "games", anchorId: "lastthread" }), "/?work=games#project-lastthread");
 assert.equal(sanitize("/ar/?work=games#project-lastthread"), "/ar/?work=games#project-lastthread");
+assert.equal(sanitize("/?work=games&q=Alexandria#p/lastthread"), "/?work=games&q=Alexandria#p/lastthread");
 assert.equal(sanitize("https://evil.test/?work=games#project-lastthread"), null);
 assert.equal(sanitize("/?work=games#project-evil"), null);
 console.log("gallery-location checks passed");

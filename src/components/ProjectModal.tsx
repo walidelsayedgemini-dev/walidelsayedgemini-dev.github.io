@@ -9,6 +9,9 @@ import { caseStudies } from "../data/case-studies";
 import { LANG_COLORS, fmtBytes } from "../data/github";
 import { asset, fmtDay, GithubIcon, usePrefersReduced } from "../lib/util";
 import { useDialogFocus } from "../lib/dialog";
+import { CaseOverview, StudyNextSteps } from "./CaseReading";
+import { buildGalleryUrl, parseGalleryLocation, isGalleryProjectId } from "../lib/gallery-location";
+import "../../public/case-reading.css";
 import { CaseStudy } from "./CaseStudy";
 import { SOFT_EASE } from "../lib/motion-profile";
 
@@ -18,7 +21,13 @@ export function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }
   const d = projectData(p);
   const dialogRef = useRef<HTMLDivElement>(null);
   const items = highlights[p.id] ?? [];
-  const hasCaseStudy = Boolean(caseStudies[p.id]);
+  const study = caseStudies[p.id];
+  const hasCaseStudy = Boolean(study);
+  const gallery = parseGalleryLocation();
+  const context = new URLSearchParams();
+  if (gallery.filter !== "all") context.set("work", gallery.filter);
+  if (gallery.query) context.set("q", gallery.query);
+  const returnHref = buildGalleryUrl({ lang, filter: gallery.filter, query: gallery.query, includeQuery: true, anchorId: isGalleryProjectId(p.id) ? p.id : null });
   useDialogFocus(dialogRef, onClose);
 
   const total = Object.values(d.languages).reduce((a, b) => a + b, 0) || 1;
@@ -48,17 +57,17 @@ export function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }
           <X size={18} />
         </button>
 
-        <div className="pm-media">
+        {!study && <div className="pm-media">
           <img src={asset(p.cover)} alt="" width={1280} height={800} />
           <span className="pm-cap">{pick(p.kind)}</span>
-        </div>
+        </div>}
 
         <div className="pm-body">
           <div className="card-kind">{pick(p.kind)}</div>
           <h3>{pick(p.name)}</h3>
-          <p className="pm-desc">{pick(p.desc)}</p>
+          {study && p.live ? <CaseOverview lang={lang} reading={study.reading} live={p.live} /> : <p className="pm-desc">{pick(p.desc)}</p>}
           <div className="pm-actions">
-            {p.live && (
+            {p.live && !study && (
               <a className="btn primary" href={p.live} target="_blank" rel="noreferrer">
                 {t("work.live")} <ArrowUpRight size={16} />
               </a>
@@ -125,6 +134,7 @@ export function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }
             ))}
           </div>
 
+          {study && <StudyNextSteps lang={lang} id={p.id} reading={study.reading} context={context} returnHref={returnHref} />}
         </div>
       </motion.div>
     </motion.div>,

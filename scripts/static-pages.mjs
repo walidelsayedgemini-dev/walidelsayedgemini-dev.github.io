@@ -1,3 +1,4 @@
+import { renderResponsiveImageViewer, imageViewerScriptTag } from "./image-viewer.mjs";
 const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, (char) => ({
   "&": "&amp;",
   "<": "&lt;",
@@ -239,15 +240,21 @@ function storyBody(site, project, lang, study, data, assetPrefix) {
   const publicSource = !project.private && project.repositoryUrl
     ? `<a class="story-button story-button-quiet" href="${escapeHtml(project.repositoryUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels.source)} <span aria-hidden="true">↗</span></a>`
     : "";
-  const live = project.live
-    ? `<a class="story-button" href="${escapeHtml(project.live)}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels.demo)} <span aria-hidden="true">↗</span></a>`
-    : "";
   const otherLang = isAr ? "en" : "ar";
   const otherLangText = isAr ? "English" : "العربية";
   const storyCss = prefixAsset(base, "story.css");
   const logo = prefixAsset(base, "walid-logo.svg");
   const features = project.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join("");
   const decisionFigure = study.decisionFigure;
+  const viewer = renderResponsiveImageViewer({
+    desktopSrc: prefixAsset(base, decisionFigure.src), mobileSrc: prefixAsset(base, project.shotM),
+    alt: langValue(decisionFigure.sharedAlt, lang), caption: langValue(decisionFigure.sharedCaption, lang), title: name,
+    desktopLabel: isAr ? "كمبيوتر" : "Desktop", mobileLabel: isAr ? "موبايل" : "Mobile", modeLabel: isAr ? "منظور الصورة" : "Screenshot view",
+    desktopLinkLabel: isAr ? "افتح لقطة الكمبيوتر" : "Open desktop screenshot", mobileLinkLabel: isAr ? "افتح لقطة الموبايل" : "Open mobile screenshot",
+    zoomLabel: isAr ? "كبّر اللقطة" : "Enlarge screenshot", closeLabel: isAr ? "اقفل الصورة" : "Close image",
+    zoomInLabel: isAr ? "تكبير" : "Zoom in", zoomOutLabel: isAr ? "تصغير" : "Zoom out", resetLabel: isAr ? "الحجم الأصلي" : "Reset zoom",
+    className: "story-product-screen",
+  });
   return `<!doctype html>
 <html lang="${lang}" dir="${isAr ? "rtl" : "ltr"}">
   <head>
@@ -256,6 +263,9 @@ function storyBody(site, project, lang, study, data, assetPrefix) {
     <meta name="theme-color" content="#0b0e13">
     <link rel="icon" type="image/svg+xml" href="${escapeHtml(prefixAsset(base, "favicon.svg"))}">
     <link rel="stylesheet" href="${escapeHtml(storyCss)}">
+    <link rel="stylesheet" href="${escapeHtml(prefixAsset(base, "case-reading.css"))}">
+    <link rel="stylesheet" href="${escapeHtml(prefixAsset(base, "image-viewer.css"))}">
+    ${imageViewerScriptTag(base)}
     <script defer src="/gallery-return.js"></script>
     <meta name="static-story-page" content="true">
     __STORY_HEAD__
@@ -273,21 +283,21 @@ function storyBody(site, project, lang, study, data, assetPrefix) {
       <section class="story-hero" aria-labelledby="story-title">
         <div class="story-heading"><p class="story-eyebrow">${escapeHtml(langValue(project.kind, lang))} · ${escapeHtml(isAr ? "دراسة حالة" : "Case study")}</p>
           <h1 id="story-title">${escapeHtml(name)}</h1>
-          <p class="story-lead">${escapeHtml(langValue(project.desc, lang))}</p>
+          ${data.overviewHtml}
           <p class="story-role"><strong>${escapeHtml(labels.role)}:</strong> ${escapeHtml(role)}</p>
-          <div class="story-actions">${live}${publicSource}</div>
+          ${publicSource ? `<div class="story-actions">${publicSource}</div>` : ""}
           <ul class="story-tags" aria-label="${escapeHtml(isAr ? "التقنيات المستخدمة" : "Technologies used")}">${features}</ul>
         </div>
         <figure class="story-cover"><img src="${escapeHtml(cover)}" width="1280" height="800" alt="${escapeHtml(`${name} — ${isAr ? "غلاف المشروع" : "project cover"}`)}" fetchpriority="high"></figure>
       </section>
+      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">${escapeHtml(labels.decisions)}</h2><div class="story-decision-grid">${viewer}<ol class="story-decision-list">${decisions}</ol></div></section>
       <section class="story-section" aria-labelledby="challenge-title"><h2 id="challenge-title">${escapeHtml(labels.challenge)}</h2><p>${escapeHtml(langValue(study.challenge, lang))}</p></section>
       <section class="story-section" aria-labelledby="approach-title"><h2 id="approach-title">${escapeHtml(labels.approach)}</h2><ol class="story-approach">${approach}</ol></section>
-      <section class="story-section story-decisions" aria-labelledby="decisions-title"><h2 id="decisions-title">${escapeHtml(labels.decisions)}</h2><div class="story-decision-grid"><figure class="story-decision-figure"><img src="${escapeHtml(prefixAsset(base, decisionFigure.src))}" width="1100" height="656" alt="${escapeHtml(langValue(decisionFigure.alt, lang))}" loading="lazy"><figcaption>${escapeHtml(langValue(decisionFigure.caption, lang))}${project.shotM ? `<a class="case-shot-link" href="${escapeHtml(prefixAsset(base, project.shotM))}" target="_blank" rel="noreferrer">${lang === "ar" ? "افتح لقطة الموبايل" : "View the mobile screenshot"}</a>` : ""}</figcaption></figure><ol class="story-decision-list">${decisions}</ol></div></section>
       <section class="story-section story-outcome" aria-labelledby="outcome-title"><h2 id="outcome-title">${escapeHtml(labels.outcome)}</h2><p>${escapeHtml(langValue(study.outcome, lang))}</p></section>
       <section class="story-section" aria-labelledby="evidence-title"><h2 id="evidence-title">${escapeHtml(labels.evidence)}</h2><ul class="story-evidence">${evidence}</ul></section>
       ${projectHighlights ? `<section class="story-section" aria-labelledby="features-title"><h2 id="features-title">${escapeHtml(isAr ? "مزايا وحقائق من المشروع" : "Project features & facts")}</h2><ul class="story-approach">${projectHighlights}</ul></section>` : ""}
       ${preview ? `<section class="story-section" aria-labelledby="video-title"><h2 id="video-title">${escapeHtml(labels.video)}</h2><p>${escapeHtml(isAr ? "معاينة صامتة من المنتج. التشغيل باختيارك." : "Silent product footage. Play when you choose.")}</p><video controls preload="none" playsinline poster="${escapeHtml(cover)}" width="800" height="500" aria-label="${escapeHtml(`${name} — ${labels.video}`)}"><source src="${escapeHtml(prefixAsset(base, preview))}" type="video/mp4"><track kind="captions" src="${escapeHtml(prefixAsset(base, `tours/${project.id}-ar.vtt`))}" srclang="ar" label="العربية"${isAr ? " default" : ""}><track kind="captions" src="${escapeHtml(prefixAsset(base, `tours/${project.id}-en.vtt`))}" srclang="en" label="English"${!isAr ? " default" : ""}>${escapeHtml(isAr ? "المتصفح لا يدعم تشغيل الفيديو." : "Your browser does not support video playback.")}</video>${tourText}</section>` : ""}
-      <nav class="story-footer-nav" aria-label="${escapeHtml(isAr ? "روابط الصفحة" : "Page links")}"><a href="${escapeHtml(galleryReturn)}" data-gallery-return>← ${escapeHtml(labels.back)}</a><a href="${projectPath(project.id, otherLang)}" data-story-language="${otherLang}" lang="${otherLang}" hreflang="${otherLang}">${escapeHtml(labels.switch)}</a></nav>
+      ${data.nextStepsHtml}
     </main>
     <footer class="story-footer"><a href="${escapeHtml(galleryReturn)}" data-gallery-return aria-label="${escapeHtml(labels.home)}"><img src="${escapeHtml(logo)}" width="30" height="30" alt=""> Walid Sayed</a><span>${escapeHtml(site.location)}</span></footer>
   </body>

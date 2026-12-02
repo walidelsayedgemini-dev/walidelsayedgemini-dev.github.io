@@ -1,0 +1,46 @@
+{
+  "baseline": "PR #7; source ed1a087, Pages build b394df6",
+  "method": "Same local production harness and Chromium, three cold contexts per revision, 390 × 844, 4× emulated CPU slowdown, Full motion, English. Search entails typing journal with 24 ms between keys; the measurement includes typing until the correct result, not isolated render latency. These short runs are not field telemetry.",
+  "median": {
+    "searchInputToCorrectResultsMs": {
+      "before": 209.8,
+      "after": 194
+    },
+    "projectClickToDialogMs": {
+      "before": 251.8,
+      "after": 320.9
+    },
+    "scrollLongTaskCount": {
+      "before": 3,
+      "after": 3
+    },
+    "scrollLongTaskTotalMs": {
+      "before": 216,
+      "after": 207
+    },
+    "scrollMaxFrameGapMs": {
+      "before": 216.6,
+      "after": 200
+    },
+    "scrollFrameCount": {
+      "before": 43,
+      "after": 39
+    }
+  },
+  "correctness": {
+    "dialogUsableAllRuns": true,
+    "searchCorrectAllRuns": true,
+    "noOverflowAllRuns": true,
+    "noHydrationFailuresAllRuns": true,
+    "noRuntimeErrorsAllRuns": true
+  },
+  "failedRequests": 0,
+  "searchTimingContract": "Results update on input. Only the history write is delayed by 220 ms. Immediate copy uses the current query and selected filter.",
+  "verified": [
+    "Arabic 360px and English 1190px static stories: only the displayed screenshot was requested before interaction. Device switch, zoom, Escape and focus restoration passed.",
+    "390px modal: first Escape closes enlarged image only, then Escape closes project. Both original images and links remain accessible on JS-disabled static stories.",
+    "Across all three mapped projects, contact links opened the editable existing brief (web/mobile/game), left description blank and made no CAPTCHA or submission request. Invalid intent did not open the editor.",
+    "Native and modal same-card returns, immediate search/clipboard, delayed Work interaction, translated routes and blocked-storage navigation tested.",
+    "Clear or go Back before the URL debounce expires, switch language immediately after typing, and reach the form summary within the mobile viewport."
+  ]
+}

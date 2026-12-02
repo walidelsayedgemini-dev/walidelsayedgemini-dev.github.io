@@ -1,3 +1,5 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -58,6 +60,7 @@ try {
       facebookUrl: gh.social.find((url) => url.includes("facebook")) || SITE_PROFILE.facebookUrl,
     },
   };
+  const { CaseOverview, StudyNextSteps } = await server.ssrLoadModule("/src/components/CaseReading.tsx");
   const stories = storiesModule.caseStudies;
   if (!storiesModule.caseStudyPath || typeof storiesModule.caseStudyPath !== "function") {
     throw new Error("src/data/case-studies.ts must export caseStudyPath(id, lang).");
@@ -88,7 +91,12 @@ try {
       const route = storiesModule.caseStudyPath(id, lang);
       const expected = projectPath(id, lang);
       if (route !== expected) throw new Error(`caseStudyPath(${id}, ${lang}) returned ${route}, expected ${expected}.`);
-      const html = renderStoryDocument(site, project, lang, study, data, relativeBaseFor(route));
+      const props = { lang, reading: study.reading };
+      const storyData = { ...data,
+        overviewHtml: renderToStaticMarkup(createElement(CaseOverview, { ...props, live: project.live })),
+        nextStepsHtml: renderToStaticMarkup(createElement(StudyNextSteps, { ...props, id, returnHref: `${lang === "ar" ? "/ar/" : "/"}#project-${id}` })),
+      };
+      const html = renderStoryDocument(site, project, lang, study, storyData, relativeBaseFor(route));
       const output = routeOutput(route);
       await mkdir(path.dirname(output), { recursive: true });
       await writeFile(output, html);

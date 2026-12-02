@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, type ComponentType } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { motion } from "framer-motion";
 import { Check, Copy, Mail } from "lucide-react";
 import { useI18n } from "../i18n";
@@ -9,9 +9,17 @@ import { withModuleFallback } from "../lib/optional-module";
 import { CvDownloads } from "./CvDownloads";
 import { asset, GithubIcon, FacebookIcon, scrollToId, stableCurrentYear, useSoftTilt } from "../lib/util";
 import { copyText } from "../lib/clipboard";
+import {
+  CONTACT_BRIEF_INTENT_EVENT,
+  parseContactBriefIntent,
+  parseContactBriefIntentEvent,
+  type ContactBriefIntent,
+} from "../lib/contact-intent";
 import "./about-contact.css";
 
-function BriefFallback() {
+type ProjectBriefProps = { intent?: ContactBriefIntent | null };
+
+function BriefFallback(_props: ProjectBriefProps) {
   const { lang } = useI18n();
   return (
     <p className="contact-brief__fallback">
@@ -23,7 +31,7 @@ function BriefFallback() {
 }
 
 const LazyProjectBrief = lazy(() =>
-  withModuleFallback<ComponentType>(
+  withModuleFallback<ComponentType<ProjectBriefProps>>(
     () => import("./ProjectBrief").then(({ ProjectBrief }) => ({ default: ProjectBrief })),
     BriefFallback,
   ),
@@ -91,6 +99,44 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
   const [copyFailed, setCopyFailed] = useState(false);
   const [briefOpen, setBriefOpen] = useState(false);
   const [briefRequested, setBriefRequested] = useState(false);
+  const [briefIntent, setBriefIntent] = useState<ContactBriefIntent | null>(null);
+  const briefSummaryRef = useRef<HTMLElement | null>(null);
+  const handledLocationRef = useRef("");
+  const applyBriefIntent = useCallback((intent: ContactBriefIntent) => {
+    setBriefIntent((current) => current?.key === intent.key ? current : intent);
+    setBriefRequested(true);
+    setBriefOpen(true);
+    requestAnimationFrame(() => {
+      const summary = briefSummaryRef.current;
+      if (!summary) return;
+      summary.focus({ preventScroll: true });
+      const rect = summary.getBoundingClientRect();
+      if (rect.top < 72 || rect.bottom > window.innerHeight) summary.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  }, []);
+  useEffect(() => {
+    const receiveLocationIntent = () => {
+      const intent = parseContactBriefIntent();
+      if (!intent) { handledLocationRef.current = ""; return; }
+      const locationKey = `${location.pathname}${location.search}${location.hash}`;
+      if (handledLocationRef.current === locationKey) return;
+      handledLocationRef.current = locationKey;
+      applyBriefIntent(intent);
+    };
+    const receiveEventIntent = (event: Event) => {
+      const intent = parseContactBriefIntentEvent(event);
+      if (intent) applyBriefIntent(intent);
+    };
+    receiveLocationIntent();
+    window.addEventListener("hashchange", receiveLocationIntent);
+    window.addEventListener("popstate", receiveLocationIntent);
+    window.addEventListener(CONTACT_BRIEF_INTENT_EVENT, receiveEventIntent);
+    return () => {
+      window.removeEventListener("hashchange", receiveLocationIntent);
+      window.removeEventListener("popstate", receiveLocationIntent);
+      window.removeEventListener(CONTACT_BRIEF_INTENT_EVENT, receiveEventIntent);
+    };
+  }, [applyBriefIntent]);
   const copy = async () => {
     const copied = await copyText(EMAIL);
     setCopyFailed(!copied);
@@ -152,8 +198,11 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
           <div className="contact-resources">
             <CvDownloads />
             <details
+              id="project-brief"
               className="contact-brief"
+              data-brief-intent={briefIntent?.key}
               dir={lang === "ar" ? "rtl" : "ltr"}
+              open={briefOpen}
               onToggle={(event) => {
                 const open = event.currentTarget.open;
                 setBriefOpen(open);
@@ -167,12 +216,17 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
                 </span>
                 <span className="contact-brief__marker" aria-hidden="true" />
               </summary>
+              {briefIntent && (
+                <p className="contact-brief__intent-status" role="status" aria-live="polite">
+                  {lang === "ar" ? "فُتح ملخص المشروع. يمكنك تعديل التفاصيل قبل الإرسال." : "The project brief is open. You can edit every detail before sending."}
+                </p>
+              )}
               {!briefRequested ? (
                 <BriefFallback />
               ) : (
                 <div hidden={!briefOpen}>
                   <Suspense fallback={<BriefFallback />}>
-                    <LazyProjectBrief />
+                    <LazyProjectBrief intent={briefIntent} />
                   </Suspense>
                 </div>
               )}

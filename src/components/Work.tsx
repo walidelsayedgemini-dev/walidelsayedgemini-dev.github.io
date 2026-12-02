@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Link2, RotateCcw, Search, X } from "lucide-react";
 import { useI18n, type Bi } from "../i18n";
@@ -116,7 +116,14 @@ const summaries: Partial<Record<string, { outcome: Bi; role?: Bi }>> = {
 };
 
 function ProjectImage({ p }: { p: Project }) {
-  return <img className="gallery-shot" src={asset(p.shot ?? p.cover)} alt="" width={p.shot ? 1100 : 1280} height={p.shot ? 656 : 800} loading="lazy" decoding="async" />;
+  const desktop = asset(p.shot ?? p.cover);
+  const mobile = p.shotM ? asset(p.shotM) : undefined;
+  return (
+    <picture className="gallery-picture">
+      {mobile && <source media="(max-width: 760px)" srcSet={mobile} width="300" height="649" />}
+      <img className="gallery-shot" src={desktop} alt="" width={p.shot ? 1100 : 1280} height={p.shot ? 656 : 800} loading="lazy" decoding="async" />
+    </picture>
+  );
 }
 
 function ProjectSource({ p }: { p: Project }) {
@@ -136,7 +143,7 @@ function storyHref(id: string, lang: "en" | "ar", filter: WorkFilter, query: str
   return `${base}${search ? `?${search}` : ""}`;
 }
 
-function Card({ p, i, onOpen, galleryReturn, storyLink, onStoryOpen }: { p: Project; i: number; onOpen: () => void; galleryReturn: string; storyLink: string; onStoryOpen: () => void }) {
+function Card({ p, i, onOpen, galleryReturn, storyLink, onStoryOpen }: { p: Project; i: number; onOpen: () => void; galleryReturn: string; storyLink: string; onStoryOpen: (event: ReactMouseEvent<HTMLAnchorElement>) => void }) {
   const { t, pick, lang } = useI18n();
   const summary = summaries[p.id];
   return (
@@ -162,7 +169,7 @@ function Card({ p, i, onOpen, galleryReturn, storyLink, onStoryOpen }: { p: Proj
   );
 }
 
-function Case({ p, i, onOpen, galleryReturn, storyLink, onStoryOpen }: { p: Project; i: number; onOpen: () => void; galleryReturn: string; storyLink: string; onStoryOpen: () => void }) {
+function Case({ p, i, onOpen, galleryReturn, storyLink, onStoryOpen }: { p: Project; i: number; onOpen: () => void; galleryReturn: string; storyLink: string; onStoryOpen: (event: ReactMouseEvent<HTMLAnchorElement>) => void }) {
   const { t, pick, lang } = useI18n();
   const summary = summaries[p.id];
   const role = summary?.role ?? p.role;
@@ -202,6 +209,14 @@ export function Work() {
   const [query, setQuery] = useState("");
   const [shareStatus, setShareStatus] = useState<ShareStatus>("idle");
   const projectIndex = useMemo(indexProjects, []);
+  const filterRef = useRef<WorkFilter>("all");
+  const queryRef = useRef("");
+  const openIdRef = useRef<GalleryProjectId | null>(null);
+  const searchTimerRef = useRef<number | null>(null);
+  const searchRevisionRef = useRef(0);
+  const searchHistoryDirtyRef = useRef(false);
+  const restoreRevisionRef = useRef(0);
+  const restoreScrollTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!openId || Panel || loadFailed) return;
@@ -241,62 +256,115 @@ export function Work() {
     else history.replaceState(state, "", href);
   };
 
+  const cancelSearchHistory = () => {
+    searchRevisionRef.current += 1;
+    if (searchTimerRef.current !== null) {
+      window.clearTimeout(searchTimerRef.current);
+      searchTimerRef.current = null;
+    }
+  };
+
+  const flushSearchHistory = () => {
+    if (!searchHistoryDirtyRef.current) return;
+    cancelSearchHistory();
+    searchHistoryDirtyRef.current = false;
+    writeGalleryHistory(filterRef.current, queryRef.current, null, "replace");
+  };
+
+  const scheduleSearchHistory = (nextQuery: string) => {
+    const cleanQuery = nextQuery.slice(0, 120);
+    queryRef.current = cleanQuery;
+    openIdRef.current = null;
+    setQuery(cleanQuery);
+    setOpenId(null);
+    searchHistoryDirtyRef.current = true;
+    cancelSearchHistory();
+    const revision = searchRevisionRef.current;
+    searchTimerRef.current = window.setTimeout(() => {
+      if (revision !== searchRevisionRef.current || !searchHistoryDirtyRef.current) return;
+      searchTimerRef.current = null;
+      searchHistoryDirtyRef.current = false;
+      writeGalleryHistory(filterRef.current, queryRef.current, null, "replace");
+    }, 220);
+  };
+
   const openProject = (id: string, mode: "push" | "replace" = "push") => {
     if (!isGalleryProjectId(id)) return;
+    flushSearchHistory();
     const nextId = id as GalleryProjectId;
     const current = parseGalleryLocation();
-    if (current.modalId === nextId) { setOpenId(nextId); return; }
-    const currentState = historyGallery();
-    writeGalleryHistory(currentState?.filter ?? current.filter, currentState?.query ?? current.query, nextId, mode, null, mode === "push");
+    if (current.modalId === nextId) { openIdRef.current = nextId; setOpenId(nextId); return; }
+    writeGalleryHistory(filterRef.current, queryRef.current, nextId, mode, null, mode === "push");
+    openIdRef.current = nextId;
     setOpenId(nextId);
   };
 
   const closeProject = () => {
-    if (!openId) return;
+    flushSearchHistory();
+    const currentOpenId = openIdRef.current;
+    if (!currentOpenId) return;
     const current = parseGalleryLocation();
     const state = historyGallery();
-    if (current.modalId === openId && state?.openId === openId && state.modalEntry) {
+    if (current.modalId === currentOpenId && state?.openId === currentOpenId && state.modalEntry) {
       history.back();
       return;
     }
-    writeGalleryHistory(filter, query, null, "replace");
+    writeGalleryHistory(filterRef.current, queryRef.current, null, "replace");
+    openIdRef.current = null;
     setOpenId(null);
   };
 
   const updateDiscovery = (nextFilter: WorkFilter, nextQuery: string, mode: "push" | "replace") => {
+    flushSearchHistory();
     const cleanQuery = nextQuery.slice(0, 120);
-    if (nextFilter === filter && cleanQuery === query && !openId) return;
+    if (nextFilter === filterRef.current && cleanQuery === queryRef.current && !openIdRef.current) return;
     writeGalleryHistory(nextFilter, cleanQuery, null, mode);
+    filterRef.current = nextFilter;
+    queryRef.current = cleanQuery;
+    openIdRef.current = null;
     setFilter(nextFilter);
     setQuery(cleanQuery);
     setOpenId(null);
   };
 
+  const onSearchChange = (nextQuery: string) => scheduleSearchHistory(nextQuery);
   const resetDiscovery = () => updateDiscovery("all", "", "push");
-  const shareHref = buildGalleryUrl({ lang, filter, query, includeQuery: true, workHash: true });
-  const shareUrl = typeof window === "undefined" || !window.location?.origin ? shareHref : `${window.location.origin}${shareHref}`;
+  const shareHref = buildGalleryUrl({ lang, filter: filterRef.current, query: queryRef.current, includeQuery: true, workHash: true });
   const copyShare = async () => {
-    const copied = await copyText(shareUrl);
+    flushSearchHistory();
+    const current = parseGalleryLocation();
+    const latestHref = buildGalleryUrl({ lang: current.lang, filter: filterRef.current, query: queryRef.current, includeQuery: true, workHash: true });
+    const latestUrl = typeof window === "undefined" || !window.location?.origin ? latestHref : `${window.location.origin}${latestHref}`;
+    const copied = await copyText(latestUrl);
     setShareStatus(copied ? "copied" : "failed");
     window.setTimeout(() => setShareStatus("idle"), 4500);
   };
-  const galleryReturn = (id: GalleryProjectId) => buildGalleryUrl({ lang, filter, query, includeQuery: true, anchorId: id, workHash: true });
-  const storyLink = (id: string) => storyHref(id, lang, filter, query);
-  const rememberStory = (id: GalleryProjectId) => {
+  const galleryReturn = (id: GalleryProjectId) => buildGalleryUrl({ lang, filter: filterRef.current, query: queryRef.current, includeQuery: true, anchorId: id, workHash: true });
+  const storyLink = (id: string) => storyHref(id, lang, filterRef.current, queryRef.current);
+  const rememberStory = (id: GalleryProjectId, event: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    flushSearchHistory();
     const parsed = parseGalleryLocation();
-    const currentState = historyGallery();
-    const nextFilter = currentState?.filter ?? filter;
-    const nextQuery = currentState?.query ?? query;
-    const href = buildGalleryUrl({ lang: parsed.lang, filter: nextFilter, query: nextQuery, includeQuery: true, anchorId: id, workHash: true });
-    history.replaceState({ ...(history.state as GalleryHistory | null), gallery: { filter: nextFilter, query: nextQuery, openId: null, modalEntry: false } }, "", href);
+    const href = buildGalleryUrl({ lang: parsed.lang, filter: filterRef.current, query: queryRef.current, includeQuery: true, anchorId: id, workHash: true });
+    history.replaceState({ ...(history.state as GalleryHistory | null), gallery: { filter: filterRef.current, query: queryRef.current, openId: null, modalEntry: false } }, "", href);
   };
   const initialRestore = useRef(true);
 
   useEffect(() => {
     const restore = () => {
+      cancelSearchHistory();
+      searchHistoryDirtyRef.current = false;
+      restoreRevisionRef.current += 1;
+      if (restoreScrollTimerRef.current !== null) {
+        window.clearTimeout(restoreScrollTimerRef.current);
+        restoreScrollTimerRef.current = null;
+      }
       const parsed = parseGalleryLocation();
       const stored = historyGallery();
-      const restoredQuery = parsed.query || stored?.query || "";
+      const restoredQuery = parsed.query;
+      filterRef.current = parsed.filter;
+      queryRef.current = restoredQuery;
+      openIdRef.current = parsed.modalId;
       setFilter(parsed.filter);
       setQuery(restoredQuery);
       setOpenId(parsed.modalId);
@@ -304,30 +372,55 @@ export function Work() {
       const nextState: GalleryHistory = { ...(history.state as GalleryHistory | null), gallery: { filter: parsed.filter, query: restoredQuery, openId: parsed.modalId, modalEntry } };
       history.replaceState(nextState, "", location.href);
       initialRestore.current = false;
-      window.setTimeout(() => {
+      const revision = restoreRevisionRef.current;
+      restoreScrollTimerRef.current = window.setTimeout(() => {
+        if (revision !== restoreRevisionRef.current) return;
+        restoreScrollTimerRef.current = null;
         if (parsed.anchorId) document.getElementById(`project-${parsed.anchorId}`)?.scrollIntoView({ block: "center" });
         else if (parsed.modalId) document.getElementById("work")?.scrollIntoView();
       }, 40);
     };
     restore();
-    const onPopState = restore;
+    // Some browsers send both events for a native fragment traversal. Only
+    // restore twice when two different gallery destinations were selected.
+    let lastPopHref = "";
+    const onPopState = () => { lastPopHref = location.href; restore(); };
+    const onHashChange = () => {
+      const { anchorId, modalId, isWorkHash } = parseGalleryLocation();
+      if (location.href !== lastPopHref && (anchorId || modalId || isWorkHash || openIdRef.current)) restore();
+      lastPopHref = "";
+    };
     const onProjectOpen = (event: Event) => {
       const id = (event as CustomEvent<string>).detail;
       if (id) openProject(id);
     };
     const onLanguage = () => {
+      flushSearchHistory();
       const parsed = parseGalleryLocation();
-      const currentState = historyGallery();
-      const restoredQuery = parsed.query || currentState?.query || "";
+      const restoredQuery = parsed.query;
+      filterRef.current = parsed.filter;
+      queryRef.current = restoredQuery;
+      openIdRef.current = parsed.modalId;
+      setFilter(parsed.filter);
+      setQuery(restoredQuery);
+      setOpenId(parsed.modalId);
       history.replaceState({ ...(history.state as GalleryHistory | null), gallery: { filter: parsed.filter, query: restoredQuery, openId: parsed.modalId, modalEntry: false } }, "", location.href);
     };
+    const onPageHide = () => flushSearchHistory();
     window.addEventListener("popstate", onPopState);
+    window.addEventListener("hashchange", onHashChange);
     window.addEventListener("open-project", onProjectOpen);
     window.addEventListener("languagechange", onLanguage);
+    window.addEventListener("pagehide", onPageHide);
     return () => {
+      cancelSearchHistory();
+      restoreRevisionRef.current += 1;
+      if (restoreScrollTimerRef.current !== null) window.clearTimeout(restoreScrollTimerRef.current);
       window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("hashchange", onHashChange);
       window.removeEventListener("open-project", onProjectOpen);
       window.removeEventListener("languagechange", onLanguage);
+      window.removeEventListener("pagehide", onPageHide);
     };
     // The gallery is mounted once by the deferred island; popstate restores current URL state.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -342,7 +435,7 @@ export function Work() {
       </div>
       {!discoveryActive && (
         <div className="wrap cases work-spotlight">
-          <Case p={featured[0]} i={projects.findIndex((project) => project.id === featured[0].id)} onOpen={() => openProject(featured[0].id)} galleryReturn={galleryReturn(featured[0].id as GalleryProjectId)} storyLink={storyLink(featured[0].id)} onStoryOpen={() => rememberStory(featured[0].id as GalleryProjectId)} />
+          <Case p={featured[0]} i={projects.findIndex((project) => project.id === featured[0].id)} onOpen={() => openProject(featured[0].id)} galleryReturn={galleryReturn(featured[0].id as GalleryProjectId)} storyLink={storyLink(featured[0].id)} onStoryOpen={(event) => rememberStory(featured[0].id as GalleryProjectId, event)} />
         </div>
       )}
       <div className="wrap work-discovery" id="work-discovery" dir={lang === "ar" ? "rtl" : "ltr"}>
@@ -353,12 +446,12 @@ export function Work() {
             <input
               type="search"
               value={query}
-              onChange={(event) => updateDiscovery(filter, event.target.value, "replace")}
+              onChange={(event) => onSearchChange(event.currentTarget.value)}
               placeholder={pick(workCopy.searchPlaceholder)}
               aria-label={pick(workCopy.searchLabel)}
             />
             {query.length > 0 && (
-              <button className="work-discovery__clear" type="button" onClick={() => updateDiscovery(filter, "", "replace")} aria-label={pick(workCopy.clearSearch)}>
+              <button className="work-discovery__clear" type="button" onClick={() => onSearchChange("")} aria-label={pick(workCopy.clearSearch)}>
                 <X aria-hidden="true" />
               </button>
             )}
@@ -381,7 +474,7 @@ export function Work() {
               type="button"
               aria-pressed={filter === option.key}
               aria-label={`${pick(option.label)} (${num(filterCounts[option.key])})`}
-              onClick={() => updateDiscovery(option.key, query, "push")}
+              onClick={() => updateDiscovery(option.key, queryRef.current, "push")}
             >
               <span>{pick(option.label)}</span>
               <span className="work-discovery__count" aria-hidden="true">{num(filterCounts[option.key])}</span>
@@ -400,7 +493,7 @@ export function Work() {
           {matchingProjects.length > 0 ? (
             <div className="work-grid">
               {matchingProjects.map(({ p, index }) => (
-                <Card key={p.id} p={p} i={index} onOpen={() => openProject(p.id)} galleryReturn={galleryReturn(p.id as GalleryProjectId)} storyLink={storyLink(p.id)} onStoryOpen={() => rememberStory(p.id as GalleryProjectId)} />
+                <Card key={p.id} p={p} i={index} onOpen={() => openProject(p.id)} galleryReturn={galleryReturn(p.id as GalleryProjectId)} storyLink={storyLink(p.id)} onStoryOpen={(event) => rememberStory(p.id as GalleryProjectId, event)} />
               ))}
             </div>
           ) : (
@@ -418,7 +511,7 @@ export function Work() {
         <>
           <div className="wrap cases">
             {featured.slice(1).map((p) => (
-              <Case key={p.id} p={p} i={projects.findIndex((project) => project.id === p.id)} onOpen={() => openProject(p.id)} galleryReturn={galleryReturn(p.id as GalleryProjectId)} storyLink={storyLink(p.id)} onStoryOpen={() => rememberStory(p.id as GalleryProjectId)} />
+              <Case key={p.id} p={p} i={projects.findIndex((project) => project.id === p.id)} onOpen={() => openProject(p.id)} galleryReturn={galleryReturn(p.id as GalleryProjectId)} storyLink={storyLink(p.id)} onStoryOpen={(event) => rememberStory(p.id as GalleryProjectId, event)} />
             ))}
           </div>
           <div className="wrap">
@@ -428,7 +521,7 @@ export function Work() {
             </div>
             <div className="work-grid">
               {others.map((p) => (
-                <Card key={p.id} p={p} i={projects.findIndex((project) => project.id === p.id)} onOpen={() => openProject(p.id)} galleryReturn={galleryReturn(p.id as GalleryProjectId)} storyLink={storyLink(p.id)} onStoryOpen={() => rememberStory(p.id as GalleryProjectId)} />
+                <Card key={p.id} p={p} i={projects.findIndex((project) => project.id === p.id)} onOpen={() => openProject(p.id)} galleryReturn={galleryReturn(p.id as GalleryProjectId)} storyLink={storyLink(p.id)} onStoryOpen={(event) => rememberStory(p.id as GalleryProjectId, event)} />
               ))}
             </div>
           </div>

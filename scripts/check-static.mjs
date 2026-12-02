@@ -56,6 +56,7 @@ for (const route of routes) {
     assert.doesNotMatch(html, /<html\b[^>]*>\s*>/i, `extra closing bracket in html element for ${route}`);
     assert.match(html, /<div id="root" data-ssr-lang="(?:en|ar)"[^>]*>[\s\S]*?<h1\b/i, `home body is not inside #root for ${route}`);
     assert.match(html, /id="work"[\s\S]*?id="project-linkme"[\s\S]*?id="experience"[\s\S]*?id="about"[\s\S]*?id="stack"[\s\S]*?id="stats"[\s\S]*?id="contact"/i, `home React sections missing for ${route}`);
+    assert(html.includes('id="project-brief"'), `native contact form anchor missing for ${route}`);
     const storyPrefix = route === "/ar/" ? "/ar/projects/" : "/projects/";
     assert.ok(featuredIds.some((id) => html.includes(`href="${storyPrefix}${id}/"`)), `home story links missing for ${route}`);
   } else {
@@ -72,10 +73,21 @@ for (const route of routes) {
     }
     assert.ok(html.includes(`${origin}/img/cover-${route.split("/").filter(Boolean).at(-1)}.webp`), `project-specific OG cover missing for ${route}`);
     const projectId = route.split("/").filter(Boolean).at(-1);
-    const back = `${route.startsWith("/ar/") ? "/ar/" : "/"}#project-${projectId}`;
+    const home = route.startsWith("/ar/") ? "/ar/" : "/";
+    const back = `${home}#project-${projectId}`;
+    const titleAt = html.indexOf('id="story-title"'), summaryAt = html.indexOf('class="study-overview"'), detailAt = html.indexOf('id="challenge-title"');
+    assert(titleAt >= 0 && titleAt < summaryAt && summaryAt < detailAt, `summary must immediately follow title, before implementation in ${route}`);
+    const summary = html.slice(summaryAt, detailAt);
+    assert.equal((summary.match(/<dt>/g) ?? []).length, 3, `what / why / try in ${route}`);
+    assert.match(summary, /class="study-action" href="https:\/\//, `must link to real product in ${route}`);
+    const next = html.slice(html.indexOf('class="study-next"'), html.indexOf('</main>'));
+    assert(next.includes(`href="${home}?brief=${projectId}#project-brief"`) && next.includes(`href="${back}"`), `contact intent and exact-card return in ${route}`);
+    await access(path.join(dist, "case-reading.css"));
     assert(html.includes(`href="${back}" data-gallery-return`), `same-project return link missing for ${route}`);
     assert.match(html, /<section[^>]+aria-labelledby="decisions-title"/, `missing editorial rationale for ${route}`);
-    assert.match(html, /<figure class="story-decision-figure">[\s\S]*?<figcaption>/, `real decision screenshot and caption missing for ${route}`);
+    assert.match(html, /<figure[^>]+data-image-viewer[^>]*>[\s\S]*?<picture>[\s\S]*?<source[^>]+shotm-[\s\S]*?<img[^>]+shot-[\s\S]*?<figcaption\b/, `responsive product image and actual caption missing for ${route}`);
+    assert(html.includes(`shotm-${projectId}.webp`) && html.includes(`shot-${projectId}.webp`));
+    await Promise.all(["image-viewer.css", "image-viewer.js"].map(name => access(path.join(dist, name))));
     assert.equal((html.match(/<script defer src="\/gallery-return\.js"><\/script>/g) ?? []).length, 1);
     await access(path.join(dist, "gallery-return.js"));
     const other = route.startsWith("/ar/") ? route.replace("/ar/", "/") : `/ar${route}`;
