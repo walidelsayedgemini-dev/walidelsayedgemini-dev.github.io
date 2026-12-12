@@ -121,7 +121,7 @@ const Card = memo(function Card({ p, i, onOpen, galleryReturn, storyLink, onStor
       </div>
       <div className="card-body">
         <div className="card-kind">{pick(p.kind)}</div>
-        <h3>{pick(p.name)}</h3>
+        <h3 className="notranslate" translate="no">{pick(p.name)}</h3>
         <p>{pick(summary?.outcome ?? p.desc)}</p>
         <div className="card-foot"><div className="card-links">
           {p.live && <a className="lnk main" href={p.live} target="_blank" rel="noreferrer">{t("work.live")} <ArrowUpRight /></a>}
@@ -147,7 +147,7 @@ function Case({ p, i, onOpen, galleryReturn, storyLink, onStoryOpen }: { p: Proj
       </button>
       <div className="case-body">
         <div className="case-top mono"><span>{String(i + 1).padStart(2, "0")}</span><i /><span>{pick(p.kind)}</span></div>
-        <h3>{pick(p.name)}</h3>
+        <h3 className="notranslate" translate="no">{pick(p.name)}</h3>
         <p className="case-desc">{pick(summary?.outcome ?? p.desc)}</p>
         {role && <dl className="case-facts"><div><dt>{t("work.role")}</dt><dd>{pick(role)}</dd></div></dl>}
         <div className="case-cta">

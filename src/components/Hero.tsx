@@ -50,9 +50,9 @@ function navChapterFor(id: string) {
 function Logo() {
   const { effectiveMode } = useMotionPreference();
   return (
-    <a href="#work" className="logo" onClick={(e) => (e.preventDefault(), scrollToId("work"))} aria-label="Walid Sayed">
+    <a href="#work" className="logo notranslate" translate="no" lang="en" dir="ltr" onClick={(e) => (e.preventDefault(), scrollToId("work"))} aria-label="Walid Sayed">
       <Mark size={32} animate={effectiveMode === "full"} id="nav" />
-      <span>walid.sayed</span>
+      <span className="notranslate" translate="no" lang="en" dir="ltr">walid.sayed</span>
     </a>
   );
 }
@@ -147,6 +147,10 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
     else visit();
   };
 
+  const switchLanguage = () => {
+    setMenu(false);
+    setLang(lang === "en" ? "ar" : "en");
+  };
   const languageLabel = lang === "en" ? "Switch to Arabic" : "التبديل إلى الإنجليزية";
   const appearanceLabel = t("nav.theme");
   const soundLabel = t("nav.sound");
@@ -180,9 +184,9 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
             {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
           </button>
         </div>
-        <button className="chip-btn nav-language" onClick={() => setLang(lang === "en" ? "ar" : "en")} aria-label={languageLabel} title={languageLabel}>
+        <button className="chip-btn nav-language notranslate" translate="no" onClick={switchLanguage} aria-label={languageLabel} title={languageLabel}>
           <Languages size={14} />
-          <span>{lang === "en" ? "عربي" : "EN"}</span>
+          <span lang={lang === "en" ? "ar" : "en"} dir={lang === "en" ? "rtl" : "ltr"}>{lang === "en" ? "عربي" : "EN"}</span>
         </button>
         <button ref={burger} className="chip-btn burger" onClick={() => setMenu((m) => !m)} aria-label={lang === "ar" ? "القائمة" : "Menu"} aria-expanded={menu} aria-controls="mobile-navigation">
           {menu ? <X size={16} /> : <Menu size={16} />}
@@ -218,8 +222,8 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
           <section className="sheet-preferences" aria-labelledby="mobile-preferences-title">
             <h2 id="mobile-preferences-title">{lang === "ar" ? "التفضيلات" : "Preferences"}</h2>
             <div className="sheet-preference-grid">
-              <button className="sheet-action" onClick={() => setLang(lang === "en" ? "ar" : "en")} aria-label={languageLabel}>
-                <Languages size={15} /> <span>{lang === "en" ? "عربي" : "EN"}</span>
+              <button className="sheet-action notranslate" translate="no" onClick={switchLanguage} aria-label={languageLabel}>
+                <Languages size={15} /> <span lang={lang === "en" ? "ar" : "en"} dir={lang === "en" ? "rtl" : "ltr"}>{lang === "en" ? "عربي" : "EN"}</span>
               </button>
               <button className="sheet-action" onClick={toggleTheme} aria-label={appearanceLabel} aria-pressed={theme === "light"}>
                 {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />} <span>{appearanceLabel}</span>
@@ -295,8 +299,8 @@ export function Hero({ ready }: { ready: boolean }) {
           >
             <span className="dot-live" /> <span>{t("hero.kicker")}</span>
           </motion.div>
-          <h1 className="name" aria-label={`${t("hero.first")} ${t("hero.last")}`} key={lang}>
-            <span className="row">{ready && <Split text={t("hero.first")} delay={d} />}</span>
+          <h1 className="name notranslate" translate="no" lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} aria-label={`${t("hero.first")} ${t("hero.last")}`} key={lang}>
+            <span className="row">{ready && <Split text={t("hero.first")} delay={d} />}</span>{" "}
             <span className="row outline">{ready && <Split text={t("hero.last")} delay={d + 0.12} />}</span>
           </h1>
           <motion.div
@@ -358,7 +362,7 @@ export function Hero({ ready }: { ready: boolean }) {
             </text>
           </svg>
           <div className="frame">
-            <img src={asset("img/walid.webp")} alt="Walid Sayed" width={460} height={460} fetchPriority="high" />
+            <img src={asset("img/walid.webp")} alt="Walid Sayed" className="notranslate" translate="no" lang="en" width={460} height={460} fetchPriority="high" />
             <div className="tint" />
           </div>
           <div className="portrait-stars" aria-hidden="true"><i /><i /><i /></div>

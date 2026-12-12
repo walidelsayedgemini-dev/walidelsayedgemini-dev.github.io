@@ -138,7 +138,7 @@ function homeBody(site, lang, data, assetPrefix) {
   const cvDownloads = (data.cvTracks || []).map((track) => `<article><h3>${escapeHtml(langValue(track.label, lang))}</h3><p class="static-links">${["en", "ar"].map((cvLang) => `<a href="${escapeHtml(prefixAsset(assetPrefix, track.files[cvLang]))}" download lang="${cvLang}" aria-label="${escapeHtml(`${langValue(track.label, lang)} — ${cvLang === "ar" ? "PDF بالعربية" : "English PDF"}`)}">${cvLang === "ar" ? "PDF بالعربية" : "English PDF"}</a>`).join(" · ")}</p></article>`).join("");
   return `<a class="static-skip" href="#main">${escapeHtml(content.skip)}</a>
   <header class="static-header">
-    <a class="static-brand" href="${logoLink}" aria-label="${escapeHtml(content.brand)}"><img src="${escapeHtml(logo)}" width="42" height="42" alt=""><span>${escapeHtml(content.brand)}</span></a>
+    <a class="static-brand" href="${logoLink}" aria-label="${escapeHtml(content.brand)}"><img src="${escapeHtml(logo)}" width="42" height="42" alt=""><span class="notranslate" translate="no" lang="en" dir="ltr">${escapeHtml(content.brand)}</span></a>
     <nav aria-label="${isAr ? "التنقل الرئيسي" : "Main navigation"}">
       <a href="#work">${escapeHtml(content.work)}</a><a href="#skills">${escapeHtml(content.skills)}</a><a href="#about">${escapeHtml(content.about)}</a><a href="#contact">${escapeHtml(content.contact)}</a>
       <a class="static-language" href="${targetLang === "ar" ? "/ar/" : "/"}" lang="${targetLang}" hreflang="${targetLang}">${escapeHtml(content.switch)}</a>
@@ -157,7 +157,7 @@ function homeBody(site, lang, data, assetPrefix) {
     <section class="static-section static-about" id="about" aria-labelledby="about-title"><p class="static-kicker">${escapeHtml(content.about)}</p><h2 id="about-title">${escapeHtml(content.aboutTitle)}</h2><p>${escapeHtml(content.aboutText)}</p><p>${escapeHtml(profile.location || "Alexandria, Egypt")} · ${escapeHtml(profile.bio || "")}</p></section>
     <section class="static-section" id="contact" aria-labelledby="contact-title"><p class="static-kicker">${escapeHtml(content.contact)}</p><h2 id="contact-title">${escapeHtml(content.contactTitle)}</h2><p>${escapeHtml(content.contactText)}</p><p class="static-links"><a href="mailto:${escapeHtml(profile.email)}">${escapeHtml(profile.email)}</a> · <a href="${escapeHtml(profile.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a></p>${cvDownloads ? `<h3 id="cv-downloads">${isAr ? "سير ذاتية حسب التخصص" : "Role-focused CVs"}</h3><div class="static-cv-tracks">${cvDownloads}</div>` : ""}</section>
   </main>
-  <footer class="static-footer"><a href="#main">${escapeHtml(content.brand)}</a> · ${escapeHtml(profile.location || "Alexandria, Egypt")}</footer>`;
+  <footer class="static-footer"><a href="#main" class="notranslate" translate="no" lang="en" dir="ltr">${escapeHtml(content.brand)}</a> · ${escapeHtml(profile.location || "Alexandria, Egypt")}</footer>`;
 }
 
 function storyHead(site, project, lang, study) {
@@ -267,16 +267,16 @@ function storyBody(site, project, lang, study, data, assetPrefix) {
   <body class="story-page">
     <a class="story-skip" href="#story-main">${escapeHtml(isAr ? "انتقل إلى المحتوى" : "Skip to content")}</a>
     <header class="story-header">
-      <a class="story-brand" href="${escapeHtml(galleryReturn)}" data-gallery-return aria-label="${escapeHtml(labels.home)}"><img src="${escapeHtml(logo)}" width="40" height="40" alt=""><span>Walid Sayed</span></a>
+      <a class="story-brand" href="${escapeHtml(galleryReturn)}" data-gallery-return aria-label="${escapeHtml(labels.home)}"><img src="${escapeHtml(logo)}" width="40" height="40" alt=""><span class="notranslate" translate="no" lang="en" dir="ltr">Walid Sayed</span></a>
       <nav aria-label="${escapeHtml(isAr ? "التنقل الرئيسي" : "Main navigation")}">
         <a href="${escapeHtml(galleryReturn)}" data-gallery-return>${escapeHtml(labels.home)}</a>
-        <a href="${projectPath(project.id, otherLang)}" data-story-language="${otherLang}" lang="${otherLang}" hreflang="${otherLang}">${escapeHtml(otherLangText)}</a>
+        <a href="${projectPath(project.id, otherLang)}" data-story-language="${otherLang}" translate="no" class="notranslate" lang="${otherLang}" dir="${otherLang === "ar" ? "rtl" : "ltr"}" hreflang="${otherLang}">${escapeHtml(otherLangText)}</a>
       </nav>
     </header>
     <main id="story-main" class="story-main" tabindex="-1">
       <section class="story-hero" aria-labelledby="story-title">
         <div class="story-heading"><p class="story-eyebrow">${escapeHtml(langValue(project.kind, lang))} · ${escapeHtml(isAr ? "دراسة حالة" : "Case study")}</p>
-          <h1 id="story-title">${escapeHtml(name)}</h1>
+          <h1 id="story-title" translate="no" class="notranslate">${escapeHtml(name)}</h1>
           ${data.overviewHtml}
           <p class="story-role"><strong>${escapeHtml(labels.role)}:</strong> ${escapeHtml(role)}</p>
           ${publicSource ? `<div class="story-actions">${publicSource}</div>` : ""}
@@ -293,7 +293,7 @@ function storyBody(site, project, lang, study, data, assetPrefix) {
       ${preview ? `<section class="story-section" aria-labelledby="video-title"><h2 id="video-title">${escapeHtml(labels.video)}</h2><video controls preload="none" playsinline poster="${escapeHtml(cover)}" width="800" height="500" aria-label="${escapeHtml(`${name} — ${labels.video}`)}"><source src="${escapeHtml(prefixAsset(base, preview))}" type="video/mp4"><track kind="captions" src="${escapeHtml(prefixAsset(base, `tours/${project.id}-ar.vtt`))}" srclang="ar" label="العربية"${isAr ? " default" : ""}><track kind="captions" src="${escapeHtml(prefixAsset(base, `tours/${project.id}-en.vtt`))}" srclang="en" label="English"${!isAr ? " default" : ""}>${escapeHtml(isAr ? "المتصفح لا يدعم تشغيل الفيديو." : "Your browser does not support video playback.")}</video></section>` : ""}
       ${data.nextStepsHtml}
     </main>
-    <footer class="story-footer"><a href="${escapeHtml(galleryReturn)}" data-gallery-return aria-label="${escapeHtml(labels.home)}"><img src="${escapeHtml(logo)}" width="30" height="30" alt=""> Walid Sayed</a><span>${escapeHtml(site.location)}</span></footer>
+    <footer class="story-footer"><a href="${escapeHtml(galleryReturn)}" data-gallery-return aria-label="${escapeHtml(labels.home)}"><img src="${escapeHtml(logo)}" width="30" height="30" alt=""> <span class="notranslate" translate="no" lang="en" dir="ltr">Walid Sayed</span></a><span>${escapeHtml(site.location)}</span></footer>
   </body>
 </html>`;
 }

@@ -46,8 +46,8 @@ export function About() {
       <div className="wrap about-grid">
         <div className="about-photo" ref={tilt.ref} onPointerMove={tilt.move} onPointerLeave={tilt.reset}>
           <motion.div className="pic" style={tilt.style}>
-            <img src={asset("img/walid.webp")} alt={p.name} loading="lazy" width={460} height={460} />
-            <div className="coords ltr">WALID SAYED · ALEXANDRIA, EGYPT</div>
+            <img src={asset("img/walid.webp")} alt={p.name} className="notranslate" translate="no" lang="en" loading="lazy" width={460} height={460} />
+            <div className="coords ltr"><span className="notranslate" translate="no" lang="en">WALID SAYED</span> · ALEXANDRIA, EGYPT</div>
           </motion.div>
           <div className="facts">
             <div className="fact">
@@ -240,7 +240,7 @@ export function Contact({ onCopied }: { onCopied: () => void }) {
         <footer className="footer">
           <span className="foot-id">
             <Mark size={24} id="foot" />
-            <bdi className="ltr">© {stableCurrentYear()} Walid Sayed</bdi> · {t("foot.built")}
+            <bdi className="ltr notranslate" translate="no" lang="en">© {stableCurrentYear()} Walid Sayed</bdi> · {t("foot.built")}
           </span>
           <button onClick={() => scrollToId("top")}>{t("foot.top")}</button>
         </footer>

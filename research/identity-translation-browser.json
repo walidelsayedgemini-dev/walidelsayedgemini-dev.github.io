@@ -1,0 +1,62 @@
+{
+  "scope": "Chromium local UI; extension behavior simulated, actual Chrome Translate not exercised",
+  "results": [
+    {
+      "width": 1454,
+      "lang": "en",
+      "reducedMotion": "no-preference",
+      "name": "WALID SAYED",
+      "nativeToggle": "passed",
+      "runtimeErrors": []
+    },
+    {
+      "width": 390,
+      "lang": "ar",
+      "reducedMotion": "no-preference",
+      "name": "وليد سيد",
+      "nativeToggle": "passed",
+      "runtimeErrors": []
+    },
+    {
+      "width": 1454,
+      "lang": "ar",
+      "reducedMotion": "reduce",
+      "name": "وليد سيد",
+      "nativeToggle": "passed",
+      "runtimeErrors": []
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "reducedMotion": "reduce",
+      "name": "WALID SAYED",
+      "nativeToggle": "passed",
+      "runtimeErrors": []
+    },
+    {
+      "scenario": "simulated translator DOM replacement, then native Arabic",
+      "island": "services",
+      "state": "ssr",
+      "rewrittenNodes": 65,
+      "runtimeErrors": []
+    },
+    {
+      "scenario": "native language retains search/card context",
+      "storageBlocked": false,
+      "preferredLanguage": "ar",
+      "nativeLanguage": "en",
+      "runtimeErrors": []
+    },
+    {
+      "scenario": "native language retains search/card context",
+      "storageBlocked": true,
+      "preferredLanguage": "en",
+      "nativeLanguage": "ar",
+      "runtimeErrors": []
+    }
+  ],
+  "noJavaScript": [
+    "en",
+    "ar"
+  ]
+}
