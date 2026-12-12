@@ -1,0 +1,19 @@
+{
+  "scope": "Local Chromium DOM simulation honoring translate=no, not actual Chrome Translate",
+  "beforeCanonicalNavigation": {
+    "nativeCasesPassed": [
+      "1454 EN Full",
+      "390 AR Full",
+      "1454 AR reduced",
+      "390 EN reduced"
+    ],
+    "simulatedTranslationThenSwitch": {
+      "unhydratedIsland": "services",
+      "observedPageErrors": [
+        "React hydration mismatch #418"
+      ],
+      "foreignTextRecovered": true
+    }
+  },
+  "decision": "Use canonical localized navigation for native language selection; preserve query/hash and stored preference."
+}

@@ -131,6 +131,7 @@ for (const lang of ["AR", "EN"]) {
 }
 
 await import("./check-story-language.mjs");
+await import("./check-identity.mjs");
 
 const manifest = JSON.parse(await readFile(path.join(dist, "manus-routes.json"), "utf8"));
 assert.equal(manifest.routes.length, 8, "manifest route count mismatch");

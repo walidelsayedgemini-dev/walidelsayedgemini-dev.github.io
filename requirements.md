@@ -8,3 +8,5 @@ The Arabic and English routes present the same projects and evidence, with nativ
 - Each full study includes a user-initiated silent preview with Arabic and English captions, followed by the existing editable enquiry and exact-card return links. Recording drafts are editorial source files only. Visiting a study or opening an enquiry must not send a message.
 
 Switching the language of a study keeps the current reading section and gallery context. At phone widths, each stack group shows two representative tools, with accessible native disclosure of the rest. Desktop retains the full stack.
+
+Personal/brand names and the native language picker must not be machine-translated into broken mixed-script text. Keep the hero name readable as two complete localized words, accessible to screen readers and copy, while preserving the original entrance animation and RTL/LTR. Protect only the identity and language controls, not the whole page. Choosing a native home language loads canonical localized HTML, preserving query and section hash rather than reconciling externally translated DOM.

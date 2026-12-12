@@ -84,7 +84,7 @@ export function ProjectModal({ p, onClose, getReturnFocus, storyHref, onStoryOpe
 
         <div className="quick-look-body">
           <div className="card-kind">{pick(p.kind)}</div>
-          <h2 id={`project-modal-title-${p.id}`}>{pick(p.name)}</h2>
+          <h2 id={`project-modal-title-${p.id}`} className="notranslate" translate="no">{pick(p.name)}</h2>
 
           {featured ? (
             <p className="quick-look-role"><span>{t("work.role")}:</span> {pick(p.role!)}</p>

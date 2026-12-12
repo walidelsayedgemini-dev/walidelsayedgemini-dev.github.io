@@ -238,21 +238,15 @@ export function I18nProvider({ children, initialLang: initial, syncDocument = tr
   }, [syncDocument]);
 
   const setLang = useCallback((l: Lang) => {
-    setLangState(l);
-    document.documentElement.lang = l;
-    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
-    try {
-      const url = new URL(location.href);
-      url.pathname = l === "ar" ? "/ar/" : "/";
-      url.searchParams.delete("lang");
-      history.replaceState(history.state, "", `${url.pathname}${url.search}${url.hash}`);
-    } catch { /* Keep the in-page language switch available if history is restricted. */ }
     try {
       localStorage.setItem("lang", l);
-    } catch {
-      /* ignore */
-    }
-    window.dispatchEvent(new Event("languagechange"));
+    } catch { /* Language navigation does not require storage. */ }
+    // Load canonical localized HTML rather than reconcile a tree that a browser
+    // translator may have rewritten. Keep the visitor's query and section hash.
+    const url = new URL(location.href);
+    url.pathname = l === "ar" ? "/ar/" : "/";
+    url.searchParams.delete("lang");
+    location.assign(`${url.pathname}${url.search}${url.hash}`);
   }, []);
 
   const locale = lang === "ar" ? "ar-EG" : "en-US";

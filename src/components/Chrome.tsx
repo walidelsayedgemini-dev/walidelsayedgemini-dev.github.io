@@ -43,7 +43,7 @@ export function Boot({ onDone, onExit }: { onDone: () => void; onExit?: () => vo
       <div className="boot-halo" />
       <div className="boot-stack">
         <Mark size={120} animate id="boot" />
-        <motion.div className="boot-name" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.15, ease: SOFT_EASE }}>
+        <motion.div className="boot-name notranslate" translate="no" lang="en" dir="ltr" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.15, ease: SOFT_EASE }}>
           WALID SAYED
         </motion.div>
         <motion.div className="boot-sub" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: 0.28 }}>
