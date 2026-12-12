@@ -1,0 +1,109 @@
+{
+  "tested": "2026-12-12",
+  "baseline": {
+    "source": "299c476d64b5d4876f4bedcbdd3155968b43bd17",
+    "built": "314d9a0b3823b3e86476d0ba39f251b1139f26d8"
+  },
+  "method": "Local production builds served by the same test harness: Chromium, English, 390x844 viewport, 4x CPU throttling, Full motion, 3 independent runs per condition. Search timing follows opening/dismissing the dialog. Medians are indicative, not a field metric or a per-device guarantee.",
+  "featuredLinkMe": {
+    "before": {
+      "runs": 3,
+      "medians": {
+        "scrollDurationMs": 1403,
+        "scrollFrameCount": 64,
+        "scrollMaxFrameGapMs": 100.1,
+        "scrollLongTaskCount": 1,
+        "scrollLongTaskTotalMs": 62,
+        "scrollY": 1820,
+        "projectClickToDialogMs": 444.2,
+        "searchInputToCorrectResultsMs": 164.9
+      },
+      "correctness": {
+        "dialogUsableAllRuns": true,
+        "searchCorrectAllRuns": true,
+        "noOverflowAllRuns": true,
+        "noHydrationFailuresAllRuns": true,
+        "noRuntimeErrorsAllRuns": true
+      }
+    },
+    "after": {
+      "runs": 3,
+      "medians": {
+        "scrollDurationMs": 1403.2,
+        "scrollFrameCount": 45,
+        "scrollMaxFrameGapMs": 266.7,
+        "scrollLongTaskCount": 1,
+        "scrollLongTaskTotalMs": 142,
+        "scrollY": 1820,
+        "projectClickToDialogMs": 376.3,
+        "searchInputToCorrectResultsMs": 182.7
+      },
+      "correctness": {
+        "dialogUsableAllRuns": true,
+        "searchCorrectAllRuns": true,
+        "noOverflowAllRuns": true,
+        "noHydrationFailuresAllRuns": true,
+        "noRuntimeErrorsAllRuns": true
+      }
+    }
+  },
+  "firstNonfeaturedCard": {
+    "before": {
+      "runs": 3,
+      "medians": {
+        "scrollDurationMs": 1401.1,
+        "scrollFrameCount": 46,
+        "scrollMaxFrameGapMs": 200,
+        "scrollLongTaskCount": 4,
+        "scrollLongTaskTotalMs": 262,
+        "scrollY": 1820,
+        "projectClickToDialogMs": 243,
+        "searchInputToCorrectResultsMs": 147.6
+      },
+      "correctness": {
+        "dialogUsableAllRuns": true,
+        "searchCorrectAllRuns": true,
+        "noOverflowAllRuns": true,
+        "noHydrationFailuresAllRuns": true,
+        "noRuntimeErrorsAllRuns": true
+      }
+    },
+    "after": {
+      "runs": 3,
+      "medians": {
+        "scrollDurationMs": 1414.3,
+        "scrollFrameCount": 62,
+        "scrollMaxFrameGapMs": 133.4,
+        "scrollLongTaskCount": 1,
+        "scrollLongTaskTotalMs": 79,
+        "scrollY": 1820,
+        "projectClickToDialogMs": 182.3,
+        "searchInputToCorrectResultsMs": 241.1
+      },
+      "correctness": {
+        "dialogUsableAllRuns": true,
+        "searchCorrectAllRuns": true,
+        "noOverflowAllRuns": true,
+        "noHydrationFailuresAllRuns": true,
+        "noRuntimeErrorsAllRuns": true
+      }
+    }
+  },
+  "lazyDialogJavaScriptOnly": {
+    "before": {
+      "filename": "ProjectModal-D5O-dVth.js",
+      "rawBytes": 25219,
+      "gzipBytes": 9669
+    },
+    "after": {
+      "filename": "ProjectModal-BlaMWcp9.js",
+      "rawBytes": 3598,
+      "gzipBytes": 1520
+    },
+    "note": "Single lazy ProjectModal JS file, excluding shared dependencies, stylesheets and images; not total page weight."
+  },
+  "interactionCoverage": [
+    "Arabic / 390 px, English / 1280 px: one screenshot, both actions visible, keyboard trap and restore, exact filtered history return, evidence fragments, all six PDF mappings and direct access without JavaScript.",
+    "All six localized studies keep a manual video with two caption tracks followed immediately by contextual contact and gallery links. Source draft packs are absent from the build."
+  ]
+}

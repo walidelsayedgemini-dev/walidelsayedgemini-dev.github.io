@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 import react from "@vitejs/plugin-react";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { featuredIds, projectPath, renderHomeDocument, renderStoryDocument, renderStoryShell } from "./scripts/static-pages.mjs";
 
 const isAssetOrInternal = (pathname: string) => /\.[^/]+$/.test(pathname) || ["/@", "/src/", "/node_modules/", "/__", "/manus-storage/", "/api/"].some((prefix) => pathname.startsWith(prefix));
@@ -83,8 +85,12 @@ const staticSeoRoutes = (): Plugin => ({
           const previewModule = highlightModule.previews;
           data.previews = previewModule;
           data.highlights = highlightModule.highlights;
-          const toursModule = await server.ssrLoadModule("/src/data/project-stories.ts");
-          data.tours = toursModule.projectStories;
+          const { CaseOverview, StudyNextSteps } = await server.ssrLoadModule("/src/components/CaseReading.tsx");
+          const props = { lang, reading: study.reading };
+          data.overviewHtml = renderToStaticMarkup(createElement(CaseOverview, { ...props, live: project.live }));
+          data.nextStepsHtml = renderToStaticMarkup(createElement(StudyNextSteps, {
+            ...props, id, returnHref: `${lang === "ar" ? "/ar/" : "/"}#project-${id}`,
+          }));
           html = renderStoryDocument(site, project, lang, study, data, "/");
         }
         response.statusCode = 200;

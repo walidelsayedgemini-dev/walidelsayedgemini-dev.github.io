@@ -75,7 +75,7 @@ try {
       assert.equal(cvPaths.size, 6, "All six bilingual CV downloads remain available");
       assert.match(contact, /mailto:/);
       assert.equal((contact.match(/href="mailto:/g) ?? []).length, 1);
-      assert.match(contact, /<details class="contact-brief"[^>]*><summary/);
+      assert.match(contact, /<details\b(?=[^>]*\bid="project-brief")(?=[^>]*\bclass="contact-brief")[^>]*><summary/);
       assert(!contact.includes('id="project-brief-type"'), "Do not load the form until requested");
       assert.match(contact, /class="footer-preferences"/);
       assert(!contact.includes('type="password"'));

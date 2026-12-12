@@ -80,6 +80,10 @@ for (const route of routes) {
     const summary = html.slice(summaryAt, detailAt);
     assert.equal((summary.match(/<dt>/g) ?? []).length, 3, `what / why / try in ${route}`);
     assert.match(summary, /class="study-action" href="https:\/\//, `must link to real product in ${route}`);
+    assert.match(html, /<\/video>\s*<\/section>\s*<nav class="study-next"/, `video must lead directly to the next step for ${route}`);
+    assert.doesNotMatch(html, /project-scripts-|story-script|tour-script|draft to record|مسوّدة|نص تعليق جاهز/, `recording material leaked to visitors on ${route}`);
+    assert.doesNotMatch(html, /<video[^>]+autoplay/i);
+    for (const cc of ["ar", "en"]) assert(html.includes(`tours/${projectId}-${cc}.vtt`), `missing ${cc} video captions on ${route}`);
     const next = html.slice(html.indexOf('class="study-next"'), html.indexOf('</main>'));
     assert(next.includes(`href="${home}?brief=${projectId}#project-brief"`) && next.includes(`href="${back}"`), `contact intent and exact-card return in ${route}`);
     await access(path.join(dist, "case-reading.css"));
@@ -93,6 +97,32 @@ for (const route of routes) {
     const other = route.startsWith("/ar/") ? route.replace("/ar/", "/") : `/ar${route}`;
     assert.match(html, new RegExp(`href="${other.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`), `cross-language story route missing for ${route}`);
   }
+}
+
+// A proof row must lead to real, localized evidence, even without JavaScript.
+for (const home of ["/", "/ar/"]) {
+  const proof = valueOf(pages.get(home), /<section id="proof"[^>]*>([\s\S]*?)<\/section>/, `proof section on ${home}`);
+  const rows = [...proof.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
+  assert.equal(rows.length, 3);
+  const expected = new Map([["linkme", "approach-title"], ["firdaws", "decisions-title"], ["lastthread", "evidence-title"]]);
+  for (const [, row] of rows) {
+    assert.match(row, /<h3>[^<]+<\/h3>/);
+    assert.match(row, /<p>[^<]+<\/p>/);
+    const href = valueOf(row, /<a\b[^>]* href="([^"]+)"/, `evidence link on ${home}`);
+    const target = new URL(href, origin);
+    const id = target.pathname.split("/").filter(Boolean).at(-1);
+    assert.equal(href, `${home}projects/${id}/#${expected.get(id)}`);
+    assert(expected.delete(id));
+    assert(pages.get(target.pathname)?.includes(`id="${target.hash.slice(1)}"`), `missing evidence target ${href}`);
+  }
+  assert.equal(expected.size, 0);
+}
+
+// Keep editorial recording materials in source; the deployed site needs only captions.
+for (const lang of ["AR", "EN"]) {
+  const file = `project-scripts-${lang}.md`;
+  await access(path.join(root, "docs", "recording", file));
+  await assert.rejects(access(path.join(dist, "tours", file)), { code: "ENOENT" });
 }
 
 const manifest = JSON.parse(await readFile(path.join(dist, "manus-routes.json"), "utf8"));

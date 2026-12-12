@@ -1,65 +1,84 @@
-import { ArrowUpRight, Code2, Layers, Play } from "lucide-react";
-import { useI18n } from "../i18n";
-import { gh } from "../data/github";
-import { featured, projects, projectData } from "../data/projects";
-import { caseStudies } from "../data/case-studies";
+import { ArrowUpRight } from "lucide-react";
+import { useI18n, type Bi } from "../i18n";
+import { implementationEvidence, caseStudyPath } from "../data/project-evidence";
 import "./proof.css";
+
+type ProofRow = {
+  number: string;
+  skill: Bi;
+  implementation: Bi;
+  project: string;
+  anchor: "approach-title" | "decisions-title" | "evidence-title";
+  linkLabel: Bi;
+};
+
+/** Each row points to an implementation detail already published in its static study. */
+const proofRows: ProofRow[] = [
+  {
+    number: "01",
+    skill: { en: "Full-stack product delivery", ar: "تسليم منتج Full-stack" },
+    implementation: implementationEvidence.linkme,
+    project: "linkme",
+    anchor: "approach-title",
+    linkLabel: { en: "Read Link Me implementation", ar: "اقرأ تنفيذ Link Me" },
+  },
+  {
+    number: "02",
+    skill: { en: "Native Android integration", ar: "تكامل أندرويد الأصلي" },
+    implementation: implementationEvidence.firdaws,
+    project: "firdaws",
+    anchor: "decisions-title",
+    linkLabel: { en: "Read Firdaws Kotlin adhan decision", ar: "اقرأ قرار Kotlin وتنبيهات أذان الفردوس" },
+  },
+  {
+    number: "03",
+    skill: { en: "Offline-first game delivery", ar: "تسليم لعبة تعمل دون خادم" },
+    implementation: implementationEvidence.lastthread,
+    project: "lastthread",
+    anchor: "evidence-title",
+    linkLabel: { en: "Read The Last Thread evidence", ar: "اقرأ دلائل الخيط الأخير" },
+  },
+];
 
 export function Proof() {
   const { lang, pick } = useI18n();
   const ar = lang === "ar";
-  const publicProjects = projects.filter((project) => !projectData(project).private);
-  const platforms = featured.filter((project) => project.id === "firdaws" || project.id === "lastthread");
-  const storyPath = (id: string) => `${ar ? "/ar" : ""}/projects/${id}/`;
 
   return (
     <section id="proof" className="proof" aria-labelledby="proof-title">
       <div className="wrap">
         <div className="kicker">{ar ? "الدليل في الشغل" : "Evidence of work"}</div>
-        <h2 className="h2" id="proof-title">{ar ? "مش بس كلام. جرّب بنفسك." : "Less promise. More proof."}</h2>
-        <p className="lead">{ar ? "تجارب منشورة، كود عام حيث يتاح، وتفاصيل تنفيذ تقدر ترجع لها." : "Live products, public code where available, and implementation details you can inspect."}</p>
-        <div className="proof-deliveries" aria-label={ar ? "نتائج تسليم موثّقة من المشاريع" : "Documented project deliverables"}>
-          {featured.map((project) => (
-            <article key={project.id}>
-              <h3>{pick(project.name)}</h3>
-              <p>{pick(caseStudies[project.id].outcome)}</p>
-              <a href={storyPath(project.id)}>{ar ? "التنفيذ والأدلة" : "Implementation & evidence"} <ArrowUpRight size={14} aria-hidden="true" /></a>
+        <h2 className="h2" id="proof-title">{ar ? "مهارة، تنفيذ، ودليل تقدر تراجعه." : "Skill, implementation, evidence."}</h2>
+        <p className="lead">
+          {ar
+            ? "ثلاثة أمثلة محددة من مشاريع منشورة، وكل رابط يفتح الجزء المطابق في دراسة الحالة الأصلية."
+            : "Three specific examples from shipped projects, each linked to the matching section of its native case study."}
+        </p>
+
+        <div className="proof-table" role="list" aria-label={ar ? "قائمة أدلة تنفيذ موثّقة" : "Verified implementation evidence"}>
+          <div className="proof-table-head" aria-hidden="true">
+            <span>{ar ? "المهارة" : "Skill"}</span>
+            <span>{ar ? "تنفيذ يمكن التحقق منه" : "Verifiable implementation"}</span>
+            <span>{ar ? "الدليل" : "Evidence"}</span>
+          </div>
+          {proofRows.map((row) => (
+            <article className="proof-row" role="listitem" key={row.project}>
+              <div className="proof-skill">
+                <span className="proof-number" aria-hidden="true">{row.number}</span>
+                <h3>{pick(row.skill)}</h3>
+              </div>
+              <p>{pick(row.implementation)}</p>
+              <a
+                className="proof-evidence-link"
+                href={`${caseStudyPath(row.project, lang)}#${row.anchor}`}
+                aria-label={pick(row.linkLabel)}
+              >
+                <span>{pick(row.linkLabel)}</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
             </article>
           ))}
         </div>
-        <div className="proof-grid">
-          <article className="proof-item">
-            <Play className="proof-icon" size={22} aria-hidden="true" />
-            <h3>{ar ? "جرّب المنتج" : "Try the product"}</h3>
-            <p>{ar ? "افتح النسخ المنشورة للمشاريع الأساسية وشوف التجربة بنفسك." : "Open the public versions of the selected projects and explore the experience."}</p>
-            <ul>
-              {featured.filter((project) => project.live).map((project) => (
-                <li key={project.id}><a href={project.live} target="_blank" rel="noreferrer">{pick(project.name)}<span className="proof-link-label">{ar ? "تجربة مباشرة" : "Live demo"} <ArrowUpRight size={14} aria-hidden="true" /></span></a></li>
-              ))}
-            </ul>
-          </article>
-          <article className="proof-item">
-            <Code2 className="proof-icon" size={22} aria-hidden="true" />
-            <h3>{ar ? "راجع الكود المتاح" : "Inspect the open code"}</h3>
-            <p>{ar ? "روابط للمستودعات العامة فقط. المشاريع الخاصة تفضل خاصة، ويمكن مناقشة تنفيذها عند التواصل." : "Only public repositories are linked. Private projects stay private; their implementation can be discussed directly."}</p>
-            <ul>
-              {publicProjects.map((project) => (
-                <li key={project.id}><a href={projectData(project).url} target="_blank" rel="noreferrer">{pick(project.name)}<span className="proof-link-label">GitHub <ArrowUpRight size={14} aria-hidden="true" /></span></a></li>
-              ))}
-            </ul>
-          </article>
-          <article className="proof-item">
-            <Layers className="proof-icon" size={22} aria-hidden="true" />
-            <h3>{ar ? "شوف قرارات التنفيذ" : "Follow the engineering"}</h3>
-            <p>{ar ? "من Flutter وخدمات Kotlin إلى لعبة متصفح وتغليف أندرويد: كل اختيار له سياق واضح في دراسة الحالة." : "From Flutter and native Kotlin services to browser gameplay and Android packaging: see the context behind each choice."}</p>
-            <ul>
-              {platforms.map((project) => (
-                <li key={project.id}><a href={storyPath(project.id)}><span>{pick(project.name)}<small>{project.platform && pick(project.platform)}</small></span><ArrowUpRight size={15} aria-hidden="true" /></a></li>
-              ))}
-            </ul>
-          </article>
-        </div>
-        <p className="proof-source">{ar ? "بيانات المستودعات من النسخة المحفوظة بتاريخ " : "Repository facts from the saved snapshot dated "}<time dateTime={gh.generatedAt}>{new Date(gh.generatedAt).toLocaleDateString(ar ? "ar-EG" : "en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })}</time>. {ar ? "الروابط تتيح لك فحص المصدر والتجربة؛ ليست شهادات عملاء أو قياسات أثر تجاري." : "Links let you inspect the source and experience; they are not customer endorsements or business-impact measurements."}</p>
       </div>
     </section>
   );

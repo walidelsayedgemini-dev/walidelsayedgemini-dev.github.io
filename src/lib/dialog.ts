@@ -7,9 +7,11 @@ let savedInert = false;
 const lenis = () => (window as unknown as { __lenis?: { stop(): void; start(): void } }).__lenis;
 
 /** Contain focus, including overlapping exit/enter animations between two dialogs. */
-export function useDialogFocus(root: RefObject<HTMLElement | null>, onClose: () => void) {
+export function useDialogFocus(root: RefObject<HTMLElement | null>, onClose: () => void, getReturnFocus?: () => HTMLElement | null) {
   const close = useRef(onClose);
   close.current = onClose;
+  const returnFocus = useRef(getReturnFocus);
+  returnFocus.current = getReturnFocus;
   useEffect(() => {
     const dialog = root.current;
     if (!dialog) return;
@@ -46,8 +48,15 @@ export function useDialogFocus(root: RefObject<HTMLElement | null>, onClose: () 
       if (savedPage) savedPage.inert = savedInert;
       savedPage = null;
       lenis()?.start();
-      if (previous?.isConnected && !previous.closest("[inert]")) previous.focus({ preventScroll: true });
-      else document.querySelector<HTMLElement>(".nav button, .nav a")?.focus({ preventScroll: true });
+      const target = returnFocus.current?.() ?? previous;
+      const focusTarget = target?.isConnected && !target.closest("[inert]")
+        ? target : document.querySelector<HTMLElement>(".nav button, .nav a");
+      focusTarget?.focus({ preventScroll: true });
+      // A native history traversal may move focus to body just after cleanup.
+      if (returnFocus.current) requestAnimationFrame(() => {
+        if (!stack.length && document.activeElement === document.body && focusTarget?.isConnected)
+          focusTarget.focus({ preventScroll: true });
+      });
     };
   }, [root]);
 }

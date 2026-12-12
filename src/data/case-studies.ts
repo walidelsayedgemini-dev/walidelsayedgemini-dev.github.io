@@ -1,3 +1,4 @@
+import { implementationEvidence } from "./project-evidence";
 import type { Bi } from "../i18n";
 
 export interface DesignDecision {
@@ -37,10 +38,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
       ar: "تصميم منتج ويب لتعلّم الإنجليزية للمصريين يجمع التعلّم الموجّه وممارسة النطق والاستمرار في الدراسة ضمن تجربة واحدة متماسكة.",
     },
     approach: [
-      {
-        en: "Built the platform with React 19 and TypeScript, using tRPC, Drizzle and Express across its application stack.",
-        ar: "بُنيت المنصة باستخدام React 19 وTypeScript، مع tRPC وDrizzle وExpress ضمن بنية التطبيق.",
-      },
+      implementationEvidence.linkme,
       {
         en: "Combined two cartoon mentors with an AI pronunciation lab that returns a 0–100% score and instant feedback, alongside streaks, XP and badges.",
         ar: "تجمع المنصة مرشدين كرتونيين مع معمل نطق بالذكاء الاصطناعي يعرض درجة من ٠ إلى ١٠٠٪ وملاحظات فورية، إلى جانب سلاسل الالتزام ونقاط الخبرة والأوسمة.",
@@ -174,10 +172,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
       },
       {
         label: { en: "Android alarms", ar: "تنبيهات أندرويد" },
-        detail: {
-          en: "Adhan alarms run through native Kotlin services on Android.",
-          ar: "تعمل تنبيهات الأذان عبر خدمات Kotlin أصلية على أندرويد.",
-        },
+        detail: implementationEvidence.firdaws,
       },
     ],
   },
@@ -256,15 +251,10 @@ export const caseStudies: Record<string, CaseStudyData> = {
       },
       {
         label: { en: "Offline story and Android build", ar: "قصة دون خادم وبناء أندرويد" },
-        detail: {
-          en: "Story, saves and hints work without a server; Capacitor packages the game as an Android APK.",
-          ar: "تعمل القصة والحفظ والتلميحات دون خادم؛ ويغلّف Capacitor اللعبة كنسخة APK لأندرويد.",
-        },
+        detail: implementationEvidence.lastthread,
       },
     ],
   },
 };
 
-export function caseStudyPath(id: string, lang: "en" | "ar" = "en") {
-  return lang === "ar" ? `/ar/projects/${id}/` : `/projects/${id}/`;
-}
+export { caseStudyPath } from "./project-evidence";

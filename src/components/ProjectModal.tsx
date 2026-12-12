@@ -1,140 +1,110 @@
-import { useRef } from "react";
+import { useRef, type MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Lock, X } from "lucide-react";
 import { useI18n } from "../i18n";
 import { projectData, type Project } from "../data/projects";
-import { highlights } from "../data/highlights";
-import { caseStudies } from "../data/case-studies";
-import { LANG_COLORS, fmtBytes } from "../data/github";
-import { asset, fmtDay, GithubIcon, usePrefersReduced } from "../lib/util";
+import { asset, usePrefersReduced } from "../lib/util";
 import { useDialogFocus } from "../lib/dialog";
-import { CaseOverview, StudyNextSteps } from "./CaseReading";
-import { buildGalleryUrl, parseGalleryLocation, isGalleryProjectId } from "../lib/gallery-location";
-import "../../public/case-reading.css";
-import { CaseStudy } from "./CaseStudy";
+import "./project-modal.css";
 import { SOFT_EASE } from "../lib/motion-profile";
 
-export function ProjectModal({ p, onClose }: { p: Project; onClose: () => void }) {
-  const { t, pick, lang, num } = useI18n();
-  const reduced = usePrefersReduced();
-  const d = projectData(p);
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const items = highlights[p.id] ?? [];
-  const study = caseStudies[p.id];
-  const hasCaseStudy = Boolean(study);
-  const gallery = parseGalleryLocation();
-  const context = new URLSearchParams();
-  if (gallery.filter !== "all") context.set("work", gallery.filter);
-  if (gallery.query) context.set("q", gallery.query);
-  const returnHref = buildGalleryUrl({ lang, filter: gallery.filter, query: gallery.query, includeQuery: true, anchorId: isGalleryProjectId(p.id) ? p.id : null });
-  useDialogFocus(dialogRef, onClose);
+type ProjectModalProps = {
+  p: Project;
+  onClose: () => void;
+  getReturnFocus: () => HTMLElement | null;
+  storyHref: string;
+  onStoryOpen: (event: ReactMouseEvent<HTMLAnchorElement>) => void;
+};
 
-  const total = Object.values(d.languages).reduce((a, b) => a + b, 0) || 1;
-  const langs = Object.entries(d.languages)
-    .sort((a, b) => b[1] - a[1])
-    .filter(([, b]) => b / total >= 0.01)
-    .slice(0, 5);
+export function ProjectModal({ p, onClose, getReturnFocus, storyHref, onStoryOpen }: ProjectModalProps) {
+  const { t, pick, lang } = useI18n();
+  const reduced = usePrefersReduced();
+  const repo = projectData(p);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const featured = Boolean(p.role);
+  const tryLabel = lang === "ar" ? "جرّب المشروع" : "Try project";
+  useDialogFocus(dialogRef, onClose, getReturnFocus);
+
+  const source = repo.private ? (
+    <a className="quick-look-link quick-look-link--secondary" href="#contact">
+      <Lock size={14} aria-hidden="true" /> {t("work.private")}
+    </a>
+  ) : (
+    <a className="quick-look-link quick-look-link--secondary" href={repo.url} target="_blank" rel="noreferrer">
+      {t("work.repo")} <ArrowUpRight size={15} aria-hidden="true" />
+    </a>
+  );
 
   return createPortal(
-    <motion.div className="pm-back" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: reduced ? 1 : 0 }} transition={reduced ? { duration: 0 } : { duration: 0.24, ease: SOFT_EASE }} onMouseDown={onClose}>
+    <motion.div
+      className="quick-look-backdrop"
+      initial={reduced ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={reduced ? { opacity: 1 } : { opacity: 0 }}
+      transition={reduced ? { duration: 0 } : { duration: 0.24, ease: SOFT_EASE }}
+      onMouseDown={onClose}
+      data-testid="project-modal-backdrop"
+    >
       <motion.div
-        className="pm"
+        className="quick-look"
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={pick(p.name)}
+        aria-labelledby={`project-modal-title-${p.id}`}
         tabIndex={-1}
         style={{ ["--c" as string]: p.color }}
         initial={reduced ? false : { y: 16, scale: 0.99, opacity: 0 }}
         animate={{ y: 0, scale: 1, opacity: 1 }}
         exit={reduced ? { opacity: 1 } : { y: 8, scale: 0.995, opacity: 0 }}
         transition={reduced ? { duration: 0 } : { duration: 0.28, ease: SOFT_EASE }}
-        onMouseDown={(e) => e.stopPropagation()}
+        onMouseDown={(event) => event.stopPropagation()}
+        data-testid="project-modal"
+        data-project-id={p.id}
+        data-featured={featured ? "true" : "false"}
         data-lenis-prevent
       >
-        <button className="pm-x" onClick={onClose} aria-label={t("modal.close")}>
-          <X size={18} />
+        <button className="quick-look-close" type="button" onClick={onClose} aria-label={t("modal.close")} data-testid="project-modal-close">
+          <X size={18} aria-hidden="true" />
         </button>
 
-        {!study && <div className="pm-media">
-          <img src={asset(p.cover)} alt="" width={1280} height={800} />
-          <span className="pm-cap">{pick(p.kind)}</span>
-        </div>}
+        <figure className={`quick-look-media${featured ? " quick-look-media--responsive" : ""}`}>
+          <picture>
+            {featured && p.shotM && <source media="(max-width: 760px)" srcSet={asset(p.shotM)} width="300" height="649" />}
+            <img
+              src={asset(featured ? (p.shot ?? p.cover) : p.cover)}
+              alt={featured ? (lang === "ar" ? `لقطة شاشة متجاوبة من ${pick(p.name)}` : `${pick(p.name)} responsive product screenshot`) : ""}
+              width={featured && p.shot ? 1100 : 1280}
+              height={featured && p.shot ? 656 : 800}
+            />
+          </picture>
+          <figcaption>{featured ? (lang === "ar" ? "لقطة شاشة حقيقية متجاوبة من المنتج" : "Real responsive product screenshot") : pick(p.kind)}</figcaption>
+        </figure>
 
-        <div className="pm-body">
+        <div className="quick-look-body">
           <div className="card-kind">{pick(p.kind)}</div>
-          <h3>{pick(p.name)}</h3>
-          {study && p.live ? <CaseOverview lang={lang} reading={study.reading} live={p.live} /> : <p className="pm-desc">{pick(p.desc)}</p>}
-          <div className="pm-actions">
-            {p.live && !study && (
-              <a className="btn primary" href={p.live} target="_blank" rel="noreferrer">
-                {t("work.live")} <ArrowUpRight size={16} />
-              </a>
-            )}
-            {d.private ? (
-              <span className="btn ghost dis">
-                <Lock size={14} /> {t("work.private")}
-              </span>
-            ) : (
-              <a className="btn ghost" href={d.url} target="_blank" rel="noreferrer">
-                <GithubIcon width={15} height={15} /> {t("work.repo")}
-              </a>
-            )}
-          </div>
+          <h2 id={`project-modal-title-${p.id}`}>{pick(p.name)}</h2>
 
-          {hasCaseStudy && <CaseStudy p={p} />}
-
-          {items.length > 0 && !hasCaseStudy && (
-            <>
-              <h4>{t("modal.highlights")}</h4>
-              <ul className="pm-list">
-                {items.map((h, i) => (
-                  <motion.li key={i} initial={reduced ? false : { opacity: 0, x: lang === "ar" ? 14 : -14 }} animate={{ opacity: 1, x: 0 }} transition={reduced ? { duration: 0 } : { delay: 0.12 + i * 0.07 }}>
-                    {pick(h)}
-                  </motion.li>
-                ))}
-              </ul>
-            </>
+          {featured ? (
+            <p className="quick-look-role"><span>{t("work.role")}:</span> {pick(p.role!)}</p>
+          ) : (
+            <p className="quick-look-description">{pick(p.desc)}</p>
           )}
 
-          <h4>{t("modal.stack")}</h4>
-          <div className="tags">
-            {p.tags.map((x) => (
-              <span key={x}>{x}</span>
-            ))}
+          <div className="quick-look-actions">
+            {p.live && (
+              <a className="quick-look-link quick-look-link--primary" href={p.live} target="_blank" rel="noreferrer">
+                {tryLabel} <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
+            {featured && (
+              <a className="quick-look-link quick-look-link--secondary" href={storyHref} onClick={onStoryOpen} data-testid="project-modal-story-link">
+                {lang === "ar" ? "اقرأ دراسة الحالة كاملة" : "Read full case study"} <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            )}
+            {!featured && source}
           </div>
-
-          <h4>{t("modal.facts")}</h4>
-          <div className="pm-facts">
-            <div>
-              <b>{num(d.commits)}</b>
-              <small>{t("work.commits")}</small>
-            </div>
-            <div>
-              <b>{fmtDay(d.createdAt, lang, { month: "short", day: "numeric" })}</b>
-              <small>{t("modal.first")}</small>
-            </div>
-            <div>
-              <b>{fmtBytes(total)}</b>
-              <small>{t("modal.size")}</small>
-            </div>
-          </div>
-          <div className="pm-langs" aria-label={t("modal.langs")}>
-            {langs.map(([n, b]) => (
-              <span key={n} style={{ flexGrow: b, background: LANG_COLORS[n] ?? "#64748b" }} title={`${n} ${Math.round((b / total) * 100)}%`} />
-            ))}
-          </div>
-          <div className="pm-langs-l">
-            {langs.map(([n, b]) => (
-              <span key={n}>
-                <i style={{ background: LANG_COLORS[n] ?? "#64748b" }} />
-                {n} <em>{Math.round((b / total) * 100)}%</em>
-              </span>
-            ))}
-          </div>
-
-          {study && <StudyNextSteps lang={lang} id={p.id} reading={study.reading} context={context} returnHref={returnHref} />}
         </div>
       </motion.div>
     </motion.div>,

@@ -217,9 +217,9 @@ function storyHead(site, project, lang, study) {
 function storyBody(site, project, lang, study, data, assetPrefix) {
   const isAr = lang === "ar";
   const labels = isAr ? {
-    home: "رجوع للمشروع", language: "English", role: "الدور", challenge: "التحدي", approach: "النهج والتنفيذ", decisions: "قرارات التصميم", rationale: "السبب", outcome: "ما تم تسليمه", evidence: "تفاصيل قابلة للتحقق", video: "معاينة فيديو مسجّلة", demo: "فتح التجربة الحية", source: "مستودع المصدر", back: "رجوع للمشروع", switch: "English",
+    home: "رجوع للمشروع", language: "English", role: "الدور", challenge: "التحدي", approach: "النهج والتنفيذ", decisions: "قرارات التصميم", rationale: "السبب", outcome: "ما تم تسليمه", evidence: "تفاصيل قابلة للتحقق", video: "معاينة صامتة من التطبيق", demo: "فتح التجربة الحية", source: "مستودع المصدر", back: "رجوع للمشروع", switch: "English",
   } : {
-    home: "Back to project", language: "العربية", role: "My role", challenge: "The challenge", approach: "Approach & implementation", decisions: "Design decisions", rationale: "Rationale", outcome: "Delivered outcome", evidence: "Verifiable project details", video: "Recorded video preview", demo: "Open the live project", source: "Source repository", back: "Back to project", switch: "العربية",
+    home: "Back to project", language: "العربية", role: "My role", challenge: "The challenge", approach: "Approach & implementation", decisions: "Design decisions", rationale: "Rationale", outcome: "Delivered outcome", evidence: "Verifiable project details", video: "Silent product preview", demo: "Open the live project", source: "Source repository", back: "Back to project", switch: "العربية",
   };
   const name = langValue(project.name, lang);
   const role = langValue(project.role, lang);
@@ -228,11 +228,6 @@ function storyBody(site, project, lang, study, data, assetPrefix) {
   const homeRoute = isAr ? "/ar/" : "/";
   const galleryReturn = `${homeRoute}#project-${project.id}`;
   const preview = data.previews[project.id];
-  const tour = data.tours?.[project.id];
-  const tourText = tour ? `<p>${escapeHtml(langValue(tour.cues[0].text, lang))} ${escapeHtml(isAr ? "المزايا موضّحة في النص؛ اللقطة ليست شرحًا كاملًا." : "Features are described in text; the clip is not a full demonstration.")}</p>
-    <details class="story-script"><summary>${escapeHtml(isAr ? "نص تعليق جاهز للتسجيل — نحو ٣٠ ثانية" : "Narration draft to record — about 30 seconds")}</summary>
-      <p>${escapeHtml(isAr ? "مسوّدة مقترحة لوليد، وليست تفريغًا لتسجيل. إضافة صوته الحقيقي تنتظر تسجيلًا منه. العروض الحالية صامتة ومدتها ٧–٨ ثوانٍ، ولا تُعد المسوّدة متزامنة معها." : "A suggested draft for Walid, not a recording transcript. His authentic voice-over awaits his recording. The current clips are silent and 7–8 seconds long; this draft is not synchronized to them.")}</p>
-      <p>${escapeHtml(langValue(tour.narration, lang))}</p><a href="${escapeHtml(prefixAsset(base, `tours/project-scripts-${lang.toUpperCase()}.md`))}" download>${escapeHtml(isAr ? "حمّل نصوص التسجيل العربية" : "Download English recording scripts")}</a></details>` : "";
   const approach = study.approach.map((point) => `<li>${escapeHtml(langValue(point, lang))}</li>`).join("\n");
   const decisions = study.decisions.map((item) => `<li><h3>${escapeHtml(langValue(item.title, lang))}</h3><p><strong>${escapeHtml(labels.rationale)}:</strong> ${escapeHtml(langValue(item.rationale, lang))}</p></li>`).join("\n");
   const evidence = study.evidence.map((item) => `<li><h3>${escapeHtml(langValue(item.label, lang))}</h3><p>${escapeHtml(langValue(item.detail, lang))}</p></li>`).join("\n");
@@ -296,7 +291,7 @@ function storyBody(site, project, lang, study, data, assetPrefix) {
       <section class="story-section story-outcome" aria-labelledby="outcome-title"><h2 id="outcome-title">${escapeHtml(labels.outcome)}</h2><p>${escapeHtml(langValue(study.outcome, lang))}</p></section>
       <section class="story-section" aria-labelledby="evidence-title"><h2 id="evidence-title">${escapeHtml(labels.evidence)}</h2><ul class="story-evidence">${evidence}</ul></section>
       ${projectHighlights ? `<section class="story-section" aria-labelledby="features-title"><h2 id="features-title">${escapeHtml(isAr ? "مزايا وحقائق من المشروع" : "Project features & facts")}</h2><ul class="story-approach">${projectHighlights}</ul></section>` : ""}
-      ${preview ? `<section class="story-section" aria-labelledby="video-title"><h2 id="video-title">${escapeHtml(labels.video)}</h2><p>${escapeHtml(isAr ? "معاينة صامتة من المنتج. التشغيل باختيارك." : "Silent product footage. Play when you choose.")}</p><video controls preload="none" playsinline poster="${escapeHtml(cover)}" width="800" height="500" aria-label="${escapeHtml(`${name} — ${labels.video}`)}"><source src="${escapeHtml(prefixAsset(base, preview))}" type="video/mp4"><track kind="captions" src="${escapeHtml(prefixAsset(base, `tours/${project.id}-ar.vtt`))}" srclang="ar" label="العربية"${isAr ? " default" : ""}><track kind="captions" src="${escapeHtml(prefixAsset(base, `tours/${project.id}-en.vtt`))}" srclang="en" label="English"${!isAr ? " default" : ""}>${escapeHtml(isAr ? "المتصفح لا يدعم تشغيل الفيديو." : "Your browser does not support video playback.")}</video>${tourText}</section>` : ""}
+      ${preview ? `<section class="story-section" aria-labelledby="video-title"><h2 id="video-title">${escapeHtml(labels.video)}</h2><video controls preload="none" playsinline poster="${escapeHtml(cover)}" width="800" height="500" aria-label="${escapeHtml(`${name} — ${labels.video}`)}"><source src="${escapeHtml(prefixAsset(base, preview))}" type="video/mp4"><track kind="captions" src="${escapeHtml(prefixAsset(base, `tours/${project.id}-ar.vtt`))}" srclang="ar" label="العربية"${isAr ? " default" : ""}><track kind="captions" src="${escapeHtml(prefixAsset(base, `tours/${project.id}-en.vtt`))}" srclang="en" label="English"${!isAr ? " default" : ""}>${escapeHtml(isAr ? "المتصفح لا يدعم تشغيل الفيديو." : "Your browser does not support video playback.")}</video></section>` : ""}
       ${data.nextStepsHtml}
     </main>
     <footer class="story-footer"><a href="${escapeHtml(galleryReturn)}" data-gallery-return aria-label="${escapeHtml(labels.home)}"><img src="${escapeHtml(logo)}" width="30" height="30" alt=""> Walid Sayed</a><span>${escapeHtml(site.location)}</span></footer>

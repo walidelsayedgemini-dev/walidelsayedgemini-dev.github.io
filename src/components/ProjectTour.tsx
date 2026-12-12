@@ -28,13 +28,7 @@ export function ProjectTour({ p }: { p: Project }) {
         <track kind="captions" src={asset(`tours/${p.id}-en.vtt`)} srcLang="en" label="English" default={!ar} />
         {ar ? "المتصفح لا يدعم تشغيل الفيديو." : "Your browser does not support video playback."}
       </video>
-      <p className="tour-caption">{story.cues[0].text[lang]} {ar ? "المزايا وطريقة التنفيذ موضّحة في النص؛ هذه لقطة قصيرة وليست شرحًا كاملًا." : "Features and implementation are described in the text; this short capture is not a full feature demonstration."}</p>
-      <details className="tour-script">
-        <summary>{ar ? "نص تعليق جاهز للتسجيل — نحو ٣٠ ثانية" : "Narration draft to record — about 30 seconds"}</summary>
-        <p className="tour-status">{ar ? "مسوّدة مقترحة لوليد، وليست تفريغًا لصوت مسجّل. إضافة صوته الحقيقي تنتظر تسجيلًا منه؛ الفيديو الحالي بلا تعليق صوتي." : "A suggested draft for Walid, not a transcript of an existing recording. His authentic voice-over awaits his recording; the current clip has no narration."}</p>
-        <p>{story.narration[lang]}</p>
-        <a className="lnk" href={asset(`tours/project-scripts-${lang.toUpperCase()}.md`)} download>{ar ? "حمّل نصوص التسجيل العربية" : "Download English recording scripts"}</a>
-      </details>
+
     </section>
   );
 }
