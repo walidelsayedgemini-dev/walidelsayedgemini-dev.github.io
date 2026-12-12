@@ -24,13 +24,12 @@ const routeOutput = (route) => {
 const relativeBaseFor = (route) => "../".repeat(route.split("/").filter(Boolean).length);
 
 try {
-  const [siteModule, projectModule, githubModule, highlightsModule, storiesModule, toursModule, cvModule] = await Promise.all([
+  const [siteModule, projectModule, githubModule, highlightsModule, storiesModule, cvModule] = await Promise.all([
     server.ssrLoadModule("/src/data/site.ts"),
     server.ssrLoadModule("/src/data/projects.ts"),
     server.ssrLoadModule("/src/data/github.ts"),
     server.ssrLoadModule("/src/data/highlights.ts"),
     server.ssrLoadModule("/src/data/case-studies.ts"),
-    server.ssrLoadModule("/src/data/project-stories.ts"),
     server.ssrLoadModule("/src/data/cv.ts"),
   ]);
   const { SITE_ORIGIN, HOME_METADATA, SITE_PROFILE } = siteModule;
@@ -49,7 +48,6 @@ try {
     skills: projectModule.skillGroups,
     highlights: highlightsModule.highlights,
     previews: highlightsModule.previews,
-    tours: toursModule.projectStories,
     cvTracks: cvModule.cvTracks,
     profile: {
       ...SITE_PROFILE,

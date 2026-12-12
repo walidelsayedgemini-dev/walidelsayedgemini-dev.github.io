@@ -3,7 +3,7 @@ import { AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Link2, RotateCcw, Search, X } from "lucide-react";
 import { useI18n, type Bi } from "../i18n";
 import { projects, projectData, featured, others, type Project } from "../data/projects";
-import { caseStudyPath } from "../data/case-studies";
+import { caseStudyPath } from "../data/project-evidence";
 import { asset } from "../lib/util";
 import { copyText } from "../lib/clipboard";
 import {
@@ -42,7 +42,7 @@ const workCopy = {
   matches: { en: "Matching projects", ar: "المشاريع المطابقة" },
   emptyTitle: { en: "No projects found", ar: "لم يُعثر على مشاريع" },
   emptyText: { en: "Try another search or reset the filters to see every project.", ar: "جرّب بحثًا آخر أو أعد ضبط عوامل التصفية لعرض جميع المشاريع." },
-  quickDetails: { en: "Quick details", ar: "تفاصيل سريعة" },
+  quickLook: { en: "Quick look", ar: "نظرة سريعة" },
   readFullCase: { en: "Read full case study", ar: "اقرأ دراسة الحالة كاملة" },
   tryPlatform: { en: "Try the platform", ar: "جرّب المنصة" },
   share: { en: "Copy share link", ar: "انسخ رابط المشاركة" },
@@ -161,7 +161,7 @@ function Card({ p, i, onOpen, galleryReturn, storyLink, onStoryOpen }: { p: Proj
         <div className="card-foot"><div className="card-links">
           {p.live && <a className="lnk main" href={p.live} target="_blank" rel="noreferrer">{t("work.live")} <ArrowUpRight /></a>}
           {p.role && <a className="lnk" href={storyLink} data-gallery-return={galleryReturn} onClick={onStoryOpen}>{pick(workCopy.readFullCase)}</a>}
-          <button className={p.live ? "lnk" : "lnk main"} type="button" aria-haspopup="dialog" aria-label={`${pick(p.name)} — ${pick(workCopy.quickDetails)}`} onClick={onOpen}>{pick(workCopy.quickDetails)}</button>
+          <button className={p.live ? "lnk" : "lnk main"} type="button" aria-haspopup="dialog" aria-label={`${pick(p.name)} — ${pick(workCopy.quickLook)}`} onClick={onOpen}>{pick(workCopy.quickLook)}</button>
           <ProjectSource p={p} />
         </div></div>
       </div>
@@ -176,7 +176,7 @@ function Case({ p, i, onOpen, galleryReturn, storyLink, onStoryOpen }: { p: Proj
   const liveLabel = p.id === "linkme" ? pick(workCopy.tryPlatform) : t("work.live");
   return (
     <article id={`project-${p.id}`} className={`case${i % 2 ? " flip" : ""}`} style={{ ["--c" as string]: p.color }}>
-      <button className="case-media" type="button" onClick={onOpen} aria-haspopup="dialog" aria-label={`${pick(p.name)} — ${pick(workCopy.quickDetails)}`}>
+      <button className="case-media" type="button" onClick={onOpen} aria-haspopup="dialog" aria-label={`${pick(p.name)} — ${pick(workCopy.quickLook)}`}>
         <ProjectImage p={p} />
         <span className="case-media__open" aria-hidden="true"><ArrowUpRight size={19} /></span>
       </button>
@@ -288,9 +288,17 @@ export function Work() {
     }, 220);
   };
 
+  const openerRef = useRef<HTMLElement | null>(null);
+  const modalReturnFocus = (id: string) => {
+    if (openerRef.current?.isConnected) return openerRef.current;
+    return document.querySelector<HTMLElement>(`#project-${id} button[aria-haspopup="dialog"]`);
+  };
+
   const openProject = (id: string, mode: "push" | "replace" = "push") => {
     if (!isGalleryProjectId(id)) return;
     flushSearchHistory();
+    openerRef.current = document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+      ? document.activeElement : null;
     const nextId = id as GalleryProjectId;
     const current = parseGalleryLocation();
     if (current.modalId === nextId) { openIdRef.current = nextId; setOpenId(nextId); return; }
@@ -407,10 +415,12 @@ export function Work() {
       history.replaceState({ ...(history.state as GalleryHistory | null), gallery: { filter: parsed.filter, query: restoredQuery, openId: parsed.modalId, modalEntry: false } }, "", location.href);
     };
     const onPageHide = () => flushSearchHistory();
+    const onPageShow = (event: PageTransitionEvent) => { if (event.persisted) restore(); };
     window.addEventListener("popstate", onPopState);
     window.addEventListener("hashchange", onHashChange);
     window.addEventListener("open-project", onProjectOpen);
     window.addEventListener("languagechange", onLanguage);
+    window.addEventListener("pageshow", onPageShow);
     window.addEventListener("pagehide", onPageHide);
     return () => {
       cancelSearchHistory();
@@ -420,6 +430,7 @@ export function Work() {
       window.removeEventListener("hashchange", onHashChange);
       window.removeEventListener("open-project", onProjectOpen);
       window.removeEventListener("languagechange", onLanguage);
+      window.removeEventListener("pageshow", onPageShow);
       window.removeEventListener("pagehide", onPageHide);
     };
     // The gallery is mounted once by the deferred island; popstate restores current URL state.
@@ -529,7 +540,7 @@ export function Work() {
       )}
       <AnimatePresence>{projects.find((x) => x.id === openId) && (
         <ModuleBoundary key={openId} onClose={closeProject}>
-          {Panel ? <Panel p={projects.find((x) => x.id === openId)!} onClose={closeProject} /> : loadFailed ? <ModuleFailure onClose={closeProject} /> :
+          {Panel ? <Panel p={projects.find((x) => x.id === openId)!} onClose={closeProject} getReturnFocus={() => modalReturnFocus(openId!)} storyHref={storyLink(openId!)} onStoryOpen={(event) => rememberStory(openId!, event)} /> : loadFailed ? <ModuleFailure onClose={closeProject} /> :
             <span className="work-discovery__sr-only" role="status">{lang === "ar" ? "جارٍ فتح تفاصيل المشروع" : "Opening project details"}</span>}
         </ModuleBoundary>
       )}</AnimatePresence>

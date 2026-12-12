@@ -1,0 +1,187 @@
+.quick-look-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: clamp(.6rem, 3vw, 2rem);
+  background: rgba(8, 10, 14, .78);
+  backdrop-filter: blur(10px);
+}
+
+.quick-look {
+  --quick-border: color-mix(in srgb, var(--c, var(--amber)) 35%, var(--line));
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(280px, .92fr);
+  width: min(900px, 100%);
+  max-height: min(820px, calc(100svh - 1.2rem));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c, var(--amber)) 11%, #0b0f17), #080b11 58%);
+  border: 1px solid var(--quick-border);
+  border-radius: 22px;
+  box-shadow: 0 40px 120px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .03) inset;
+}
+
+.quick-look-close {
+  position: absolute;
+  inset-block-start: .8rem;
+  inset-inline-end: .8rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(11, 14, 19, .78);
+  color: var(--ink);
+  transition: transform .25s var(--ease), background-color .2s, color .2s;
+}
+
+.quick-look-close:hover {
+  transform: rotate(90deg);
+  background: var(--c, var(--amber));
+  color: #000;
+}
+
+.quick-look-media {
+  position: relative;
+  align-self: start;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  background: #05070b;
+  border-radius: 21px 0 0 21px;
+}
+
+.quick-look-media picture,
+.quick-look-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.quick-look-media img {
+  object-fit: contain;
+}
+
+.quick-look-media figcaption {
+  position: absolute;
+  inset-block-end: .8rem;
+  inset-inline-start: .8rem;
+  max-width: calc(100% - 1.6rem);
+  padding: .3rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: rgba(11, 14, 19, .78);
+  color: var(--mute);
+  font-family: var(--f-mono);
+  font-size: .76rem;
+}
+
+.quick-look-body {
+  min-width: 0;
+  align-self: center;
+  padding: clamp(1.4rem, 3vw, 2.3rem);
+}
+
+.quick-look-body h2 {
+  margin: .3rem 0 .8rem;
+  color: var(--ink);
+  font-family: var(--f-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+}
+
+.quick-look-role,
+.quick-look-description {
+  margin: 0;
+  color: var(--mute);
+  line-height: 1.65;
+}
+
+.quick-look-role span {
+  color: var(--c, var(--amber));
+  font-weight: 650;
+}
+
+.quick-look-description {
+  display: -webkit-box;
+  overflow: hidden;
+  line-clamp: 6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+}
+
+.quick-look-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-block-start: 1.25rem;
+}
+
+.quick-look-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: .45rem;
+  padding: .65rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: .82rem;
+  text-decoration: none;
+  transition: background-color .2s, border-color .2s, color .2s, translate .2s var(--ease);
+}
+
+.quick-look-link--primary {
+  border-color: var(--c, var(--amber));
+  background: var(--c, var(--amber));
+  color: #0a0a0a;
+  font-weight: 600;
+}
+
+.quick-look-link--secondary {
+  color: var(--ink);
+}
+
+.quick-look-link:hover {
+  border-color: var(--c, var(--amber));
+  background: color-mix(in srgb, var(--c, var(--amber)) 18%, transparent);
+  translate: 0 -1px;
+}
+
+.quick-look-link--primary:hover {
+  background: var(--ink);
+  color: #0a0a0a;
+}
+
+@media (max-width: 760px) {
+  .quick-look {
+    grid-template-columns: 1fr;
+    max-height: calc(100svh - 1.2rem);
+  }
+
+  .quick-look-media {
+    border-radius: 21px 21px 0 0;
+  }
+
+  .quick-look-media--responsive img {
+    height: min(36svh, 300px);
+    object-fit: contain;
+  }
+
+  .quick-look-body {
+    align-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-look-close,
+  .quick-look-link {
+    transition: none;
+  }
+}
