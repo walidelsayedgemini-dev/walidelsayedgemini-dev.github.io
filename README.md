@@ -38,3 +38,5 @@ The 7–8 second clips are silent. The roughly 30-second drafts are suggestions 
 ## Visitor-flow regression checks
 
 `pnpm build` checks both homepages, the three evidence links in each language and the six localized studies. `pnpm check:cv` checks the download mapping and static fallback. To exercise focus, browser history, evidence and the CV picker in Chromium against `pnpm preview`, run `node scripts/check-visitor-flows.mjs` with Playwright available. The script also accepts `PLAYWRIGHT_MODULE`, `CHROMIUM_PATH` and `PREVIEW_ORIGIN`.
+
+For the shared CV destination, mobile stack disclosure and bilingual project search, run `node scripts/check-bilingual-search.mjs`. Against a production preview, `node scripts/check-cv-search-stack.mjs` and `node scripts/check-reading-position.mjs` exercise the actual controls, native downloads and translated study anchors. Use the same optional Playwright environment variables as above. `scripts/measure-gallery-input.mjs` measures input handling and the next frame opportunity; it does not measure field INP.

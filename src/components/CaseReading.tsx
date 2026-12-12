@@ -20,7 +20,7 @@ export function StudyNextSteps({ lang, reading, id, context, returnHref }: Readi
   const params = new URLSearchParams(context);
   params.set("brief", id);
   const contactHref = `${ar ? "/ar/" : "/"}?${params}#project-brief`;
-  return <nav className="study-next" aria-label={ar ? "بعد الدراسة" : "After the case study"}>
+  return <nav className="study-next" id="next-steps" aria-label={ar ? "بعد الدراسة" : "After the case study"}>
     <p className="reading-label">{ar ? "الخطوة الجاية" : "Next step"}</p>
     <div className="study-next-actions">
       <a className="study-action" href={contactHref} data-study-contact={id}>{reading.contactLabel[lang]} <span aria-hidden="true">{ar ? "←" : "→"}</span></a>

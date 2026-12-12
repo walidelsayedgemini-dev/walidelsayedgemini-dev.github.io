@@ -97,7 +97,7 @@ function homeBody(site, lang, data, assetPrefix) {
     selected: "أبرز الأعمال", skillsTitle: "المهارات والأدوات", aboutTitle: "مطوّر بوضوح المعلّم.",
     aboutText: "أنا وليد سيد، مطوّر Full-stack وموبايل من الإسكندرية، مصر، وأعمل أيضًا معلّمًا لمادة ICT في Alex Dream Language School.",
     contactTitle: "تواصل معي", contactText: "متاح لوظائف بدوام كامل وعقود ومشاريع حرة. البريد الإلكتروني أسرع وسيلة للتواصل.",
-    caseStudy: "دراسة الحالة", demo: "جرّب المشروع", source: "المصدر", cv: "حمّل السيرة الذاتية",
+    caseStudy: "دراسة الحالة", demo: "جرّب المشروع", source: "المصدر", cv: "اختَر السيرة الذاتية",
     switch: "English", brand: "وليد سيد — مطوّر ويب وموبايل",
   } : {
     skip: "Skip to content",
@@ -107,7 +107,7 @@ function homeBody(site, lang, data, assetPrefix) {
     selected: "Selected work", skillsTitle: "Skills & tools", aboutTitle: "A developer with a teacher’s clarity.",
     aboutText: "I’m Walid Sayed, a full-stack and mobile developer based in Alexandria, Egypt, and an ICT teacher at Alex Dream Language School.",
     contactTitle: "Let’s talk", contactText: "Open to full-time positions, contract work and freelance projects. Email is the fastest way to reach me.",
-    caseStudy: "Case study", demo: "Live demo", source: "Source", cv: "Download CV",
+    caseStudy: "Case study", demo: "Live demo", source: "Source", cv: "Choose a CV",
     switch: "العربية", brand: "Walid Sayed — Web & Mobile Developer",
   };
   const targetLang = isAr ? "en" : "ar";
@@ -134,7 +134,6 @@ function homeBody(site, lang, data, assetPrefix) {
     .map((skill) => `<li>${escapeHtml(skill)}</li>`).join("\n");
   const logo = prefixAsset(assetPrefix, "walid-logo.svg");
   const portrait = prefixAsset(assetPrefix, "img/walid.webp");
-  const cv = prefixAsset(assetPrefix, `cv/Walid-Sayed-CV-${isAr ? "AR" : "EN"}.pdf`);
   const logoLink = isAr ? "/ar/" : "/";
   const cvDownloads = (data.cvTracks || []).map((track) => `<article><h3>${escapeHtml(langValue(track.label, lang))}</h3><p class="static-links">${["en", "ar"].map((cvLang) => `<a href="${escapeHtml(prefixAsset(assetPrefix, track.files[cvLang]))}" download lang="${cvLang}" aria-label="${escapeHtml(`${langValue(track.label, lang)} — ${cvLang === "ar" ? "PDF بالعربية" : "English PDF"}`)}">${cvLang === "ar" ? "PDF بالعربية" : "English PDF"}</a>`).join(" · ")}</p></article>`).join("");
   return `<a class="static-skip" href="#main">${escapeHtml(content.skip)}</a>
@@ -149,14 +148,14 @@ function homeBody(site, lang, data, assetPrefix) {
     <section class="static-hero" aria-labelledby="home-title">
       <div class="static-hero-copy"><p class="static-kicker">${escapeHtml(content.available)}</p><h1 id="home-title">Walid Sayed</h1>
         <p class="static-lead">${escapeHtml(content.intro)}</p>
-        <p class="static-actions"><a class="static-button" href="#work">${escapeHtml(content.selected)}</a><a class="static-button static-button-quiet" href="#contact">${escapeHtml(content.contact)}</a><a class="static-text-link" href="${escapeHtml(cv)}">${escapeHtml(content.cv)}</a></p>
+        <p class="static-actions"><a class="static-button" href="#work">${escapeHtml(content.selected)}</a><a class="static-button static-button-quiet" href="#contact">${escapeHtml(content.contact)}</a><a class="static-text-link" href="#cv-downloads">${escapeHtml(content.cv)}</a></p>
       </div>
       <figure class="static-portrait"><img src="${escapeHtml(portrait)}" width="460" height="460" fetchpriority="high" alt="Walid Sayed"></figure>
     </section>
     <section class="static-section" id="work" aria-labelledby="work-title"><p class="static-kicker">${escapeHtml(content.work)}</p><h2 id="work-title">${escapeHtml(content.selected)}</h2><div class="static-project-list">${projectCards}</div></section>
     <section class="static-section" id="skills" aria-labelledby="skills-title"><p class="static-kicker">${escapeHtml(content.skills)}</p><h2 id="skills-title">${escapeHtml(content.skillsTitle)}</h2><ul class="static-skills">${skillItems}</ul></section>
     <section class="static-section static-about" id="about" aria-labelledby="about-title"><p class="static-kicker">${escapeHtml(content.about)}</p><h2 id="about-title">${escapeHtml(content.aboutTitle)}</h2><p>${escapeHtml(content.aboutText)}</p><p>${escapeHtml(profile.location || "Alexandria, Egypt")} · ${escapeHtml(profile.bio || "")}</p></section>
-    <section class="static-section" id="contact" aria-labelledby="contact-title"><p class="static-kicker">${escapeHtml(content.contact)}</p><h2 id="contact-title">${escapeHtml(content.contactTitle)}</h2><p>${escapeHtml(content.contactText)}</p><p class="static-links"><a href="mailto:${escapeHtml(profile.email)}">${escapeHtml(profile.email)}</a> · <a href="${escapeHtml(profile.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a></p>${cvDownloads ? `<h3>${isAr ? "سير ذاتية حسب التخصص" : "Role-focused CVs"}</h3><div class="static-cv-tracks">${cvDownloads}</div>` : ""}</section>
+    <section class="static-section" id="contact" aria-labelledby="contact-title"><p class="static-kicker">${escapeHtml(content.contact)}</p><h2 id="contact-title">${escapeHtml(content.contactTitle)}</h2><p>${escapeHtml(content.contactText)}</p><p class="static-links"><a href="mailto:${escapeHtml(profile.email)}">${escapeHtml(profile.email)}</a> · <a href="${escapeHtml(profile.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a></p>${cvDownloads ? `<h3 id="cv-downloads">${isAr ? "سير ذاتية حسب التخصص" : "Role-focused CVs"}</h3><div class="static-cv-tracks">${cvDownloads}</div>` : ""}</section>
   </main>
   <footer class="static-footer"><a href="#main">${escapeHtml(content.brand)}</a> · ${escapeHtml(profile.location || "Alexandria, Egypt")}</footer>`;
 }

@@ -57,6 +57,11 @@ for (const route of routes) {
     assert.match(html, /<div id="root" data-ssr-lang="(?:en|ar)"[^>]*>[\s\S]*?<h1\b/i, `home body is not inside #root for ${route}`);
     assert.match(html, /id="work"[\s\S]*?id="project-linkme"[\s\S]*?id="experience"[\s\S]*?id="about"[\s\S]*?id="stack"[\s\S]*?id="stats"[\s\S]*?id="contact"/i, `home React sections missing for ${route}`);
     assert(html.includes('id="project-brief"'), `native contact form anchor missing for ${route}`);
+    assert.equal((html.match(/href="#cv-downloads"/g) ?? []).length, 3, `desktop, mobile and hero must link to one picker on ${route}`);
+    assert.equal((html.match(/id="cv-downloads"/g) ?? []).length, 1, `unique CV picker on ${route}`);
+    const previews = [...html.matchAll(/data-stack-preview="[^"]*"><ul>([\s\S]*?)<\/ul>/g)];
+    assert.equal(previews.length, 6, `six stack groups on ${route}`);
+    for (const match of previews) assert.equal((match[1].match(/<li\b/g) ?? []).length, 2, `two preview tools on ${route}`);
     const storyPrefix = route === "/ar/" ? "/ar/projects/" : "/projects/";
     assert.ok(featuredIds.some((id) => html.includes(`href="${storyPrefix}${id}/"`)), `home story links missing for ${route}`);
   } else {
@@ -124,6 +129,8 @@ for (const lang of ["AR", "EN"]) {
   await access(path.join(root, "docs", "recording", file));
   await assert.rejects(access(path.join(dist, "tours", file)), { code: "ENOENT" });
 }
+
+await import("./check-story-language.mjs");
 
 const manifest = JSON.parse(await readFile(path.join(dist, "manus-routes.json"), "utf8"));
 assert.equal(manifest.routes.length, 8, "manifest route count mismatch");

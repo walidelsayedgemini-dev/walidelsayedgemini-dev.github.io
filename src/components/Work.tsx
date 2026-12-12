@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Link2, RotateCcw, Search, X } from "lucide-react";
 import { useI18n, type Bi } from "../i18n";
@@ -13,20 +13,18 @@ import {
   type GalleryFilter,
   type GalleryProjectId,
 } from "../lib/gallery-location";
+import {
+  createGallerySearchIndex,
+  findGalleryMatches,
+  normalizeGallerySearch,
+  type IndexedGalleryProject,
+} from "../lib/gallery-search";
 import { ModuleBoundary, ModuleFailure } from "./ModuleBoundary";
 import "./work-controls.css";
 
 type WorkFilter = GalleryFilter;
-type DiscoveryCategory = Exclude<WorkFilter, "all">;
 type GalleryHistory = { gallery?: { filter: WorkFilter; query: string; openId: GalleryProjectId | null; modalEntry?: boolean } };
 type ShareStatus = "idle" | "copied" | "failed";
-
-type IndexedProject = {
-  p: Project;
-  index: number;
-  searchText: string;
-  categories: Record<DiscoveryCategory, boolean>;
-};
 
 const workCopy = {
   searchLabel: { en: "Search all projects", ar: "ابحث في جميع المشاريع" },
@@ -60,39 +58,6 @@ const filterOptions: { key: WorkFilter; label: Bi }[] = [
   { key: "games", label: workCopy.games },
 ];
 
-function normalizeSearch(value: string) {
-  return value
-    .normalize("NFKD")
-    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
-    .replace(/\u0640/g, "")
-    .toLocaleLowerCase()
-    .trim();
-}
-
-function indexProjects(): IndexedProject[] {
-  return projects.map((p, index) => {
-    const bilingualMetadata = [
-      p.name.en, p.name.ar, p.kind.en, p.kind.ar, p.desc.en, p.desc.ar,
-      ...p.tags, p.platform?.en, p.platform?.ar,
-    ].filter(Boolean).join(" ");
-    const classificationMetadata = normalizeSearch(bilingualMetadata);
-    const primaryKind = normalizeSearch(`${p.kind.en} ${p.kind.ar}`);
-    return {
-      p,
-      index,
-      searchText: normalizeSearch([
-        p.name.en, p.name.ar, p.kind.en, p.kind.ar, p.desc.en, p.desc.ar, ...p.tags,
-      ].join(" ")),
-      categories: {
-        live: Boolean(p.live),
-        web: /\b(?:web|browser|pwa|vercel|github pages|react(?:\s*\d+)?|vite)\b/.test(classificationMetadata),
-        mobile: /\b(?:android|flutter|capacitor|mobile)\b/.test(classificationMetadata),
-        games: /\bgame(?:s)?\b/.test(primaryKind) || /لعب/u.test(primaryKind),
-      },
-    };
-  });
-}
-
 // Scannable outcomes and responsibilities; full specifications remain in the study/dialog.
 const summaries: Partial<Record<string, { outcome: Bi; role?: Bi }>> = {
   linkme: {
@@ -115,7 +80,7 @@ const summaries: Partial<Record<string, { outcome: Bi; role?: Bi }>> = {
   },
 };
 
-function ProjectImage({ p }: { p: Project }) {
+const ProjectImage = memo(function ProjectImage({ p }: { p: Project }) {
   const desktop = asset(p.shot ?? p.cover);
   const mobile = p.shotM ? asset(p.shotM) : undefined;
   return (
@@ -124,7 +89,7 @@ function ProjectImage({ p }: { p: Project }) {
       <img className="gallery-shot" src={desktop} alt="" width={p.shot ? 1100 : 1280} height={p.shot ? 656 : 800} loading="lazy" decoding="async" />
     </picture>
   );
-}
+});
 
 function ProjectSource({ p }: { p: Project }) {
   const { lang, t, pick } = useI18n();
@@ -143,12 +108,12 @@ function storyHref(id: string, lang: "en" | "ar", filter: WorkFilter, query: str
   return `${base}${search ? `?${search}` : ""}`;
 }
 
-function Card({ p, i, onOpen, galleryReturn, storyLink, onStoryOpen }: { p: Project; i: number; onOpen: () => void; galleryReturn: string; storyLink: string; onStoryOpen: (event: ReactMouseEvent<HTMLAnchorElement>) => void }) {
-  const { t, pick, lang } = useI18n();
+const Card = memo(function Card({ p, i, onOpen, galleryReturn, storyLink, onStoryOpen }: { p: Project; i: number; onOpen: (id: string) => void; galleryReturn: string; storyLink: string; onStoryOpen: (id: string, event: ReactMouseEvent<HTMLAnchorElement>) => void }) {
+  const { t, pick } = useI18n();
   const summary = summaries[p.id];
   return (
     <article id={`project-${p.id}`} className="card" style={{ ["--c" as string]: p.color }} onClick={(e) => {
-      if (!(e.target as HTMLElement).closest("a, button")) onOpen();
+      if (!(e.target as HTMLElement).closest("a, button")) onOpen(p.id);
     }}>
       <div className="card-media">
         <ProjectImage p={p} />
@@ -160,14 +125,14 @@ function Card({ p, i, onOpen, galleryReturn, storyLink, onStoryOpen }: { p: Proj
         <p>{pick(summary?.outcome ?? p.desc)}</p>
         <div className="card-foot"><div className="card-links">
           {p.live && <a className="lnk main" href={p.live} target="_blank" rel="noreferrer">{t("work.live")} <ArrowUpRight /></a>}
-          {p.role && <a className="lnk" href={storyLink} data-gallery-return={galleryReturn} onClick={onStoryOpen}>{pick(workCopy.readFullCase)}</a>}
-          <button className={p.live ? "lnk" : "lnk main"} type="button" aria-haspopup="dialog" aria-label={`${pick(p.name)} — ${pick(workCopy.quickLook)}`} onClick={onOpen}>{pick(workCopy.quickLook)}</button>
+          {p.role && <a className="lnk" href={storyLink} data-gallery-return={galleryReturn} onClick={(event) => onStoryOpen(p.id, event)}>{pick(workCopy.readFullCase)}</a>}
+          <button className={p.live ? "lnk" : "lnk main"} type="button" aria-haspopup="dialog" aria-label={`${pick(p.name)} — ${pick(workCopy.quickLook)}`} onClick={() => onOpen(p.id)}>{pick(workCopy.quickLook)}</button>
           <ProjectSource p={p} />
         </div></div>
       </div>
     </article>
   );
-}
+});
 
 function Case({ p, i, onOpen, galleryReturn, storyLink, onStoryOpen }: { p: Project; i: number; onOpen: () => void; galleryReturn: string; storyLink: string; onStoryOpen: (event: ReactMouseEvent<HTMLAnchorElement>) => void }) {
   const { t, pick, lang } = useI18n();
@@ -208,7 +173,7 @@ export function Work() {
   const [filter, setFilter] = useState<WorkFilter>("all");
   const [query, setQuery] = useState("");
   const [shareStatus, setShareStatus] = useState<ShareStatus>("idle");
-  const projectIndex = useMemo(indexProjects, []);
+  const projectIndex = useMemo<IndexedGalleryProject[]>(() => createGallerySearchIndex(projects), []);
   const filterRef = useRef<WorkFilter>("all");
   const queryRef = useRef("");
   const openIdRef = useRef<GalleryProjectId | null>(null);
@@ -227,22 +192,18 @@ export function Work() {
     return () => { active = false; };
   }, [openId, Panel, loadFailed]);
 
-  const filterCounts: Record<WorkFilter, number> = {
+  const filterCounts = useMemo<Record<WorkFilter, number>>(() => ({
     all: projectIndex.length,
     live: projectIndex.filter(({ categories }) => categories.live).length,
     web: projectIndex.filter(({ categories }) => categories.web).length,
     mobile: projectIndex.filter(({ categories }) => categories.mobile).length,
     games: projectIndex.filter(({ categories }) => categories.games).length,
-  };
-  const normalizedQuery = normalizeSearch(query);
-  const matchingProjects = useMemo(() => {
-    const terms = normalizedQuery.split(/\s+/).filter(Boolean);
-    return projectIndex.filter(({ searchText, categories }) => {
-      const matchesFilter = filter === "all" || categories[filter];
-      const matchesQuery = terms.every((term) => searchText.includes(term));
-      return matchesFilter && matchesQuery;
-    });
-  }, [filter, normalizedQuery, projectIndex]);
+  }), [projectIndex]);
+  const normalizedQuery = useMemo(() => normalizeGallerySearch(query), [query]);
+  const matchingProjects = useMemo(
+    () => findGalleryMatches(projectIndex, filter, normalizedQuery),
+    [filter, normalizedQuery, projectIndex],
+  );
   const discoveryActive = filter !== "all" || normalizedQuery.length > 0;
   const resultSummary = lang === "ar"
     ? `عدد المشاريع المطابقة: ${num(matchingProjects.length)}`
@@ -337,7 +298,7 @@ export function Work() {
 
   const onSearchChange = (nextQuery: string) => scheduleSearchHistory(nextQuery);
   const resetDiscovery = () => updateDiscovery("all", "", "push");
-  const shareHref = buildGalleryUrl({ lang, filter: filterRef.current, query: queryRef.current, includeQuery: true, workHash: true });
+  const shareHref = shareStatus === "failed" ? buildGalleryUrl({ lang, filter: filterRef.current, query: queryRef.current, includeQuery: true, workHash: true }) : undefined;
   const copyShare = async () => {
     flushSearchHistory();
     const current = parseGalleryLocation();
@@ -356,6 +317,10 @@ export function Work() {
     const href = buildGalleryUrl({ lang: parsed.lang, filter: filterRef.current, query: queryRef.current, includeQuery: true, anchorId: id, workHash: true });
     history.replaceState({ ...(history.state as GalleryHistory | null), gallery: { filter: filterRef.current, query: queryRef.current, openId: null, modalEntry: false } }, "", href);
   };
+  const stableOpenProject = useCallback((id: string) => openProject(id), []);
+  const stableCardStory = useCallback((id: string, event: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (isGalleryProjectId(id)) rememberStory(id, event);
+  }, []);
   const initialRestore = useRef(true);
 
   useEffect(() => {
@@ -437,6 +402,22 @@ export function Work() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Filtering changes the cards, not the category controls. Keep this subtree
+  // (labels, counts and buttons) stable across keystrokes in the same filter.
+  const filterButtons = useMemo(() => filterOptions.map((option) => (
+            <button
+              key={option.key}
+              className="work-discovery__chip"
+              type="button"
+              aria-pressed={filter === option.key}
+              aria-label={`${pick(option.label)} (${num(filterCounts[option.key])})`}
+              onClick={() => updateDiscovery(option.key, queryRef.current, "push")}
+            >
+              <span>{pick(option.label)}</span>
+              <span className="work-discovery__count" aria-hidden="true">{num(filterCounts[option.key])}</span>
+            </button>
+          )), [filter, filterCounts, lang, num, pick]);
+
   return (
     <section id="work">
       <div className="wrap work-head">
@@ -478,66 +459,42 @@ export function Work() {
           {query.trim() && <span className="work-discovery__share-hint">{pick(workCopy.shareHint)}</span>}
         </div>
         <div className="work-discovery__filters" role="group" aria-label={pick(workCopy.filterLabel)}>
-          {filterOptions.map((option) => (
-            <button
-              key={option.key}
-              className="work-discovery__chip"
-              type="button"
-              aria-pressed={filter === option.key}
-              aria-label={`${pick(option.label)} (${num(filterCounts[option.key])})`}
-              onClick={() => updateDiscovery(option.key, queryRef.current, "push")}
-            >
-              <span>{pick(option.label)}</span>
-              <span className="work-discovery__count" aria-hidden="true">{num(filterCounts[option.key])}</span>
-            </button>
-          ))}
+          {filterButtons}
         </div>
         <p className="work-discovery__status" role="status" aria-live="polite" aria-atomic="true">{resultSummary}</p>
         {shareStatus === "failed" && <p className="work-discovery__status" role="status">{pick(workCopy.copyFailed)} · <a href={shareHref}>{pick(workCopy.fallbackLink)}</a></p>}
       </div>
-      {discoveryActive ? (
-        <div className="wrap" id="work-results">
-          <div className="more-head">
-            <h3>{pick(workCopy.matches)}</h3>
-            <span className="mono">{num(matchingProjects.length).padStart(2, "0")}</span>
-          </div>
-          {matchingProjects.length > 0 ? (
-            <div className="work-grid">
-              {matchingProjects.map(({ p, index }) => (
-                <Card key={p.id} p={p} i={index} onOpen={() => openProject(p.id)} galleryReturn={galleryReturn(p.id as GalleryProjectId)} storyLink={storyLink(p.id)} onStoryOpen={(event) => rememberStory(p.id as GalleryProjectId, event)} />
-              ))}
-            </div>
-          ) : (
-            <div className="work-discovery__empty">
-              <h3>{pick(workCopy.emptyTitle)}</h3>
-              <p>{pick(workCopy.emptyText)}</p>
-              <button className="work-discovery__reset" type="button" onClick={resetDiscovery}>
-                <RotateCcw aria-hidden="true" />
-                <span>{pick(workCopy.reset)}</span>
-              </button>
-            </div>
-          )}
+      {!discoveryActive && (
+        <div className="wrap cases">
+          {featured.slice(1).map((p) => (
+            <Case key={p.id} p={p} i={projects.findIndex((project) => project.id === p.id)} onOpen={() => openProject(p.id)} galleryReturn={galleryReturn(p.id as GalleryProjectId)} storyLink={storyLink(p.id)} onStoryOpen={(event) => rememberStory(p.id as GalleryProjectId, event)} />
+          ))}
         </div>
-      ) : (
-        <>
-          <div className="wrap cases">
-            {featured.slice(1).map((p) => (
-              <Case key={p.id} p={p} i={projects.findIndex((project) => project.id === p.id)} onOpen={() => openProject(p.id)} galleryReturn={galleryReturn(p.id as GalleryProjectId)} storyLink={storyLink(p.id)} onStoryOpen={(event) => rememberStory(p.id as GalleryProjectId, event)} />
+      )}
+      {/* The ordinary cards stay in the same keyed grid when searching starts or clears. */}
+      <div className="wrap" id="work-results">
+        <div className="more-head">
+          <h3>{discoveryActive ? pick(workCopy.matches) : t("work.more")}</h3>
+          <span className="mono">{num(discoveryActive ? matchingProjects.length : others.length).padStart(2, "0")}</span>
+        </div>
+        {matchingProjects.length > 0 ? (
+          <div className="work-grid">
+            {(discoveryActive ? matchingProjects : projectIndex.filter(({p}) => !p.role)).map(({p, index}) => (
+              <Card key={p.id} p={p} i={index} onOpen={stableOpenProject}
+                galleryReturn={p.role ? galleryReturn(p.id as GalleryProjectId) : ""}
+                storyLink={p.role ? storyLink(p.id) : ""} onStoryOpen={stableCardStory} />
             ))}
           </div>
-          <div className="wrap">
-            <div className="more-head">
-              <h3>{t("work.more")}</h3>
-              <span className="mono">{String(others.length).padStart(2, "0")}</span>
-            </div>
-            <div className="work-grid">
-              {others.map((p) => (
-                <Card key={p.id} p={p} i={projects.findIndex((project) => project.id === p.id)} onOpen={() => openProject(p.id)} galleryReturn={galleryReturn(p.id as GalleryProjectId)} storyLink={storyLink(p.id)} onStoryOpen={(event) => rememberStory(p.id as GalleryProjectId, event)} />
-              ))}
-            </div>
+        ) : (
+          <div className="work-discovery__empty">
+            <h3>{pick(workCopy.emptyTitle)}</h3>
+            <p>{pick(workCopy.emptyText)}</p>
+            <button className="work-discovery__reset" type="button" onClick={resetDiscovery}>
+              <RotateCcw aria-hidden="true" /> <span>{pick(workCopy.reset)}</span>
+            </button>
           </div>
-        </>
-      )}
+        )}
+      </div>
       <AnimatePresence>{projects.find((x) => x.id === openId) && (
         <ModuleBoundary key={openId} onClose={closeProject}>
           {Panel ? <Panel p={projects.find((x) => x.id === openId)!} onClose={closeProject} getReturnFocus={() => modalReturnFocus(openId!)} storyHref={storyLink(openId!)} onStoryOpen={(event) => rememberStory(openId!, event)} /> : loadFailed ? <ModuleFailure onClose={closeProject} /> :

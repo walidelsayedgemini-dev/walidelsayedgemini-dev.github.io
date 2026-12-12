@@ -44,14 +44,48 @@
     return `${next.pathname}${next.search}${next.hash}`;
   }
 
-  function storyLanguage(language, projectId) {
+  // The two static language versions share these section IDs. Never forward an
+  // arbitrary hash. Inspect geometry only on link interaction, not while scrolling.
+  const readingIds = ["decisions-title", "challenge-title", "approach-title", "outcome-title",
+    "evidence-title", "features-title", "video-title", "next-steps"];
+  const declaredSection = () => {
+    const id = location.hash.slice(1);
+    return readingIds.includes(id) && document.getElementById(id) ? id : "";
+  };
+  function currentSection() {
+    // A fragment near the bottom may not align with the reading line because
+    // the browser has already reached the maximum scroll position.
+    const explicit = declaredSection();
+    if (explicit) {
+      const root = document.documentElement;
+      const target = document.getElementById(explicit);
+      const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const nativeTop = Math.max(0, Math.min(root.scrollHeight - innerHeight, scrollY + target.getBoundingClientRect().top - padding - margin));
+      if (Math.abs(scrollY - nativeTop) < 12) return explicit;
+    }
+    const headerBottom = document.querySelector(".story-header")?.getBoundingClientRect().bottom || 0;
+    const readingLine = Math.min(innerHeight * .48, Math.max(0, headerBottom) + Math.min(100, innerHeight * .16));
+    let current = "";
+    for (const id of readingIds) {
+      const target = document.getElementById(id);
+      if (!target) continue;
+      if (target.getBoundingClientRect().top > readingLine) break;
+      current = id;
+    }
+    // The last links may never reach the reading line on a tall viewport.
+    if (scrollY > 0 && Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 2 && document.getElementById("next-steps")) return "next-steps";
+    return current;
+  }
+  function storyLanguage(language, projectId, section) {
     const lang = String(language || "").toLowerCase();
     if ((lang !== "en" && lang !== "ar") || !validProject(projectId)) return null;
     const next = new URL(`${lang === "ar" ? "/ar/" : "/"}projects/${projectId}/`, location.origin);
     const context = storyContext();
     if (context.filter !== "all") next.searchParams.set("work", context.filter);
     if (context.query) next.searchParams.set("q", context.query);
-    return `${next.pathname}${next.search}`;
+    if (section) next.hash = section;
+    return `${next.pathname}${next.search}${next.hash}`;
   }
 
   function decorate() {
@@ -72,8 +106,17 @@
       link.setAttribute("href", `${url.pathname}${url.search}#project-brief`);
     });
     document.querySelectorAll("a[data-story-language]").forEach((link) => {
-      const href = storyLanguage(link.getAttribute("data-story-language"), projectId);
-      if (href) link.setAttribute("href", href);
+      const refresh = (section) => {
+        const href = storyLanguage(link.dataset.storyLanguage, projectId, section);
+        if (href) link.setAttribute("href", href);
+      };
+      const readHere = () => refresh(currentSection());
+      refresh(declaredSection());
+      // Native navigation (including keyboard, new-tab and copy-link actions).
+      for (const event of ["focus", "pointerenter", "pointerdown", "click", "auxclick", "contextmenu"])
+        link.addEventListener(event, readHere);
+      window.addEventListener("hashchange", () => refresh(declaredSection()));
+      window.addEventListener("pageshow", (event) => { if (event.persisted) readHere(); });
     });
   }
 

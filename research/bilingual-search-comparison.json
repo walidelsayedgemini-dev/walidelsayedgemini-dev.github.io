@@ -1,0 +1,48 @@
+{
+  "baselineSource": "04ad190bc648fdd9aa2c3e1bbdaa4d1116488ddc",
+  "baselineBuilt": "fae2b3c9d9c7d12d1c0cc72062fdbff992f4875d",
+  "measured": "2026-12-12",
+  "method": "Same local Chromium 390×844 mobile viewport, 4× CPU slowdown, Full motion, three fresh contexts per production build. 19 successive inputs per context. Event handler and next animation-frame opportunity are lab proxies, not paint times or field INP. The separate journal typing test uses actual keyboard input and 24 ms nominal key delays. Results are indicative, not budgets or guarantees.",
+  "results": {
+    "before": {
+      "perInput": {
+        "layout": "390x844 / Chromium / Full motion / 4x CPU / EN / three fresh contexts",
+        "observations": 57,
+        "handlerMedianMs": 9.4,
+        "handlerP95Ms": 32.8,
+        "nextFrameMedianMs": 25,
+        "nextFrameP95Ms": 77.7
+      },
+      "typedJournalFirstInputToMatchingCardMs": 191.8,
+      "correctness": {
+        "dialogUsableAllRuns": true,
+        "searchCorrectAllRuns": true,
+        "noOverflowAllRuns": true,
+        "noHydrationFailuresAllRuns": true,
+        "noRuntimeErrorsAllRuns": true
+      }
+    },
+    "after": {
+      "perInput": {
+        "layout": "390x844 / Chromium / Full motion / 4x CPU / EN / three fresh contexts",
+        "observations": 57,
+        "handlerMedianMs": 8.7,
+        "handlerP95Ms": 31.3,
+        "nextFrameMedianMs": 24.1,
+        "nextFrameP95Ms": 72.6
+      },
+      "typedJournalFirstInputToMatchingCardMs": 196.5,
+      "correctness": {
+        "dialogUsableAllRuns": true,
+        "searchCorrectAllRuns": true,
+        "noOverflowAllRuns": true,
+        "noHydrationFailuresAllRuns": true,
+        "noRuntimeErrorsAllRuns": true
+      }
+    }
+  },
+  "verified": [
+    "Arabic and English project aliases and technology spellings; prefixes keep matching as you type; no arbitrary typo matching.",
+    "The shareable filter/search is preserved on actual native study hrefs, not only on click."
+  ]
+}

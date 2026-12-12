@@ -30,6 +30,7 @@ try {
     );
 
     assert.match(html, /data-cv-selector/);
+    assert.match(html, /<section[^>]+id="cv-downloads"/);
     assert.match(html, /data-cv-selected-role="fullstack"/);
     assert.match(html, new RegExp(`data-cv-selected-language="${lang}"`));
     assert.match(html, /hidden=""/i, "interactive controls must stay hidden until hydration");

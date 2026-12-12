@@ -1,0 +1,77 @@
+/* Stack cards keep their complete tool list on larger screens. On phones the
+   native disclosure exposes everything after the two-item preview. */
+.stack .skill-group__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.stack .skill-group__preview,
+.stack .skill-group__desktop-rest {
+  display: contents;
+}
+
+.stack .skill-group__preview > ul,
+.stack .skill-group__desktop-rest > ul {
+  display: contents;
+}
+
+.stack .skill-group__more,
+.stack .stack-when-open {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .stack .skill-group__desktop-rest { display: none; }
+  .stack details[open] .stack-when-closed { display: none; }
+  .stack details[open] .stack-when-open { display: inline; }
+  .stack .skill-group__tools {
+    display: block;
+  }
+
+  .stack .skill-group__preview,
+  .stack .skill-group__more {
+    display: block;
+  }
+
+  .stack .skill-group__preview > ul,
+  .stack .skill-group__more > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .stack .skill-group__more {
+    margin-top: 0.65rem;
+  }
+
+  .stack .skill-group__more > summary {
+    display: list-item;
+    width: fit-content;
+    color: var(--amber);
+    cursor: pointer;
+    font-family: var(--f-mono);
+    font-size: .78rem;
+    letter-spacing: 0.04em;
+    padding: .65rem 0;
+    min-block-size: 44px;
+  }
+
+  .stack .skill-group__more > summary:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+
+  .stack .skill-group__more > ul {
+    display: none;
+    margin-top: 0.65rem;
+  }
+
+  .stack .skill-group__more[open] > ul {
+    display: flex;
+  }
+}

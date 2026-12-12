@@ -1,3 +1,4 @@
+import { openCvPicker } from "./lib/cv-picker";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import type Lenis from "lenis";
@@ -10,7 +11,7 @@ const Cosmos = lazy(() => withModuleFallback<ComponentType>(() => import("./comp
 const Palette = lazy(() => import("./components/Palette").then((m) => ({ default: m.Palette })));
 import { ModuleBoundary } from "./components/ModuleBoundary";
 import { SideDots, useFx } from "./components/Extras";
-import { usePrefersReduced } from "./lib/util";
+import { scrollToId, usePrefersReduced } from "./lib/util";
 import { commitInitialMotionPreference, getEffectiveMotionMode, useMotionPreference } from "./lib/motion";
 import { commitInitialPreferenceSnapshot } from "./lib/prefs";
 import { SOFT_EASE, easeOutCubic } from "./lib/motion-profile";
@@ -69,6 +70,27 @@ function Shell({ islands }: { islands?: ServerIslands }) {
   useEffect(() => {
     document.documentElement.dataset.motion = getEffectiveMotionMode();
   }, [effectiveMode]);
+
+  useEffect(() => {
+    let observer: MutationObserver | null = null;
+    let frame = 0;
+    const sync = () => {
+      observer?.disconnect(); observer = null;
+      cancelAnimationFrame(frame);
+      if (location.hash !== "#cv-downloads" || document.getElementById("cv-downloads")) return;
+      const main = document.querySelector("main");
+      if (!main) return;
+      observer = new MutationObserver(() => {
+        if (!document.getElementById("cv-downloads")) return;
+        observer?.disconnect(); observer = null;
+        frame = requestAnimationFrame(() => { if (location.hash === "#cv-downloads") openCvPicker(); });
+      });
+      observer.observe(main, { childList: true, subtree: true });
+    };
+    window.addEventListener("hashchange", sync);
+    sync();
+    return () => { cancelAnimationFrame(frame); observer?.disconnect(); window.removeEventListener("hashchange", sync); };
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {

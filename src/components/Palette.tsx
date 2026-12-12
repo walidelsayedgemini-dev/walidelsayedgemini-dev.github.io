@@ -1,11 +1,10 @@
+import { openCvPicker } from "../lib/cv-picker";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { CornerDownLeft, Hash, Rocket, Mail, Languages, Download } from "lucide-react";
 import { useI18n } from "../i18n";
 import { projects, projectData } from "../data/projects";
 import { gh, EMAIL, FACEBOOK } from "../data/github";
-import { extra } from "../data/extra";
-import { asset } from "../lib/util";
 import { scrollToId, GithubIcon, FacebookIcon, usePrefersReduced } from "../lib/util";
 import { useDialogFocus } from "../lib/dialog";
 import { SECTIONS } from "./Hero";
@@ -51,7 +50,7 @@ export function Palette({ onClose, onCopied }: { onClose: () => void; onCopied: 
     out.push(
       { group: t("pal.actions"), label: t("pal.lang"), icon: <Languages />, run: () => setLang(lang === "en" ? "ar" : "en") },
       { group: t("pal.actions"), label: t("pal.gh"), icon: <GithubIcon />, immediate: true, run: () => window.open(gh.profile.html_url, "_blank", "noopener") },
-      ...(extra.cvUrl[lang] ? [{ group: t("pal.actions"), label: t("pal.cv"), icon: <Download />, immediate: true, run: () => window.open(asset(extra.cvUrl[lang]), "_blank", "noopener") }] : []),
+      { group: t("pal.actions"), label: t("pal.cv"), hint: "#cv-downloads", icon: <Download />, run: openCvPicker },
       ...(FACEBOOK ? [{ group: t("pal.actions"), label: t("pal.fb"), icon: <FacebookIcon />, immediate: true, run: () => window.open(FACEBOOK, "_blank", "noopener") }] : []),
       {
         group: t("pal.actions"),
