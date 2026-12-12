@@ -507,3 +507,24 @@ html[data-theme="light"] { --line: rgba(126, 92, 31, 0.15); }
 
 .story-decision-grid > .story-product-screen { min-width: 0; margin: 0; }
 @media (max-width: 760px) { .story-decision-grid > .story-product-screen { order: 0; } }
+
+/* A fixed header keeps the language link within reach without moving the reader's
+   scroll position when it receives keyboard focus (sticky elements can jump). */
+.story-page { --reader-nav-height: 4.6rem; padding-block-start: var(--reader-nav-height); }
+.story-page .story-header {
+  position: fixed;
+  inset-inline: 0;
+  min-height: var(--reader-nav-height);
+  inset-block-start: 0;
+  z-index: 5;
+  background: #10151d;
+}
+@media (max-width: 760px) {
+  .story-page { --reader-nav-height: 3.5rem; }
+  .story-page .story-header { flex-direction: row; align-items: center; gap: .4rem; padding-block: .3rem; }
+  .story-page .story-header nav { width: auto; gap: .15rem; }
+  .story-page .story-brand { gap: .4rem; }
+}
+@media (max-width: 410px) {
+  .story-page .story-brand span { display: none; }
+}

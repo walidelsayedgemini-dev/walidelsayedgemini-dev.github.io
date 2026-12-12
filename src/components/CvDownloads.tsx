@@ -85,7 +85,7 @@ export function CvDownloads() {
   const selectedLanguageName = languageName(lang, pdfLanguage);
 
   return (
-    <section className="cv-downloads" aria-labelledby="cv-downloads-title" dir={lang === "ar" ? "rtl" : "ltr"}>
+    <section id="cv-downloads" tabIndex={-1} className="cv-downloads" aria-labelledby="cv-downloads-title" dir={lang === "ar" ? "rtl" : "ltr"}>
       <div className="cv-downloads-head">
         <div>
           <h3 id="cv-downloads-title">{copy.title}</h3>

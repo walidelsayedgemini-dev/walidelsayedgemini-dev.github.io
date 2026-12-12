@@ -1,3 +1,5 @@
+// The server-rendered stack must remain responsive without hydrating its island.
+import "./components/stack.css";
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import "./fonts.css";

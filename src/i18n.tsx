@@ -14,7 +14,7 @@ const dict = {
   "hero.last": { en: "SAYED", ar: "سيد" },
   "hero.intro": { en: "I build web and mobile apps in Arabic and English, from the first screen to launch.", ar: "بطوّر تطبيقات ويب وموبايل بالعربي والإنجليزي، من تصميم الواجهة لحد الإطلاق." },
   "hero.cta1": { en: "Explore my work", ar: "شوف شغلي" },
-  "hero.cta2": { en: "Download CV", ar: "حمّل السيرة الذاتية" },
+  "hero.cta2": { en: "Choose a CV", ar: "اختَر السيرة الذاتية" },
   "hero.scroll": { en: "scroll", ar: "مرّر" },
   "stats.title": { en: "The work, by the numbers", ar: "الشغل بالأرقام" },
   "stats.repos": { en: "Documented projects", ar: "مشروع موثّق" },
@@ -110,9 +110,10 @@ const dict = {
   "journey.edu": { en: "Education", ar: "التعليم" },
   "journey.exp": { en: "Experience", ar: "الخبرة" },
   "journey.say": { en: "What people say", ar: "ماذا يقولون" },
-  "pal.cv": { en: "Download CV", ar: "حمّل السيرة الذاتية" },
-  "contact.cv": { en: "Download CV", ar: "حمّل السيرة الذاتية" },
-  "nav.cv": { en: "CV", ar: "السيرة الذاتية" },
+  "pal.cv": { en: "Choose a CV", ar: "اختَر السيرة الذاتية" },
+  "contact.cv": { en: "Choose a CV", ar: "اختَر السيرة الذاتية" },
+  "nav.cv": { en: "Choose CV", ar: "اختيار السيرة" },
+  "nav.cv.aria": { en: "Choose a CV to download", ar: "اختر سيرة ذاتية لتنزيلها" },
   "hero.role": { en: "Full-stack & Mobile Developer", ar: "مطوّر Full-stack وتطبيقات موبايل" },
   "hero.cta3": { en: "Get in touch", ar: "تواصل معي" },
   "hero.demos": { en: "live demos", ar: "تجارب مباشرة" },
@@ -254,6 +255,8 @@ export function I18nProvider({ children, initialLang: initial, syncDocument = tr
     window.dispatchEvent(new Event("languagechange"));
   }, []);
 
+  const locale = lang === "ar" ? "ar-EG" : "en-US";
+  const defaultNumber = useMemo(() => new Intl.NumberFormat(locale), [locale]);
   const value = useMemo<Ctx>(
     () => ({
       lang,
@@ -261,9 +264,9 @@ export function I18nProvider({ children, initialLang: initial, syncDocument = tr
       setLang,
       t: (k) => dict[k][lang],
       pick: (b) => b[lang],
-      num: (n, o) => n.toLocaleString(lang === "ar" ? "ar-EG" : "en-US", o),
+      num: (n, o) => o ? n.toLocaleString(locale, o) : defaultNumber.format(n),
     }),
-    [lang, dir, setLang],
+    [lang, dir, setLang, locale, defaultNumber],
   );
   return <I18n.Provider value={value}>{children}</I18n.Provider>;
 }

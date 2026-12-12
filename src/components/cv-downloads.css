@@ -1,5 +1,6 @@
 .cv-downloads {
   margin-block: 2.3rem;
+  scroll-margin-top: 7rem;
   padding: 1.25rem;
   border: 1px solid var(--gold-line, var(--line));
   border-radius: 18px;
@@ -237,6 +238,7 @@ html[data-theme="light"] .cv-download-link.primary {
 
   .cv-downloads__cta {
     width: 100%;
+    min-width: 0;
   }
 
   .cv-downloads__fallback-grid {

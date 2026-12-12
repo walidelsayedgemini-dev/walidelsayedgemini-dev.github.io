@@ -6,9 +6,15 @@ import { techCloud, skillGroups } from "../data/projects";
 import { usePrefersReduced } from "../lib/util";
 const ALIAS: Record<string, string> = { "Node.js / Express": "Express" };
 const count = (name: string) => techCloud.find((t) => t.name === (ALIAS[name] ?? name))?.repos;
+export const STACK_PREVIEW_COUNT = 2;
+
+export const stackPreview = (items: string[]) => ({
+  preview: items.slice(0, STACK_PREVIEW_COUNT),
+  remainder: items.slice(STACK_PREVIEW_COUNT),
+});
 /* ---------------------------------- SKILLS ---------------------------------- */
 export function Stack() {
-  const { t, num, pick } = useI18n();
+  const { t, num, pick, lang } = useI18n();
   const reduced = usePrefersReduced();
   const barRef = useRef<HTMLDivElement>(null);
   const barIn = useInView(barRef, { once: true, margin: "-10%" });
@@ -30,17 +36,41 @@ export function Stack() {
               <h3>
                 <span className="mono">0{i + 1}</span> {pick(g.title)}
               </h3>
-              <ul>
-                {g.items.map((it) => {
-                  const c = count(it);
-                  return (
-                    <li key={it} className="ltr">
-                      {it}
-                      {c ? <em>×{c}</em> : null}
-                    </li>
-                  );
-                })}
-              </ul>
+              {(() => {
+                const { preview, remainder } = stackPreview(g.items);
+                const renderItems = (items: string[]) => (
+                  <ul>
+                    {items.map((it) => {
+                      const c = count(it);
+                      return (
+                        <li key={it} className="ltr">
+                          {it}
+                          {c ? <em>×{c}</em> : null}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                );
+                return (
+                  <div className="skill-group__tools">
+                    <div className="skill-group__preview" data-stack-preview>
+                      {renderItems(preview)}
+                    </div>
+                    {/* Only one remainder list is exposed at a given width. Do not try to force
+                        closed native details content visible on desktop: browsers suppress it. */}
+                    <div className="skill-group__desktop-rest">{renderItems(remainder)}</div>
+                    <details className="skill-group__more" data-stack-more>
+                      <summary>
+                        <span className="stack-when-closed">{lang === "ar"
+                          ? `عرض ${num(remainder.length)} أدوات أخرى`
+                          : `Show ${num(remainder.length)} more tools`}</span>
+                        <span className="stack-when-open">{lang === "ar" ? "عرض أقل" : "Show fewer tools"}</span>
+                      </summary>
+                      {renderItems(remainder)}
+                    </details>
+                  </div>
+                );
+              })()}
             </div>
           ))}
         </div>

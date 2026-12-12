@@ -1,5 +1,6 @@
+import { openCvPicker } from "../lib/cv-picker";
 import { Mark } from "./Mark";
-import { extra, hasJourney } from "../data/extra";
+import { hasJourney } from "../data/extra";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, Search, Languages, Menu, X, Sun, Moon, Volume2, VolumeX, Download, Mail } from "lucide-react";
@@ -77,11 +78,12 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") { setMenu(false); return; }
       if (event.key !== "Tab") return;
-      const items = [burger.current, ...Array.from(sheet.current?.querySelectorAll<HTMLElement>("a,button") ?? [])].filter((item): item is HTMLElement => !!item);
+      const items = Array.from(sheet.current?.querySelectorAll<HTMLElement>("a,button") ?? [])
+        .filter((item) => !item.closest("[hidden],[inert]") && item.getClientRects().length > 0);
       const first = items[0], last = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-      else if (!items.includes(document.activeElement as HTMLElement)) { event.preventDefault(); first?.focus(); }
+      if (!first || !last) return;
+      if (event.shiftKey && (document.activeElement === first || !sheet.current?.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (document.activeElement === last || !sheet.current?.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
     };
     const desktop = window.matchMedia("(min-width: 901px)");
     const onResize = () => { if (desktop.matches) setMenu(false); };
@@ -134,13 +136,15 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
   }, []);
 
   const goTo = (id: string, close = false) => (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     if (close) setMenu(false);
     // Keep the real hash as a no-JS/failed-materialisation fallback. Enhanced
     // scrolling only takes over when the destination is present in the DOM.
     if (!document.getElementById(id)) return;
     event.preventDefault();
-    if (close) window.setTimeout(() => scrollToId(id), 60);
-    else scrollToId(id);
+    const visit = () => id === "cv-downloads" ? openCvPicker() : scrollToId(id);
+    if (close) window.setTimeout(visit, 60);
+    else visit();
   };
 
   const languageLabel = lang === "en" ? "Switch to Arabic" : "التبديل إلى الإنجليزية";
@@ -160,7 +164,7 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
       </nav>
       <div className="nav-tools">
         <div className="nav-desktop-tools">
-          <a className="chip-btn cv-btn" aria-label={lang === "ar" ? "تنزيل السيرة الذاتية" : "Download CV"} href={asset(extra.cvUrl[lang])} target="_blank" rel="noreferrer" download>
+          <a className="chip-btn cv-btn" aria-label={t("nav.cv.aria")} href="#cv-downloads" onClick={goTo("cv-downloads")}>
             <Download size={14} />
             <span>{t("nav.cv")}</span>
           </a>
@@ -226,7 +230,7 @@ export function Nav({ openPalette }: { openPalette: () => void }) {
               <button className="sheet-action" onClick={() => (setMenu(false), openPalette())} aria-label={searchLabel}>
                 <Search size={15} /> <span>{searchLabel}</span>
               </button>
-              <a className="sheet-action" aria-label={lang === "ar" ? "تنزيل السيرة الذاتية" : "Download CV"} href={asset(extra.cvUrl[lang])} target="_blank" rel="noreferrer" download>
+              <a className="sheet-action" aria-label={t("nav.cv.aria")} href="#cv-downloads" onClick={goTo("cv-downloads", true)}>
                 <Download size={15} /> <span>{t("nav.cv")}</span>
               </a>
             </div>
@@ -328,7 +332,11 @@ export function Hero({ ready }: { ready: boolean }) {
             <a className="btn ghost" href="#contact" onClick={(e) => (e.preventDefault(), scrollToId("contact"))}>
               <Mail size={16} /> {t("hero.cta3")}
             </a>
-            <a className="btn text" href={asset(extra.cvUrl[lang])} target="_blank" rel="noreferrer" download>
+            <a className="btn text" href="#cv-downloads" onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !document.getElementById("cv-downloads")) return;
+              event.preventDefault();
+              openCvPicker();
+            }}>
               <Download size={16} /> {t("hero.cta2")}
             </a>
           </motion.div>

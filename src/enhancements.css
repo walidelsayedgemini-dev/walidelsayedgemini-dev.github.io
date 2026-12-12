@@ -270,6 +270,7 @@ html[data-theme="light"] :is(.case, .svc, .skill-group, .jr-col li, .proof-item,
 .cv-track { border-color: var(--ui-line); border-radius: 12px; padding: 0.8rem; }
 .cv-track h4 { font-size: 0.83rem; line-height: 1.5; }
 .cv-download-link { min-height: 44px; border-color: var(--ui-line); font-size: 0.71rem; padding-inline: 0.45rem; }
+.cv-downloads__cta { white-space: normal; }
 .project-brief__header { margin-bottom: 1.6rem; }
 .project-brief__eyebrow { font-size: 0.65rem; }
 .project-brief__title { font-family: var(--f-display); font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.35; }
